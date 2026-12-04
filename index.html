@@ -10,20 +10,14 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
 body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI','Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:var(--bg);color:var(--tx);-webkit-font-smoothing:antialiased}
-.app{display:grid;grid-template-columns:196px 250px minmax(0,1fr);height:100%;overflow:hidden}
+.app{display:grid;grid-template-columns:196px minmax(0,1fr);height:100%;overflow:hidden}
 .side{min-width:0;overflow-y:auto;background:var(--bg);border-right:1px solid var(--bd);padding:20px 10px}
 .brand{font-size:15px;font-weight:700;padding:0 10px 2px}.sub0{font-size:11px;color:var(--mu);padding:0 10px 16px}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;padding:8px 10px;border:0;border-radius:8px;background:none;color:var(--tx);font-size:14px;cursor:pointer;text-align:left}
 .nav.on{background:var(--sel);font-weight:600}.nav span{color:var(--mu);font-size:12px}
-.list{min-width:0;min-height:0;background:var(--pane);border-right:1px solid var(--bd);display:flex;flex-direction:column}
-.lh{padding:16px 16px 8px;font-size:17px;font-weight:700}
 .sq{padding:0 4px 14px}.q{display:block;width:100%;padding:7px 10px;border:1px solid var(--bd);border-radius:9px;background:var(--bg);color:var(--tx);font-size:13px;outline:none}
-.items{overflow-y:auto;flex:1;padding:0 8px 12px}
-.gl{font-size:11px;color:var(--mu);font-weight:600;padding:10px 10px 4px}
-.it{display:block;width:100%;text-align:left;border:0;background:none;color:var(--tx);padding:9px 10px;border-radius:9px;cursor:pointer}
-.it.on{background:var(--sel)}.it b{display:block;font-size:14px;font-weight:600}.it b i{font-style:normal;font-size:12px;color:var(--mu);font-weight:500}.it small{font-size:12px;color:var(--mu)}
 .nl{font-size:11px;font-weight:600;color:var(--mu);padding:10px 10px 6px;letter-spacing:.3px}.nd{height:1px;background:var(--bd);margin:10px 8px}
-.app.info{grid-template-columns:196px minmax(0,1fr)}.app.info .list{display:none}
+.rc{font-size:11px;color:var(--mu);padding:6px 4px 0}
 .pw{max-width:740px;margin:0 auto}.ls{display:flex;gap:10px;margin-bottom:24px;flex-wrap:wrap}
 .lb{width:50px;height:50px;border-radius:12px;border:2px solid var(--bd);background:var(--bg);font-size:24px;cursor:pointer;display:flex;align-items:center;justify-content:center}.lb:hover{border-color:var(--mu)}.lb.on{border-color:var(--tx);background:var(--tx)}
 .pti{font-size:24px;font-weight:700;margin-bottom:22px}.pli{list-style:none}
@@ -34,7 +28,6 @@ body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI','Appl
 .det{min-width:0;min-height:0;overflow-y:auto;background:var(--pane);padding:52px 22px 28px}
 .lang{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:16px;z-index:20;border:0;border-radius:8px;background:#007aff;color:#fff;font-size:13px;font-weight:600;padding:6px 14px;cursor:pointer;box-shadow:0 2px 6px rgba(0,122,255,.3)}
 .lang:hover{background:#0a6be0}.lang:active{transform:scale(.96)}
-.back{display:none;border:0;background:none;color:var(--ac);font-size:14px;margin-bottom:12px;cursor:pointer}
 .pg{max-width:1100px;margin:0 auto}
 .ti{display:flex;align-items:center;justify-content:center;gap:12px;font-size:26px;font-weight:800;letter-spacing:-.5px;margin:6px 0 26px;text-align:center;flex-wrap:wrap}
 .ti em{font-style:normal;color:var(--ac)}
@@ -54,15 +47,14 @@ body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI','Appl
 .sm{display:block;font-size:9.5px;font-weight:500;margin-top:1px}
 .fn{font-size:11.5px;color:var(--mu);text-align:center;line-height:1.7;margin:4px 8px 0}.fn p{margin-bottom:2px}
 .dt{font-size:11px;color:var(--mu);text-align:center;margin-top:10px}
-@media(max-width:860px){.app,.app.info{grid-template-columns:230px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}.app.info{grid-template-columns:minmax(0,1fr)}.side{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:10px 90px 10px 14px;border-right:0;border-bottom:1px solid var(--bd);overflow:visible}.side .brand,.side .sub0{padding:0}.sub0{margin-top:1px}.sq{flex:1;max-width:320px;padding:0}#nav{display:flex;flex:1 1 100%;gap:6px;overflow-x:auto;padding-bottom:2px}.nl,.nd{display:none}.nav{width:auto;white-space:nowrap;border:1px solid var(--bd);border-radius:999px;padding:5px 12px;font-size:13px;gap:8px}.det{padding:52px 14px 20px}}
-@media(max-width:560px){.app{grid-template-columns:minmax(0,1fr)}.sq{flex:1 1 100%;max-width:none}.det{display:none;position:fixed;inset:0;padding:52px 12px 20px;z-index:5}.show .det{display:block}.back{display:block}.app.info .det{display:block;position:static;padding:20px 12px}}
+@media(max-width:860px){.app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}.side{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:10px 90px 10px 14px;border-right:0;border-bottom:1px solid var(--bd);overflow:visible}.side .brand,.side .sub0{padding:0}.sub0{margin-top:1px}.sq{flex:1;max-width:320px;padding:0}.rc{position:absolute;padding:0}#nav{display:flex;flex:1 1 100%;gap:6px;overflow-x:auto;padding-bottom:2px}.nl,.nd{display:none}.nav{width:auto;white-space:nowrap;border:1px solid var(--bd);border-radius:999px;padding:5px 12px;font-size:13px;gap:8px}.det{padding:52px 14px 20px}}
+@media(max-width:560px){.sq{flex:1 1 100%;max-width:none}.det{padding:20px 12px}}
 </style>
 </head>
 <body>
 <button class="lang" id="lang" type="button" title="한국어 / English" aria-label="한국어 / English 전환">한/영</button>
 <div class="app" id="app">
-  <aside class="side"><div class="bw"><div class="brand" id="brand"></div><div class="sub0" id="sub0"></div></div><div class="sq"><input class="q" id="q" type="search" placeholder="제품 검색…"></div><div id="nav"></div></aside>
-  <section class="list"><div class="lh" id="lh"></div><div class="items" id="items"></div></section>
+  <aside class="side"><div class="bw"><div class="brand" id="brand"></div><div class="sub0" id="sub0"></div></div><div class="sq"><input class="q" id="q" type="search" placeholder="제품 검색…"><div class="rc" id="rc"></div></div><div id="nav"></div></aside>
   <main class="det" id="det"></main>
 </div>
 <script>
@@ -270,18 +262,8 @@ function nav(){
  const cs=names.map(k=>`<button class="nav ${!info&&k===cat?'on':''}" data-c="${k}">${k}<span>${CATS[k].items.length}</span></button>`).join('');
  const is=INFO.map(([id,ko])=>`<button class="nav ${info===id?'on':''}" data-n="${id}">${t(ko)}</button>`).join('');
  $('nav').innerHTML=`<div class="nl">${t('제품군')}</div>${cs}<div class="nd"></div><div class="nl">${t('안내')}</div>${is}`;
- document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{cat=lastCat=b.dataset.c;info=null;sel=0;$('q').value='';render()});
+ document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{cat=lastCat=b.dataset.c;info=null;sel=0;$('q').value='';$('rc').textContent='';matches=[];render()});
  document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{info=b.dataset.n;render()});
-}
-function list(){
- const q=$('q').value.trim().toLowerCase(),it=CATS[cat].items;let g='',h='';
- it.forEach((x,i)=>{
-  if(!((x.n+t(x.s||'')).toLowerCase().includes(q)))return;
-  if(x.g&&x.g!==g){g=x.g;h+=`<div class="gl">${g}</div>`}
-  h+=`<button class="it ${i===sel?'on':''}" data-i="${i}"><b>${x.n}${x.s?` <i>(${t(x.s)})</i>`:''}</b><small>${x.p?W(x.p):t('iPad AppleCare+ 등록 시 함께 적용')}</small></button>`;
- });
- $('lh').textContent=cat;$('items').innerHTML=h;
- document.querySelectorAll('.it').forEach(b=>b.onclick=()=>{pick(+b.dataset.i);$('app').classList.add('show')});
 }
 function mark(){
  document.querySelectorAll('.pt tr[data-k]').forEach(r=>r.classList.toggle('sel',+r.dataset.k===sel));
@@ -293,7 +275,21 @@ function mark(){
  });
  const tt=document.querySelector('.pt tr.sel');if(tt&&tt.scrollIntoView)tt.scrollIntoView({block:'nearest'});
 }
-function pick(i){sel=i;list();mark()}
+function pick(i){sel=i;mark()}
+let matches=[],mi=0;
+function goto([k,i]){
+ if(info||cat!==k){info=null;cat=lastCat=k;sel=i;render()}else pick(i);
+}
+function search(){
+ const v=$('q').value.trim().toLowerCase();matches=[];mi=0;
+ if(!v){$('rc').textContent='';return}
+ names.forEach(k=>CATS[k].items.forEach((x,i)=>{
+  if((x.n+' '+(x.s||'')+' '+t(x.s||'')).toLowerCase().includes(v))matches.push([k,i]);
+ }));
+ if(!matches.length){$('rc').textContent=T('검색 결과 없음','No results');return}
+ rcText();goto(matches[0]);
+}
+function rcText(){$('rc').textContent=matches.length>1?T(`${mi+1} / ${matches.length}개 · Enter로 다음`,`${mi+1} / ${matches.length} · Enter for next`):T('1개 일치','1 match')}
 function title(){
  const s=t(CATS[cat].t);
  return lang==='en'?`<em>AppleCare+</em> for ${s}`:`${s} <em>AppleCare+</em>`;
@@ -315,8 +311,7 @@ function detail(){
   $('det').scrollTop=0;return;
  }
  const C=CATS[cat];
- $('det').innerHTML=`<button class="back" id="bk">‹ ${T('목록','List')}</button><div class="pg"><div class="ti"><span class="lo">🍎</span><span>${title()}</span></div>${C.html()}<div class="dt">${t('2026. 10. 29. 기준')}</div></div>`;
- $('bk').onclick=()=>$('app').classList.remove('show');
+ $('det').innerHTML=`<div class="pg"><div class="ti"><span class="lo">🍎</span><span>${title()}</span></div>${C.html()}<div class="dt">${t('2026. 10. 29. 기준')}</div></div>`;
  document.querySelectorAll('.pt tr[data-k]').forEach(r=>r.onclick=()=>pick(+r.dataset.k));
  $('det').scrollTop=0;mark();
 }
@@ -332,9 +327,10 @@ function chrome(){
  $('q').placeholder=t('제품 검색…');$('html').lang=lang;
 }
 window.addEventListener('resize',fit);
-function render(){chrome();$('app').classList.toggle('info',!!info);nav();list();detail();fit()}
+function render(){chrome();$('app').classList.toggle('info',!!info);nav();detail();fit()}
 $('lang').onclick=()=>{lang=lang==='ko'?'en':'ko';const y=$('det').scrollTop;render();$('det').scrollTop=y};
-$('q').oninput=()=>{if(info){info=null;cat=lastCat;render()}else list()};
+$('q').oninput=search;
+$('q').onkeydown=e=>{if(e.key==='Enter'&&matches.length>1){e.preventDefault();mi=(mi+1)%matches.length;rcText();goto(matches[mi])}};
 render();
 </script>
 </body>
