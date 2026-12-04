@@ -1,1037 +1,234 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" id="html">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="AC+ 카탈로그">
-<title>AC+ 카탈로그</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AC+ 카탈로그 차트</title>
 <style>
-* { box-sizing: border-box; margin: 0; padding: 0; }
-:root {
-  --bg-sidebar: #f5f5f7;
-  --bg-main: #ffffff;
-  --bg-subtle: #f9f9fb;
-  --border: #e5e5ea;
-  --text-primary: #1d1d1f;
-  --text-secondary: #636366;
-  --text-muted: #8e8e93;
-  --accent: #007aff;
-  --danger: #cc0000;
-}
-html, body { height: 100%; }
-body {
-  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Segoe UI', sans-serif;
-  background: var(--bg-sidebar);
-  color: var(--text-primary);
-  -webkit-font-smoothing: antialiased;
-}
-
-/* ── Mac 3단 레이아웃 (Sidebar + List + Detail) ── */
-.mac-app {
-  display: flex;
-  height: 100vh;
-  width: 100%;
-  overflow: hidden;
-  background: var(--bg-main);
-}
-
-/* 왼쪽 사이드바 */
-.sidebar {
-  width: 248px;
-  flex-shrink: 0;
-  background: var(--bg-sidebar);
-  border-right: 1px solid var(--border);
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  user-select: none;
-}
-.sidebar-header {
-  padding: 20px 18px 14px;
-  display: flex;
-  align-items: center;
-  gap: 11px;
-}
-.sidebar-logo {
-  width: 34px;
-  height: 34px;
-  border-radius: 9px;
-  background: #1d1d1f;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.12);
-}
-.header-title { font-size: 15px; font-weight: 700; letter-spacing: -0.3px; color: var(--text-primary); }
-.header-subtitle { font-size: 11px; color: var(--text-muted); margin-top: 1px; }
-
-.search-bar { padding: 4px 14px 14px; }
-.search-wrap { position: relative; }
-.search-input {
-  width: 100%;
-  background: #ffffff;
-  border: 1px solid #d1d1d6;
-  border-radius: 9px;
-  padding: 7px 36px 7px 30px;
-  font-size: 13px;
-  color: var(--text-primary);
-  outline: none;
-  transition: border-color 0.15s, box-shadow 0.15s;
-}
-.search-input:focus {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(0,122,255,0.15);
-}
-.search-icon {
-  position: absolute;
-  left: 9px;
-  top: 50%;
-  transform: translateY(-50%);
-  color: var(--text-muted);
-  font-size: 13px;
-  pointer-events: none;
-}
-.search-kbd {
-  position: absolute;
-  right: 8px;
-  top: 50%;
-  transform: translateY(-50%);
-  font-size: 10px;
-  color: var(--text-muted);
-  background: #f2f2f7;
-  border: 1px solid #e5e5ea;
-  border-radius: 4px;
-  padding: 1px 5px;
-  pointer-events: none;
-}
-
-.nav-scroll {
-  flex: 1;
-  overflow-y: auto;
-  padding: 0 10px 16px;
-}
-.nav-section-label {
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--text-muted);
-  padding: 10px 10px 6px;
-  letter-spacing: 0.3px;
-}
-.nav-divider {
-  height: 1px;
-  background: var(--border);
-  margin: 10px 8px;
-}
-.nav-item {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  padding: 8px 10px;
-  border-radius: 8px;
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--text-primary);
-  cursor: pointer;
-  transition: background 0.12s, color 0.12s;
-  margin-bottom: 2px;
-}
-.nav-item:hover { background: rgba(0,0,0,0.045); }
-.nav-item.active {
-  background: var(--accent);
-  color: #ffffff;
-  font-weight: 600;
-}
-.nav-item-icon {
-  width: 20px;
-  text-align: center;
-  font-size: 14px;
-  flex-shrink: 0;
-}
-.nav-item-label { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.nav-item-count {
-  font-size: 11px;
-  color: var(--text-muted);
-  background: rgba(0,0,0,0.06);
-  padding: 1px 7px;
-  border-radius: 999px;
-  font-weight: 600;
-}
-.nav-item.active .nav-item-count {
-  color: #ffffff;
-  background: rgba(255,255,255,0.22);
-}
-
-.sidebar-footer {
-  padding: 12px 16px;
-  border-top: 1px solid var(--border);
-  font-size: 11px;
-  color: var(--text-muted);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-/* 메인 컨텐츠 래퍼 */
-.workspace {
-  flex: 1;
-  display: flex;
-  min-width: 0;
-  height: 100%;
-  background: var(--bg-main);
-}
-
-/* 가운데 제품 목록 패널 */
-.list-pane {
-  width: 370px;
-  flex-shrink: 0;
-  border-right: 1px solid var(--border);
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  background: #ffffff;
-}
-.list-pane-header {
-  padding: 18px 18px 12px;
-  border-bottom: 1px solid var(--border);
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  background: rgba(255,255,255,0.9);
-  backdrop-filter: blur(10px);
-}
-.list-pane-title { font-size: 18px; font-weight: 700; letter-spacing: -0.3px; }
-.list-pane-count { font-size: 12px; color: var(--text-muted); }
-.product-list {
-  flex: 1;
-  overflow-y: auto;
-  padding-bottom: 32px;
-}
-.category-header {
-  padding: 10px 18px 6px;
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--text-muted);
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
-  border-bottom: 0.5px solid var(--border);
-  background: var(--bg-subtle);
-  position: sticky;
-  top: 0;
-  z-index: 2;
-}
-.product-card {
-  display: flex;
-  align-items: center;
-  padding: 12px 16px;
-  border-bottom: 0.5px solid #f0f0f5;
-  cursor: pointer;
-  gap: 12px;
-  transition: background 0.12s;
-}
-.product-card:hover { background: #f5f7fa; }
-.product-card.selected {
-  background: #eaf3ff;
-  border-bottom-color: #d6e6ff;
-}
-.product-icon {
-  width: 42px;
-  height: 42px;
-  border-radius: 10px;
-  background: #f2f2f7;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 21px;
-  flex-shrink: 0;
-}
-.product-card.selected .product-icon { background: #ffffff; }
-.product-info { flex: 1; min-width: 0; }
-.product-name {
-  font-size: 13.5px;
-  font-weight: 600;
-  color: var(--text-primary);
-  margin-bottom: 2px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.product-meta { font-size: 11.5px; color: var(--text-muted); }
-.product-price { font-size: 13.5px; font-weight: 700; color: var(--text-primary); text-align: right; flex-shrink: 0; }
-.product-price-label { font-size: 10px; color: var(--text-muted); text-align: right; }
-.eol-badge { display: inline-block; background: #ff3b30; color: #fff; font-size: 9px; font-weight: 700; padding: 1px 5px; border-radius: 4px; margin-left: 5px; vertical-align: middle; }
-.new-badge { display: inline-block; background: #34c759; color: #fff; font-size: 9px; font-weight: 700; padding: 1px 5px; border-radius: 4px; margin-left: 5px; vertical-align: middle; }
-
-/* 오른쪽 상세 패널 */
-.detail-pane {
-  flex: 1;
-  min-width: 0;
-  height: 100%;
-  overflow-y: auto;
-  background: #ffffff;
-  display: flex;
-  flex-direction: column;
-}
-.detail-mobile-header { display: none; }
-.detail-body {
-  padding: 36px 40px 56px;
-  max-width: 720px;
-  width: 100%;
-  margin: 0 auto;
-}
-.detail-hero {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-  padding-bottom: 24px;
-  border-bottom: 1px solid var(--border);
-  margin-bottom: 24px;
-}
-.detail-product-img {
-  width: 108px;
-  height: 108px;
-  border-radius: 22px;
-  background: var(--bg-subtle);
-  border: 1px solid var(--border);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 54px;
-  flex-shrink: 0;
-}
-.detail-hero-info { flex: 1; min-width: 0; }
-.detail-title { font-size: 24px; font-weight: 700; color: var(--text-primary); line-height: 1.25; margin-bottom: 10px; }
-.detail-price-row { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
-.detail-price { font-size: 28px; font-weight: 800; color: var(--text-primary); }
-.detail-price-label { font-size: 12px; color: var(--text-muted); }
-.detail-monthly-wrap {
-  margin-top: 8px;
-  display: inline-flex;
-  align-items: baseline;
-  gap: 8px;
-  background: #fff5f5;
-  padding: 5px 11px;
-  border-radius: 8px;
-}
-.detail-monthly { font-size: 16px; font-weight: 800; color: #d70015; }
-.detail-monthly-sub { font-size: 11.5px; font-weight: 500; color: #d70015; opacity: 0.85; }
-
-.section-label { font-size: 11px; font-weight: 700; color: var(--text-muted); letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 10px; }
-.compare-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin-bottom: 24px;
-  font-size: 13.5px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  overflow: hidden;
-}
-.compare-table th {
-  padding: 12px 14px;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--text-secondary);
-  background: var(--bg-subtle);
-  border-bottom: 1px solid var(--border);
-  text-align: center;
-}
-.compare-table th:first-child { text-align: left; }
-.compare-table th.highlight { background: #fff0f0; color: var(--danger); }
-.compare-table td {
-  padding: 12px 14px;
-  border-bottom: 0.5px solid #f0f0f5;
-  text-align: center;
-  color: var(--text-primary);
-  vertical-align: middle;
-}
-.compare-table td:first-child { text-align: left; color: var(--text-secondary); font-weight: 500; }
-.compare-table td.highlight { background: #fff8f8; font-weight: 600; color: var(--danger); }
-.compare-table tr:last-child td { border-bottom: none; }
-
-.info-box {
-  background: var(--bg-subtle);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 16px 18px;
-  margin-top: 20px;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px 16px;
-}
-.info-box-row { font-size: 13px; color: var(--text-secondary); line-height: 1.5; display: flex; gap: 8px; }
-.info-dot { color: var(--danger); flex-shrink: 0; font-weight: 700; }
-.eol-notice { background: #fff5f5; border: 1px solid #ffcdd0; border-radius: 10px; padding: 10px 14px; margin-bottom: 18px; font-size: 13px; color: var(--danger); font-weight: 500; }
-.new-notice { background: #f0fff4; border: 1px solid #b2f0c5; border-radius: 10px; padding: 10px 14px; margin-bottom: 18px; font-size: 13px; color: #1a7f37; font-weight: 500; }
-.desc-box { background: var(--bg-subtle); border-radius: 10px; padding: 12px 14px; font-size: 13px; color: var(--text-secondary); margin-bottom: 16px; line-height: 1.6; }
-
-.empty-state { padding: 72px 24px; text-align: center; color: var(--text-muted); font-size: 14px; }
-.empty-icon { font-size: 38px; opacity: 0.35; margin-bottom: 10px; }
-
-/* 단일 문서형 뷰 (교환/환불 규정, 업데이트 및 문의) */
-.full-pane {
-  flex: 1;
-  overflow-y: auto;
-  padding: 36px 48px 56px;
-  background: #ffffff;
-}
-.policy-wrap { max-width: 740px; margin: 0 auto; }
-.lang-switcher { display: flex; gap: 10px; margin-bottom: 24px; flex-wrap: wrap; }
-.lang-btn {
-  width: 50px;
-  height: 50px;
-  border-radius: 12px;
-  border: 2px solid var(--border);
-  background: var(--bg-subtle);
-  font-size: 24px;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.15s;
-}
-.lang-btn:hover { border-color: #c7c7cc; }
-.lang-btn.active { border-color: var(--text-primary); background: var(--text-primary); }
-.policy-title { font-size: 24px; font-weight: 700; color: var(--text-primary); margin-bottom: 22px; }
-.policy-list { list-style: none; padding: 0; }
-.policy-item { display: flex; gap: 12px; margin-bottom: 16px; font-size: 14px; line-height: 1.7; color: var(--text-primary); }
-.policy-item.red { color: var(--danger); font-weight: 500; }
-.policy-num { font-weight: 700; flex-shrink: 0; min-width: 20px; }
-.policy-text { flex: 1; }
-.policy-sub { font-size: 12px; color: var(--text-muted); margin-top: 4px; display: block; }
-.policy-footer { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--border); font-size: 13px; color: var(--text-secondary); line-height: 1.7; }
-.policy-footer-links { display: flex; gap: 12px; margin-top: 6px; }
-.policy-footer-link { font-size: 13px; color: var(--accent); text-decoration: underline; }
-
-.trade-wrap { max-width: 560px; margin: 40px auto; text-align: center; }
-
-/* 모바일 / 좁은 창 반응형 대응 */
-.mobile-top-tabs { display: none; }
-@media (max-width: 900px) {
-  .mac-app { flex-direction: column; height: auto; min-height: 100vh; overflow: visible; }
-  .sidebar { width: 100%; height: auto; border-right: none; border-bottom: 1px solid var(--border); }
-  .nav-scroll, .sidebar-footer { display: none; }
-  .mobile-top-tabs {
-    display: flex;
-    overflow-x: auto;
-    scrollbar-width: none;
-    background: #ffffff;
-    border-bottom: 1px solid var(--border);
-    padding: 0 12px;
-  }
-  .mobile-top-tabs::-webkit-scrollbar { display: none; }
-  .m-tab {
-    padding: 10px 14px;
-    font-size: 13px;
-    color: var(--text-muted);
-    white-space: nowrap;
-    border-bottom: 2px solid transparent;
-    cursor: pointer;
-  }
-  .m-tab.active { color: var(--text-primary); font-weight: 600; border-bottom-color: var(--text-primary); }
-  .workspace { display: block; height: auto; }
-  .list-pane { width: 100%; height: auto; border-right: none; }
-  .list-pane-header { display: none; }
-  .detail-pane {
-    position: fixed;
-    inset: 0;
-    z-index: 30;
-    display: none;
-    background: #ffffff;
-  }
-  .detail-pane.mobile-open { display: flex; }
-  .detail-mobile-header {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 14px 16px;
-    background: #1d1d1f;
-    color: #ffffff;
-    position: sticky;
-    top: 0;
-    z-index: 5;
-  }
-  .back-btn { background: none; border: none; color: #fff; font-size: 14px; cursor: pointer; display: flex; align-items: center; gap: 4px; }
-  .detail-body { padding: 24px 16px 40px; }
-  .detail-hero { flex-direction: column; text-align: center; }
-  .detail-price-row { justify-content: center; }
-  .info-box { grid-template-columns: 1fr; }
-  .full-pane { padding: 20px 16px 40px; }
-}
+:root{--bg:#f5f5f7;--pane:#fff;--bd:#e5e5ea;--tx:#1d1d1f;--mu:#8e8e93;--ac:#d70015;--sel:#e8f0fe;--rd:rgba(215,0,21,.06);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#1c1c1e;--pane:#2c2c2e;--bd:#3a3a3c;--tx:#f5f5f7;--mu:#98989d;--ac:#ff453a;--sel:#1f3556;--rd:rgba(255,69,58,.1)}}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI','Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:var(--bg);color:var(--tx);-webkit-font-smoothing:antialiased}
+.app{display:flex;height:100%;overflow:hidden}
+.side{width:196px;flex-shrink:0;background:var(--bg);border-right:1px solid var(--bd);padding:20px 10px}
+.brand{font-size:15px;font-weight:700;padding:0 10px 2px}.sub0{font-size:11px;color:var(--mu);padding:0 10px 16px}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;padding:8px 10px;border:0;border-radius:8px;background:none;color:var(--tx);font-size:14px;cursor:pointer;text-align:left}
+.nav.on{background:var(--sel);font-weight:600}.nav span{color:var(--mu);font-size:12px}
+.list{width:250px;flex-shrink:0;background:var(--pane);border-right:1px solid var(--bd);display:flex;flex-direction:column}
+.lh{padding:16px 16px 8px;font-size:17px;font-weight:700}
+.q{margin:0 12px 8px;padding:7px 10px;border:1px solid var(--bd);border-radius:9px;background:var(--bg);color:var(--tx);font-size:13px;outline:none}
+.items{overflow-y:auto;flex:1;padding:0 8px 12px}
+.gl{font-size:11px;color:var(--mu);font-weight:600;padding:10px 10px 4px}
+.it{display:block;width:100%;text-align:left;border:0;background:none;color:var(--tx);padding:9px 10px;border-radius:9px;cursor:pointer}
+.it.on{background:var(--sel)}.it b{display:block;font-size:14px;font-weight:600}.it b i{font-style:normal;font-size:12px;color:var(--mu);font-weight:500}.it small{font-size:12px;color:var(--mu)}
+.tabs{display:none;gap:6px;padding:0 12px 8px;flex-wrap:wrap}.tabs button{flex:1;padding:6px 4px;border:1px solid var(--bd);border-radius:9px;background:none;color:var(--tx);font-size:12px}.tabs button.on{background:var(--sel);font-weight:600}
+.det{flex:1;min-width:0;overflow-y:auto;background:var(--pane);padding:52px 22px 28px}
+.lang{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:16px;z-index:20;border:0;border-radius:8px;background:#007aff;color:#fff;font-size:13px;font-weight:600;padding:6px 14px;cursor:pointer;box-shadow:0 2px 6px rgba(0,122,255,.3)}
+.lang:hover{background:#0a6be0}.lang:active{transform:scale(.96)}
+.back{display:none;border:0;background:none;color:var(--ac);font-size:14px;margin-bottom:12px;cursor:pointer}
+.pg{max-width:1100px;margin:0 auto}
+.ti{display:flex;align-items:center;justify-content:center;gap:12px;font-size:26px;font-weight:800;letter-spacing:-.5px;margin:6px 0 26px;text-align:center;flex-wrap:wrap}
+.ti em{font-style:normal;color:var(--ac)}
+.lo{width:42px;height:42px;border-radius:11px;background:linear-gradient(#f4f4f6,#d9d9de);display:flex;align-items:center;justify-content:center;font-size:22px}
+.sc{overflow-x:auto;border:1px solid var(--bd);border-radius:16px;margin-bottom:18px}
+.pt{width:100%;border-collapse:collapse;font-size:11px;text-align:center;word-break:keep-all}
+.pt th,.pt td{border:1px solid var(--bd);padding:8px 5px;font-weight:600}
+.pt thead th{background:var(--bg)}
+.pt th.rd{color:var(--ac);background:var(--rd)}
+.pt td.rd{color:var(--ac);background:var(--rd);font-weight:700}
+.pt td.nm{font-weight:700;white-space:nowrap}.pt td.pc{background:var(--bg);font-weight:700}
+.pt td.mu{font-weight:500;line-height:1.6}
+.pt tr>*:first-child{border-left:0}.pt tr>*:last-child{border-right:0}.pt thead tr:first-child>*{border-top:0}.pt tbody tr:last-child>*{border-bottom:0}
+.pt tbody tr[data-k]{cursor:pointer}
+.pt tr.sel td.nm,.pt tr.sel td.pc,.pt td.pc.hl{background:var(--sel)}.pt tr.sel td.nm{box-shadow:inset 3px 0 0 var(--ac)}
+.ln{display:flex;justify-content:space-between;gap:8px;text-align:left;font-weight:500;line-height:1.7;white-space:nowrap}.ln b{font-weight:700}
+.sm{display:block;font-size:9.5px;font-weight:500;margin-top:1px}
+.fn{font-size:11.5px;color:var(--mu);text-align:center;line-height:1.7;margin:4px 8px 0}.fn p{margin-bottom:2px}
+.dt{font-size:11px;color:var(--mu);text-align:center;margin-top:10px}
+@media(max-width:860px){.side{display:none}.list{width:230px}.tabs{display:flex}.det{padding:20px 14px}}
+@media(max-width:560px){.list{width:100%}.det{display:none;position:fixed;inset:0;padding:20px 12px;z-index:5}.show .det{display:block}.back{display:block}}
 </style>
 </head>
 <body>
-<div class="mac-app" id="app">
-  <!-- 왼쪽 Mac 사이드바 -->
-  <aside class="sidebar">
-    <div class="sidebar-header">
-      <div class="sidebar-logo">
-        <svg width="20" height="20" viewBox="0 0 28 28" fill="none">
-          <path d="M14 2.5c-1.8 0-3.3 1.2-3.8 2.8H8.5C6.6 5.3 5 6.9 5 8.8v13.7C5 24.4 6.6 26 8.5 26h11c1.9 0 3.5-1.6 3.5-3.5V8.8c0-1.9-1.6-3.5-3.5-3.5h-1.7C17.3 3.7 15.8 2.5 14 2.5zm0 1.5c1 0 1.8.8 1.8 1.8S15 7.6 14 7.6s-1.8-.8-1.8-1.8S13 4 14 4z" fill="white"/>
-        </svg>
-      </div>
-      <div>
-        <div class="header-title">AC+ 카탈로그</div>
-        <div class="header-subtitle">AppleCare+ 안내</div>
-      </div>
-    </div>
-
-    <div class="search-bar">
-      <div class="search-wrap">
-        <span class="search-icon">🔍</span>
-        <input class="search-input" type="search" placeholder="제품 검색..." id="searchInput" oninput="renderList()">
-        <span class="search-kbd">⌘K</span>
-      </div>
-    </div>
-
-    <nav class="nav-scroll" id="sidebarNav"></nav>
-
-    <div class="sidebar-footer">
-      <span>업데이트: 2026. 11. 29.</span>
-      <span id="footerVersion"></span>
-    </div>
-  </aside>
-
-  <!-- 모바일 가로 탭 (창 폭 900px 이하) -->
-  <div class="mobile-top-tabs" id="mobileTabs"></div>
-
-  <!-- 메인 워크스페이스 -->
-  <main class="workspace" id="workspace">
-    <section class="list-pane" id="listPane">
-      <div class="list-pane-header">
-        <div class="list-pane-title" id="listPaneTitle">전체</div>
-        <div class="list-pane-count" id="listPaneCount"></div>
-      </div>
-      <div class="product-list" id="productList"></div>
-    </section>
-
-    <section class="detail-pane" id="detailPane">
-      <div class="detail-mobile-header">
-        <button class="back-btn" onclick="closeDetail()">
-          <span style="font-size:18px; line-height:1;">‹</span> 뒤로
-        </button>
-        <span id="detailHeaderTitle" style="font-size:13px; font-weight:500; opacity:0.9; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;"></span>
-      </div>
-      <div class="detail-body" id="detailBody"></div>
-    </section>
-
-    <section class="full-pane" id="fullPane" style="display:none;"></section>
-  </main>
+<button class="lang" id="lang" type="button" title="한국어 / English" aria-label="한국어 / English 전환">한/영</button>
+<div class="app" id="app">
+  <aside class="side"><div class="brand" id="brand"></div><div class="sub0" id="sub0"></div><div id="nav"></div></aside>
+  <section class="list"><div class="lh" id="lh"></div><div class="tabs" id="tabs"></div><input class="q" id="q" type="search" placeholder="제품 검색…"><div class="items" id="items"></div></section>
+  <main class="det" id="det"></main>
 </div>
-
 <script>
-// ── 버전: 업데이트할 때마다 올림 (열 때마다 서버 최신본과 비교해 자동 새로고침) ──
-const APP_VERSION = '2026-11-29.1';
-document.getElementById('footerVersion').textContent = 'v' + APP_VERSION;
-
-(function(){
-  let busy = false, last = 0;
-  function banner(){
-    if (document.getElementById('updBanner')) return;
-    const d = document.createElement('div'); d.id = 'updBanner';
-    d.textContent = '새 버전으로 업데이트 중…';
-    d.style.cssText = 'position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:9999;background:#1d1d1f;color:#fff;font-size:13px;font-weight:600;padding:8px 14px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.2)';
-    (document.body || document.documentElement).appendChild(d);
-  }
-  async function checkUpdate(){
-    if (busy || location.protocol === 'file:') return;
-    const now = Date.now(); if (now - last < 20000) return;
-    busy = true; last = now;
-    try {
-      const r = await fetch(location.pathname, { cache: 'reload' });
-      if (!r.ok) return;
-      const m = (await r.text()).match(/const APP_VERSION = '([^']+)'/);
-      if (!m || m[1] === APP_VERSION) return;
-      let tried = null; try { tried = sessionStorage.getItem('acUpdTried'); } catch(e) {}
-      if (tried === m[1]) return;
-      try { sessionStorage.setItem('acUpdTried', m[1]); } catch(e) {}
-      banner();
-      setTimeout(() => location.reload(), 600);
-    } catch(e) {}
-    finally { busy = false; }
-  }
-  window.addEventListener('load', () => setTimeout(checkUpdate, 800));
-  window.addEventListener('pageshow', e => { if (e.persisted) checkUpdate(); });
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') checkUpdate(); });
-  window.addEventListener('focus', checkUpdate);
-})();
-
-const products = [
-  // ── Mac MacBook (신규 M5 상단) ──────────────────────
-  { id:34, cat:'mac', eol:false, isNew:true,  name:'MacBook Pro 16 PROLED', icon:'💻', price:799000, warrantyWith:3, warrantyWithout:1, battery:'무상', batteryWithout:null, screenDamage:120000, otherDamage:370000 },
-  { id:35, cat:'mac', eol:false, isNew:true,  name:'MacBook Pro 14 PROLED', icon:'💻', price:659000, warrantyWith:3, warrantyWithout:1, battery:'무상', batteryWithout:null, screenDamage:120000, otherDamage:370000 },
-  { id:36, cat:'mac', eol:false, isNew:true,  name:'MacBook Pro 14 (M6)', icon:'💻', price:499000, warrantyWith:3, warrantyWithout:1, battery:'무상', batteryWithout:null, screenDamage:120000, otherDamage:370000 },
-  { id:1,  cat:'mac', eol:false, isNew:true,  name:'MacBook Pro 16 (M5 Pro/Max)', icon:'💻', price:629000, warrantyWith:3, warrantyWithout:1, battery:'무상', batteryWithout:389000, screenDamage:120000, otherDamage:370000 },
-  { id:2,  cat:'mac', eol:false, isNew:true,  name:'MacBook Pro 14 (M5 Pro/Max)', icon:'💻', price:459000, warrantyWith:3, warrantyWithout:1, battery:'무상', batteryWithout:389000, screenDamage:120000, otherDamage:370000 },
-  { id:3,  cat:'mac', eol:false, isNew:true,  name:'MacBook Pro 14 (M5)', icon:'💻', price:459000, warrantyWith:3, warrantyWithout:1, battery:'무상', batteryWithout:389000, screenDamage:120000, otherDamage:370000 },
-  { id:4,  cat:'mac', eol:false, isNew:true,  name:'MacBook Air 15 (M5)', icon:'💻', price:379000, warrantyWith:3, warrantyWithout:1, battery:'무상', batteryWithout:309000, screenDamage:120000, otherDamage:370000 },
-  { id:5,  cat:'mac', eol:false, isNew:true,  name:'MacBook Air 13 (M5)', icon:'💻', price:329000, warrantyWith:3, warrantyWithout:1, battery:'무상', batteryWithout:279000, screenDamage:120000, otherDamage:370000 },
-  { id:19, cat:'mac', eol:false, isNew:true,  name:'MacBook Neo (A18 Pro)', icon:'💻', price:239000, warrantyWith:3, warrantyWithout:1, battery:'무상', batteryWithout:229000, screenDamage:79000, otherDamage:239000 },
-  // MacBook M4
-  { id:6,  cat:'mac', eol:true,  isNew:false, name:'MacBook Pro 16 (M4 Pro/Max)', icon:'💻', price:629000, warrantyWith:3, warrantyWithout:1, battery:'무상', batteryWithout:389000, screenDamage:120000, otherDamage:370000 },
-  { id:7,  cat:'mac', eol:true,  isNew:false, name:'MacBook Pro 14 (M4 Pro/Max)', icon:'💻', price:459000, warrantyWith:3, warrantyWithout:1, battery:'무상', batteryWithout:389000, screenDamage:120000, otherDamage:370000 },
-  { id:8,  cat:'mac', eol:true,  isNew:false, name:'MacBook Pro 14 (M4)', icon:'💻', price:459000, warrantyWith:3, warrantyWithout:1, battery:'무상', batteryWithout:389000, screenDamage:120000, otherDamage:370000 },
-  { id:9,  cat:'mac', eol:true,  isNew:false, name:'MacBook Air 15 (M4)', icon:'💻', price:379000, warrantyWith:3, warrantyWithout:1, battery:'무상', batteryWithout:309000, screenDamage:120000, otherDamage:370000 },
-  { id:10, cat:'mac', eol:true,  isNew:false, name:'MacBook Air 13 (M4)', icon:'💻', price:329000, warrantyWith:3, warrantyWithout:1, battery:'무상', batteryWithout:279000, screenDamage:120000, otherDamage:370000 },
-  // MacBook M3
-  { id:11, cat:'mac', eol:true,  isNew:false, name:'MacBook Air 15 (M3)', icon:'💻', price:379000, warrantyWith:3, warrantyWithout:1, battery:'무상', batteryWithout:299000, screenDamage:120000, otherDamage:370000 },
-  { id:12, cat:'mac', eol:true,  isNew:false, name:'MacBook Air 13 (M3)', icon:'💻', price:329000, warrantyWith:3, warrantyWithout:1, battery:'무상', batteryWithout:279000, screenDamage:120000, otherDamage:370000 },
-  // Desktop Mac
-  { id:72, cat:'mac', eol:false, isNew:true,  name:'iMac (M6)', icon:'🖥️', price:249000, warrantyWith:3, warrantyWithout:1, battery:null, batteryWithout:null, screenDamage:120000, otherDamage:370000 },
-  { id:13, cat:'mac', eol:true,  isNew:false, name:'iMac (M4)', icon:'🖥️', price:249000, warrantyWith:3, warrantyWithout:1, battery:null, batteryWithout:null, screenDamage:120000, otherDamage:370000 },
-  { id:14, cat:'mac', eol:false, isNew:true,  name:'Mac mini (M6/M5 Pro)', icon:'🖥️', price:159000, warrantyWith:3, warrantyWithout:1, battery:null, batteryWithout:null, screenDamage:120000, otherDamage:370000 },
-  { id:16, cat:'mac', eol:true,  isNew:false, name:'Mac mini (M4)', icon:'🖥️', price:159000, warrantyWith:3, warrantyWithout:1, battery:null, batteryWithout:null, screenDamage:120000, otherDamage:370000 },
-  { id:15, cat:'mac', eol:false, isNew:true,  name:'Mac Studio (M5 Max/M5 Ultra)', icon:'🖥️', price:249000, warrantyWith:3, warrantyWithout:1, battery:null, batteryWithout:null, screenDamage:120000, otherDamage:370000 },
-  { id:31, cat:'mac', eol:true,  isNew:false, name:'Mac Studio (M4 Max/M3 Ultra)', icon:'🖥️', price:249000, warrantyWith:3, warrantyWithout:1, battery:null, batteryWithout:null, screenDamage:120000, otherDamage:370000 },
-  { id:17, cat:'mac', eol:true,  isNew:false, name:'Pro Display XDR', icon:'🖥️', price:649000, warrantyWith:3, warrantyWithout:1, battery:null, batteryWithout:null, screenDamage:120000, otherDamage:370000 },
-  { id:32, cat:'mac', eol:false, isNew:true,  name:'Studio Display XDR', icon:'🖥️', price:489000, warrantyWith:3, warrantyWithout:1, battery:null, batteryWithout:null, screenDamage:120000, otherDamage:370000 },
-  { id:33, cat:'mac', eol:false, isNew:true,  name:'Studio Display (2026)', icon:'🖥️', price:259000, warrantyWith:3, warrantyWithout:1, battery:null, batteryWithout:null, screenDamage:120000, otherDamage:370000 },
-  { id:18, cat:'mac', eol:true,  isNew:false, name:'Apple Studio Display', icon:'🖥️', price:259000, warrantyWith:3, warrantyWithout:1, battery:null, batteryWithout:null, screenDamage:120000, otherDamage:370000 },
-  // ── iPad (M5 → M4 → M3 → 기타 순) ──────────────────────────────
-  { id:20, cat:'ipad', eol:false, isNew:true,  name:'iPad Pro 13 (M5)', icon:'ipad', price:279000, warrantyWith:2, warrantyWithout:1, battery:'무상', batteryWithout:305000, screenDamage:30000, otherDamage:120000, pencil:true },
-  { id:21, cat:'ipad', eol:false, isNew:true,  name:'iPad Pro 11 (M5)', icon:'ipad', price:249000, warrantyWith:2, warrantyWithout:1, battery:'무상', batteryWithout:305000, screenDamage:30000, otherDamage:120000, pencil:true },
-  { id:22, cat:'ipad', eol:true,  isNew:false, name:'iPad Pro 13 (M4)', icon:'ipad', price:279000, warrantyWith:2, warrantyWithout:1, battery:'무상', batteryWithout:305000, screenDamage:30000, otherDamage:120000, pencil:true },
-  { id:23, cat:'ipad', eol:true,  isNew:false, name:'iPad Pro 11 (M4)', icon:'ipad', price:249000, warrantyWith:2, warrantyWithout:1, battery:'무상', batteryWithout:305000, screenDamage:30000, otherDamage:120000, pencil:true },
-  { id:24, cat:'ipad', eol:false, isNew:true,  name:'iPad Air 13 (M4)', icon:'ipad', price:179000, warrantyWith:2, warrantyWithout:1, battery:'무상', batteryWithout:232000, screenDamage:30000, otherDamage:120000, pencil:true },
-  { id:25, cat:'ipad', eol:false, isNew:true,  name:'iPad Air 11 (M4)', icon:'ipad', price:149000, warrantyWith:2, warrantyWithout:1, battery:'무상', batteryWithout:185000, screenDamage:30000, otherDamage:120000, pencil:true },
-  { id:26, cat:'ipad', eol:true,  isNew:false, name:'iPad Air 13 (M3)', icon:'ipad', price:179000, warrantyWith:2, warrantyWithout:1, battery:'무상', batteryWithout:232000, screenDamage:30000, otherDamage:120000, pencil:true },
-  { id:27, cat:'ipad', eol:true,  isNew:false, name:'iPad Air 11 (M3)', icon:'ipad', price:149000, warrantyWith:2, warrantyWithout:1, battery:'무상', batteryWithout:185000, screenDamage:30000, otherDamage:120000, pencil:true },
-  { id:28, cat:'ipad', eol:false, isNew:true,  name:'iPad 11 (A16)', icon:'ipad', price:129000, warrantyWith:2, warrantyWithout:1, battery:'무상', batteryWithout:185000, screenDamage:30000, otherDamage:120000 },
-  { id:29, cat:'ipad', eol:true,  isNew:false, name:'iPad (10세대)', icon:'ipad', price:129000, warrantyWith:2, warrantyWithout:1, battery:'무상', batteryWithout:232000, otherDamage:50000 },
-  { id:73, cat:'ipad', eol:false, isNew:true,  name:'iPad mini (A20 Pro · OLED)', icon:'ipad', price:149000, warrantyWith:2, warrantyWithout:1, battery:'무상', batteryWithout:null, screenDamage:30000, otherDamage:120000, pencil:true },
-  { id:30, cat:'ipad', eol:true,  isNew:false, name:'iPad mini (A17 Pro)', icon:'ipad', price:129000, warrantyWith:2, warrantyWithout:1, battery:'무상', batteryWithout:232000, screenDamage:30000, otherDamage:120000 },
-  // ── iPhone ──────────────────────────────────────────────
-  { id:39, cat:'iphone', eol:false, isNew:true,  foldable:true, name:'iPhone Duo', icon:'duo', price:549000, warrantyWith:2, warrantyWithout:1, battery:'무상', batteryWithout:349000, frontScreen:40000, coverLayer:29000, innerScreen:120000, backGlass:40000, rearCamera:120000, otherDamage:120000, oow:{ front:559000, cover:79000, inner:1649000, back:299000, cam:339000, other:2469000 } },
-  { id:37, cat:'iphone', eol:false, isNew:true,  name:'iPhone 18 Pro Max', icon:'📱', price:359000, warrantyWith:2, warrantyWithout:1, battery:'무상', batteryWithout:179000, backGlass:40000, frontScreen:40000, otherDamage:120000 },
-  { id:38, cat:'iphone', eol:false, isNew:true,  name:'iPhone 18 Pro', icon:'📱', price:359000, warrantyWith:2, warrantyWithout:1, battery:'무상', batteryWithout:179000, backGlass:40000, frontScreen:40000, otherDamage:120000 },
-  { id:40, cat:'iphone', eol:false, isNew:false, name:'iPhone Air', icon:'📱', price:359000, warrantyWith:2, warrantyWithout:1, battery:'무상', batteryWithout:179000, backGlass:40000, frontScreen:40000, rearCamera:120000, otherDamage:120000 },
-  { id:41, cat:'iphone', eol:true,  isNew:false, name:'iPhone 17 Pro Max', icon:'📱', price:329000, warrantyWith:2, warrantyWithout:1, battery:'무상', batteryWithout:179000, backGlass:40000, frontScreen:40000, otherDamage:120000 },
-  { id:42, cat:'iphone', eol:true,  isNew:false, name:'iPhone 17 Pro', icon:'📱', price:329000, warrantyWith:2, warrantyWithout:1, battery:'무상', batteryWithout:179000, backGlass:40000, frontScreen:40000, otherDamage:120000 },
-  { id:43, cat:'iphone', eol:false, isNew:false, name:'iPhone 17', icon:'📱', price:259000, warrantyWith:2, warrantyWithout:1, battery:'무상', batteryWithout:146000, backGlass:40000, frontScreen:40000, rearCamera:120000, otherDamage:120000 },
-  { id:44, cat:'iphone', eol:false, isNew:false, name:'iPhone 17e', icon:'📱', price:209000, warrantyWith:2, warrantyWithout:1, battery:'무상', batteryWithout:146000, backGlass:40000, frontScreen:40000, rearCamera:120000, otherDamage:120000 },
-  { id:45, cat:'iphone', eol:true,  isNew:false, name:'iPhone 16 Pro Max', icon:'📱', price:329000, warrantyWith:2, warrantyWithout:1, battery:'무상', batteryWithout:146000, screenDamage:40000, otherDamage:120000 },
-  { id:46, cat:'iphone', eol:true,  isNew:false, name:'iPhone 16 Pro', icon:'📱', price:329000, warrantyWith:2, warrantyWithout:1, battery:'무상', batteryWithout:146000, screenDamage:40000, otherDamage:120000 },
-  { id:47, cat:'iphone', eol:true,  isNew:false, name:'iPhone 16 Plus', icon:'📱', price:259000, warrantyWith:2, warrantyWithout:1, battery:'무상', batteryWithout:146000, screenDamage:40000, otherDamage:120000 },
-  { id:48, cat:'iphone', eol:true,  isNew:false, name:'iPhone 16', icon:'📱', price:259000, warrantyWith:2, warrantyWithout:1, battery:'무상', batteryWithout:146000, screenDamage:40000, otherDamage:120000 },
-  { id:49, cat:'iphone', eol:true,  isNew:false, name:'iPhone 16e', icon:'📱', price:179000, warrantyWith:2, warrantyWithout:1, battery:'무상', batteryWithout:146000, screenDamage:40000, otherDamage:120000 },
-  // ── Apple Watch ──────────────────────────────────────────────
-  { id:57, cat:'aw', eol:false, isNew:true,  name:'Apple Watch Ultra 4', icon:'⌚', price:149000, warrantyWith:2, warrantyWithout:1, battery:'무상', batteryWithout:146000, otherDamage:100000 },
-  { id:58, cat:'aw', eol:false, isNew:true,  name:'Apple Watch Series 12', icon:'⌚', price:119000, warrantyWith:2, warrantyWithout:1, battery:'무상', batteryWithout:146000, otherDamage:80000 },
-  { id:50, cat:'aw', eol:true,  isNew:false, name:'Apple Watch Ultra 3', icon:'⌚', price:149000, warrantyWith:2, warrantyWithout:1, battery:'무상', batteryWithout:146000, otherDamage:100000 },
-  { id:51, cat:'aw', eol:true,  isNew:false, name:'Apple Watch Series 11', icon:'⌚', price:119000, warrantyWith:2, warrantyWithout:1, battery:'무상', batteryWithout:146000, otherDamage:80000 },
-  { id:52, cat:'aw', eol:false, isNew:false, name:'Apple Watch SE 3', icon:'⌚', price:79000, warrantyWith:2, warrantyWithout:1, battery:'무상', batteryWithout:146000, otherDamage:80000 },
-  { id:53, cat:'aw', eol:true,  isNew:false, name:'Apple Watch Ultra 2', icon:'⌚', price:149000, warrantyWith:2, warrantyWithout:1, battery:'무상', batteryWithout:146000, otherDamage:100000 },
-  { id:54, cat:'aw', eol:true,  isNew:false, name:'Apple Watch S10 Titanium', icon:'⌚', price:119000, warrantyWith:2, warrantyWithout:1, battery:'무상', batteryWithout:146000, otherDamage:80000 },
-  { id:55, cat:'aw', eol:true,  isNew:false, name:'Apple Watch S10 Aluminium', icon:'⌚', price:119000, warrantyWith:2, warrantyWithout:1, battery:'무상', batteryWithout:146000, otherDamage:80000 },
-  { id:56, cat:'aw', eol:true,  isNew:false, name:'Apple Watch SE 2', icon:'⌚', price:79000, warrantyWith:2, warrantyWithout:1, battery:'무상', batteryWithout:146000, otherDamage:80000 },
-  // ── AirPods ──────────────────────────────────────────────
-  { id:60, cat:'airpods', eol:false, isNew:true,  name:'AirPods Max', icon:'🎧', price:99000, warrantyWith:2, warrantyWithout:1, battery:'무상', batteryWithout:119000, otherDamage:40000 },
-  { id:61, cat:'airpods', eol:false, isNew:true,  name:'AirPods Pro', icon:'🎧', price:79000, warrantyWith:2, warrantyWithout:1, battery:'무상', batteryWithout:69000, otherDamage:40000 },
-  { id:62, cat:'airpods', eol:false, isNew:true,  name:'AirPods 4/5', icon:'🎧', price:69000, warrantyWith:2, warrantyWithout:1, battery:'무상', batteryWithout:69000, otherDamage:40000 },
-  { id:63, cat:'airpods', eol:false, isNew:true,  name:'Beats Headphones', icon:'🎧', price:69000, warrantyWith:2, warrantyWithout:1, battery:'무상', batteryWithout:null, otherDamage:40000 },
-  // ── Apple TV ──────────────────────────────────────────────
-  { id:71, cat:'appletv', eol:false, isNew:true,  name:'Apple TV 4K (4세대)', icon:'appletv', price:69000, warrantyWith:3, warrantyWithout:1, battery:null, batteryWithout:null, otherDamage:19000 },
-  { id:70, cat:'appletv', eol:true,  isNew:false, name:'Apple TV 4K (3세대)', icon:'appletv', price:34000, warrantyWith:3, warrantyWithout:1, battery:null, batteryWithout:null, otherDamage:19000 },
-];
-
-const IPAD_SVG_LIST = `<svg viewBox="0 0 34 26" width="28" height="21" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="32" height="24" rx="2.8" fill="#f5f5f7" stroke="#1d1d1f" stroke-width="1.5"/><rect x="3.4" y="3.4" width="27.2" height="19.2" rx="1.1" fill="#ffffff"/><rect x="5.00" y="5.00" width="3.4" height="3.4" rx="0.95" fill="#5AC8FA"/><rect x="9.75" y="5.00" width="3.4" height="3.4" rx="0.95" fill="#34C759"/><rect x="14.50" y="5.00" width="3.4" height="3.4" rx="0.95" fill="#FF9500"/><rect x="19.25" y="5.00" width="3.4" height="3.4" rx="0.95" fill="#FF3B30"/><rect x="24.00" y="5.00" width="3.4" height="3.4" rx="0.95" fill="#5856D6"/><rect x="5.00" y="9.75" width="3.4" height="3.4" rx="0.95" fill="#FF2D55"/><rect x="9.75" y="9.75" width="3.4" height="3.4" rx="0.95" fill="#FFCC00"/><rect x="14.50" y="9.75" width="3.4" height="3.4" rx="0.95" fill="#30B0C7"/><rect x="19.25" y="9.75" width="3.4" height="3.4" rx="0.95" fill="#AF52DE"/><rect x="24.00" y="9.75" width="3.4" height="3.4" rx="0.95" fill="#4CD964"/><rect x="5.00" y="14.50" width="3.4" height="3.4" rx="0.95" fill="#007AFF"/><rect x="9.75" y="14.50" width="3.4" height="3.4" rx="0.95" fill="#FF6482"/><rect x="14.50" y="14.50" width="3.4" height="3.4" rx="0.95" fill="#A2845E"/><rect x="19.25" y="14.50" width="3.4" height="3.4" rx="0.95" fill="#64D2FF"/><rect x="24.00" y="14.50" width="3.4" height="3.4" rx="0.95" fill="#FFD60A"/></svg>`;
-const IPAD_SVG_DETAIL = `<svg viewBox="0 0 34 26" width="76" height="58" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="32" height="24" rx="2.8" fill="#f5f5f7" stroke="#1d1d1f" stroke-width="1.1"/><rect x="3.4" y="3.4" width="27.2" height="19.2" rx="1.1" fill="#ffffff"/><rect x="5.00" y="5.00" width="3.4" height="3.4" rx="0.95" fill="#5AC8FA"/><rect x="9.75" y="5.00" width="3.4" height="3.4" rx="0.95" fill="#34C759"/><rect x="14.50" y="5.00" width="3.4" height="3.4" rx="0.95" fill="#FF9500"/><rect x="19.25" y="5.00" width="3.4" height="3.4" rx="0.95" fill="#FF3B30"/><rect x="24.00" y="5.00" width="3.4" height="3.4" rx="0.95" fill="#5856D6"/><rect x="5.00" y="9.75" width="3.4" height="3.4" rx="0.95" fill="#FF2D55"/><rect x="9.75" y="9.75" width="3.4" height="3.4" rx="0.95" fill="#FFCC00"/><rect x="14.50" y="9.75" width="3.4" height="3.4" rx="0.95" fill="#30B0C7"/><rect x="19.25" y="9.75" width="3.4" height="3.4" rx="0.95" fill="#AF52DE"/><rect x="24.00" y="9.75" width="3.4" height="3.4" rx="0.95" fill="#4CD964"/><rect x="5.00" y="14.50" width="3.4" height="3.4" rx="0.95" fill="#007AFF"/><rect x="9.75" y="14.50" width="3.4" height="3.4" rx="0.95" fill="#FF6482"/><rect x="14.50" y="14.50" width="3.4" height="3.4" rx="0.95" fill="#A2845E"/><rect x="19.25" y="14.50" width="3.4" height="3.4" rx="0.95" fill="#64D2FF"/><rect x="24.00" y="14.50" width="3.4" height="3.4" rx="0.95" fill="#FFD60A"/></svg>`;
-const APPLETV_SVG_LIST = `<svg viewBox="0 0 26 26" width="24" height="24" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="24" height="24" rx="4.4" fill="#0b0b0d"/><g transform="translate(13 13) scale(0.3) translate(-17 -13)"><path d="M20.36 13.72c-.02-2.05 1.67-3.03 1.75-3.08-.95-1.39-2.44-1.58-2.97-1.6-1.26-.13-2.47.74-3.11.74-.64 0-1.63-.73-2.68-.71-1.38.02-2.65.8-3.36 2.03-1.43 2.49-.37 6.17 1.03 8.19.68.99 1.49 2.1 2.55 2.06 1.02-.04 1.41-.66 2.65-.66 1.24 0 1.58.66 2.66.64 1.1-.02 1.8-1 2.47-2 .78-1.15 1.1-2.26 1.12-2.32-.02-.01-2.15-.83-2.17-3.29z" fill="#ffffff"/><path d="M18.3 7.72c.56-.69.94-1.63.84-2.58-.81.03-1.79.54-2.37 1.22-.52.6-.98 1.57-.85 2.5.9.07 1.82-.46 2.38-1.14z" fill="#ffffff"/></g></svg>`;
-const APPLETV_SVG_DETAIL = `<svg viewBox="0 0 26 26" width="66" height="66" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="24" height="24" rx="4.4" fill="#0b0b0d"/><g transform="translate(13 13) scale(0.3) translate(-17 -13)"><path d="M20.36 13.72c-.02-2.05 1.67-3.03 1.75-3.08-.95-1.39-2.44-1.58-2.97-1.6-1.26-.13-2.47.74-3.11.74-.64 0-1.63-.73-2.68-.71-1.38.02-2.65.8-3.36 2.03-1.43 2.49-.37 6.17 1.03 8.19.68.99 1.49 2.1 2.55 2.06 1.02-.04 1.41-.66 2.65-.66 1.24 0 1.58.66 2.66.64 1.1-.02 1.8-1 2.47-2 .78-1.15 1.1-2.26 1.12-2.32-.02-.01-2.15-.83-2.17-3.29z" fill="#ffffff"/><path d="M18.3 7.72c.56-.69.94-1.63.84-2.58-.81.03-1.79.54-2.37 1.22-.52.6-.98 1.57-.85 2.5.9.07 1.82-.46 2.38-1.14z" fill="#ffffff"/></g></svg>`;
-const DUO_SVG_LIST = `<svg viewBox="0 0 34 26" width="28" height="21" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="4" width="12" height="18" rx="1.8" fill="#f5f5f7" stroke="#1d1d1f" stroke-width="1.4"/><rect x="5.4" y="5.4" width="9.2" height="15.2" rx="0.7" fill="#ffffff"/><rect x="6.6" y="6.6" width="2.4" height="2.4" rx="0.6" fill="#5AC8FA"/><rect x="10.0" y="6.6" width="2.4" height="2.4" rx="0.6" fill="#FF9500"/><rect x="6.6" y="9.8" width="2.4" height="2.4" rx="0.6" fill="#FF2D55"/><rect x="10.0" y="9.8" width="2.4" height="2.4" rx="0.6" fill="#34C759"/><rect x="18" y="4" width="12" height="18" rx="1.8" fill="#f5f5f7" stroke="#1d1d1f" stroke-width="1.4"/><rect x="19.4" y="5.4" width="9.2" height="15.2" rx="0.7" fill="#ffffff"/><rect x="20.6" y="6.6" width="2.4" height="2.4" rx="0.6" fill="#007AFF"/><rect x="24.0" y="6.6" width="2.4" height="2.4" rx="0.6" fill="#AF52DE"/><rect x="20.6" y="9.8" width="2.4" height="2.4" rx="0.6" fill="#FFCC00"/><rect x="24.0" y="9.8" width="2.4" height="2.4" rx="0.6" fill="#64D2FF"/><line x1="17" y1="4.5" x2="17" y2="21.5" stroke="#1d1d1f" stroke-width="0.98" opacity="0.35"/></svg>`;
-const DUO_SVG_DETAIL = `<svg viewBox="0 0 34 26" width="76" height="58" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="4" width="12" height="18" rx="1.8" fill="#f5f5f7" stroke="#1d1d1f" stroke-width="0.9"/><rect x="5.4" y="5.4" width="9.2" height="15.2" rx="0.7" fill="#ffffff"/><rect x="6.6" y="6.6" width="2.4" height="2.4" rx="0.6" fill="#5AC8FA"/><rect x="10.0" y="6.6" width="2.4" height="2.4" rx="0.6" fill="#FF9500"/><rect x="6.6" y="9.8" width="2.4" height="2.4" rx="0.6" fill="#FF2D55"/><rect x="10.0" y="9.8" width="2.4" height="2.4" rx="0.6" fill="#34C759"/><rect x="18" y="4" width="12" height="18" rx="1.8" fill="#f5f5f7" stroke="#1d1d1f" stroke-width="0.9"/><rect x="19.4" y="5.4" width="9.2" height="15.2" rx="0.7" fill="#ffffff"/><rect x="20.6" y="6.6" width="2.4" height="2.4" rx="0.6" fill="#007AFF"/><rect x="24.0" y="6.6" width="2.4" height="2.4" rx="0.6" fill="#AF52DE"/><rect x="20.6" y="9.8" width="2.4" height="2.4" rx="0.6" fill="#FFCC00"/><rect x="24.0" y="9.8" width="2.4" height="2.4" rx="0.6" fill="#64D2FF"/><line x1="17" y1="4.5" x2="17" y2="21.5" stroke="#1d1d1f" stroke-width="0.63" opacity="0.35"/></svg>`;
-
-function iconHtml(p, detail) {
-  if (p.icon === 'ipad') return detail ? IPAD_SVG_DETAIL : IPAD_SVG_LIST;
-  if (p.icon === 'duo') return detail ? DUO_SVG_DETAIL : DUO_SVG_LIST;
-  if (p.icon === 'appletv') return detail ? APPLETV_SVG_DETAIL : APPLETV_SVG_LIST;
-  return p.icon;
-}
-
-const navItems = [
-  { id:'all', label:'전체', icon:'📋', group:'catalog' },
-  { id:'mac', label:'Mac', icon:'💻', group:'catalog' },
-  { id:'ipad', label:'iPad', icon:'🟦', group:'catalog' },
-  { id:'iphone', label:'iPhone', icon:'📱', group:'catalog' },
-  { id:'aw', label:'Apple Watch', icon:'⌚', group:'catalog' },
-  { id:'airpods', label:'AirPods', icon:'🎧', group:'catalog' },
-  { id:'appletv', label:'Apple TV', icon:'📺', group:'catalog' },
-  { id:'other', label:'교환/환불 규정', icon:'📄', group:'info' },
-  { id:'contact', label:'업데이트 및 문의', icon:'ℹ️', group:'info' },
-];
-const catLabels = { mac:'Mac', ipad:'iPad', iphone:'iPhone', aw:'Apple Watch', airpods:'AirPods', appletv:'Apple TV', other:'교환/환불 규정' };
-
-let currentLang = 'en';
-let currentTab = 'all';
-let selectedProductId = null;
-let currentFiltered = [];
-
-function renderContact() {
-  return `<div class="trade-wrap">
-    <div style="background:#f9f9fb; border:1px solid #e5e5ea; border-radius:16px; padding:48px 24px;">
-      <div style="font-size:20px; font-weight:700; color:#1d1d1f; margin-bottom:8px;">업데이트 및 문의</div>
-      <div style="font-size:18px; font-weight:600; color:#1d1d1f;">○○매장 담당자</div>
-      <div style="font-size:13px; color:#8e8e93; margin-top:14px;">업데이트: 2026. 11. 29.</div>
-      <div style="font-size:12px; color:#aeaeb2; margin-top:4px;">버전 ${APP_VERSION}</div>
-    </div>
-  </div>`;
-}
-
-const policyData = {
-  en: {
-    title: 'Purchase Agreement',
-    items: [
-      { num:1, text:'Unopened products may be returned or exchanged within 30 days of purchase when accompanied by the original receipt and payment method.', sub:'*Products with damaged or tampered packaging, or Configure-to-Order (CTO) models, are not eligible for return.', red:false },
-      { num:2, text:'Once opened, products cannot be returned or exchanged due to customer damage or change of mind.', sub:'', red:true },
-      { num:3, text:'Our team will help confirm the product details with you before checkout. Please double-check the model and specifications on the box before opening to ensure you have received the correct item.', sub:'', red:false },
-      { num:4, text:'<u>iPhone</u> : For defective products, exchanges or refunds are not available through the store—please visit an Apple Authorized Service Provider with your receipt for repair or replacement; products may be eligible for exchange within 30 days, subject to Apple\'s evaluation.', sub:'', red:false },
-      { num:5, text:'<u>Mac, iPad, Watch, AirPods</u> : For defective products, store exchanges or refunds are only available after verification at an Apple Authorized Service Provider within 10 days of purchase—please bring your receipt and all original components.', sub:'*Initial defects may include: the device does not power on, the screen does not display, or the input device (touchscreen or keyboard) is non-functional.', red:false },
-      { num:6, text:'Minor surface marks such as light scratches or dents may occur due to the materials or manufacturing process. These cosmetic issues are not considered defects and are handled at the discretion of the authorized service technician.', sub:'*We strongly recommend recording a video during unboxing to document the product\'s condition.', red:true },
-      { num:7, text:'If you purchased AppleCare+, please check your receipt before opening to ensure it was included in your purchase.', sub:'', red:false },
-      { num:8, text:'For customers with AppleCare+ for iPad, your Apple Pencil and Apple Keyboard are also covered during the warranty period. To activate coverage, please contact Apple Support to register the serial numbers of your accessories.', sub:'', red:false },
-    ],
-    footer: '**If you need any of the following services, please let us know:',
-    links: ['Personal setup assistance']
-  },
-  zh: {
-    title: '购买协议',
-    items: [
-      { num:1, text:'未开封的产品，可在购买之日起30天内，凭有效收据及原支付方式申请退换或退款。', sub:'*包装破损、已拆封或定制型号（CTO）的产品不予退换。', red:false },
-      { num:2, text:'产品一经开封，因人为损坏或个人原因（如改变主意）恕不接受退换。', sub:'', red:true },
-      { num:3, text:'付款前，工作人员会协助您核对商品型号及规格。请在开封前再次核对包装盒上的型号及规格，确保收到的是正确商品。', sub:'', red:false },
-      { num:4, text:'<u>iPhone</u>：如产品存在初始故障，店内不提供退换服务。请携带有效收据前往 Apple 授权服务提供商安排维修或更换。是否符合30天内更换新机条件，需经 Apple 授权服务提供商。', sub:'', red:false },
-      { num:5, text:'<u>Mac, iPad, Watch, AirPods</u>：如产品存在质量问题，须在购买之日起10天内前往 Apple 授权服务提供商检测，经确认后方可在本店申请换货或退款。', sub:'*初始故障包括但不限于：无法开机、屏幕无显示、触控屏或键盘无响应等。', red:false },
-      { num:6, text:'由于材质或制造工艺原因，产品表面可能存在轻微划痕或小凹痕，非质量问题。是否属于质量问题，以Apple 授权服务提供商务人员的检测结果为准。', sub:'*建议您在开箱时录制视频，以便记录产品状况。', red:true },
-      { num:7, text:'请您在开封前确认收据是否包含 AppleCare+ 服务项目。', sub:'', red:false },
-      { num:8, text:'如您为 iPad 购买了 AppleCare+，您的 Apple Pencil 与 Apple Keyboard 亦包含在保修范围内。请联系 Apple 支持登记配件序列号，以激活保障。', sub:'', red:false },
-    ],
-    footer: '**如果您需要以下任何服务，请联系我们：',
-    links: ['个人设置帮助']
-  },
-  id: {
-    title: 'Perjanjian Pembelian',
-    items: [
-      { num:1, text:'Produk yang belum dibuka dapat dikembalikan atau ditukar dalam waktu 30 hari sejak tanggal pembelian, dengan menunjukkan struk asli dan metode pembayaran yang sama.', sub:'*Produk dengan kemasan rusak atau telah dibuka, serta model Configure-to-Order (CTO), tidak dapat dikembalikan atau ditukar.', red:false },
-      { num:2, text:'Setelah produk dibuka, pengembalian atau penukaran tidak dapat dilakukan karena kerusakan oleh pelanggan atau perubahan pikiran.', sub:'', red:true },
-      { num:3, text:'Staf kami akan membantu mengonfirmasi model dan spesifikasi produk sebelum pembayaran. Harap periksa kembali model dan spesifikasi pada kotak sebelum membuka segel untuk memastikan produk yang diterima sudah benar.', sub:'', red:false },
-      { num:4, text:'<u>iPhone</u> : Untuk produk dengan cacat awal, toko tidak menyediakan penukaran atau pengembalian dana. Silakan membawa struk pembelian dan mengunjungi Apple Authorized Service Provider untuk perbaikan atau penggantian. Kelayakan penggantian dalam 30 hari akan ditentukan oleh Apple.', sub:'', red:false },
-      { num:5, text:'<u>Mac, iPad, Watch, AirPods</u> : Untuk cacat produk, pelanggan harus mengunjungi Apple Authorized Service Provider dalam waktu 10 hari sejak pembelian untuk pemeriksaan. Setelah diverifikasi, penukaran atau pengembalian dana dapat diproses di toko dengan membawa struk dan semua aksesori asli.', sub:'* Cacat awal meliputi: perangkat tidak menyala, layar tidak menampilkan gambar, atau layar sentuh/keyboard tidak berfungsi.', red:false },
-      { num:6, text:'Goresan ringan atau penyok kecil akibat bahan atau proses produksi bukan dianggap sebagai cacat. Penilaian akhir ditentukan oleh teknisi resmi Apple.', sub:'*Sangat disarankan untuk merekam video saat membuka kemasan.', red:true },
-      { num:7, text:'Jika Anda membeli AppleCare+, harap periksa struk untuk memastikan layanan tersebut telah disertakan.', sub:'', red:false },
-      { num:8, text:'Jika Anda membeli AppleCare+, harap periksa struk untuk memastikan layanan tersebut telah disertakan. Untuk pelanggan iPad dengan AppleCare+, Apple Pencil dan Apple Keyboard juga tercakup. Silakan hubungi Apple Support untuk mendaftarkan nomor seri aksesori.', sub:'', red:false },
-    ],
-    footer: '** Jika Anda memerlukan layanan berikut, silakan beri tahu kami:',
-    links: ['Bantuan pengaturan pribadi']
-  },
-  vi: {
-    title: 'Thỏa Thuận Mua Hàng',
-    items: [
-      { num:1, text:'Sản phẩm chưa mở hộp có thể được đổi hoặc trả trong vòng 30 ngày kể từ ngày mua, khi có hóa đơn gốc và phương thức thanh toán ban đầu.', sub:'*Sản phẩm có bao bì bị hư hỏng, đã mở hoặc là mẫu Configure-to-Order (CTO) sẽ không được đổi/trả.', red:false },
-      { num:2, text:'Sau khi mở hộp, sản phẩm không thể đổi hoặc trả do hư hỏng từ phía khách hàng hoặc thay đổi ý định.', sub:'', red:true },
-      { num:3, text:'Nhân viên sẽ hỗ trợ xác nhận mẫu mã và thông số trước khi thanh toán. Vui lòng kiểm tra kỹ mẫu và thông số trên hộp trước khi mở để đảm bảo đúng sản phẩm.', sub:'', red:false },
-      { num:4, text:'<u>iPhone</u> : Đối với lỗi ban đầu, cửa hàng không hỗ trợ đổi hoặc hoàn tiền. Vui lòng mang hóa đơn đến Apple Authorized Service Provider để sửa chữa hoặc thay thế. Việc đủ điều kiện đổi máy trong 30 ngày sẽ do Apple đánh giá.', sub:'', red:false },
-      { num:5, text:'<u>Mac, iPad, Watch, AirPods</u> : Nếu có lỗi sản phẩm, khách hàng cần đến Apple Authorized Service Provider trong vòng 10 ngày kể từ ngày mua để kiểm tra. Sau khi xác nhận, cửa hàng sẽ xử lý đổi hoặc hoàn tiền khi có đầy đủ hóa đơn và phụ kiện.', sub:'*Lỗi ban đầu bao gồm: không lên nguồn, màn hình không hiển thị, cảm ứng hoặc bàn phím không hoạt động.', red:false },
-      { num:6, text:'Vết trầy xước nhẹ hoặc móp nhỏ do vật liệu hoặc quy trình sản xuất không được xem là lỗi. Quyết định cuối cùng thuộc về kỹ thuật viên Apple.', sub:'*Khuyến nghị quay video khi mở hộp.', red:true },
-      { num:7, text:'Nếu bạn mua AppleCare+, vui lòng kiểm tra hóa đơn trước khi mở hộp.', sub:'', red:false },
-      { num:8, text:'Đối với iPad có AppleCare+, Apple Pencil và Apple Keyboard cũng được bảo hành. Vui lòng liên hệ Apple Support để đăng ký số sê-ri.', sub:'', red:false },
-    ],
-    footer: '**Nếu bạn cần các dịch vụ sau, vui lòng liên hệ:',
-    links: ['Hỗ trợ cài đặt cá nhân']
-  },
-  th: {
-    title: 'ข้อตกลงการซื้อสินค้า',
-    items: [
-      { num:1, text:'สินค้าที่ยังไม่ได้เปิดกล่อง สามารถเปลี่ยนหรือคืนสินค้าได้ภายใน 30 วันนับจากวันที่ซื้อ โดยต้องแสดง ใบเสร็จรับเงินตัวจริงและใช้วิธีการชำระเงินเดิม', sub:'* สินค้าที่บรรจุภัณฑ์ชำรุด ถูกเปิดแล้ว หรือเป็นรุ่นสั่งผลิตพิเศษ (Configure-to-Order: CTO) ไม่สามารถเปลี่ยนหรือคืนได้', red:false },
-      { num:2, text:'เมื่อเปิดกล่องสินค้าแล้ว จะไม่สามารถเปลี่ยนหรือคืนสินค้าได้ ในกรณีที่เกิดความเสียหายจากลูกค้าหรือเปลี่ยนใจ', sub:'', red:true },
-      { num:3, text:'ก่อนชำระเงิน พนักงานของเราจะช่วยตรวจสอบรุ่นและรายละเอียดสินค้า กรุณา ตรวจสอบรุ่นและสเปกบนกล่องอีกครั้งก่อนเปิด เพื่อให้แน่ใจว่าได้รับสินค้าที่ถูกต้อง', sub:'', red:false },
-      { num:4, text:'<u>iPhone</u> : กรณีพบความบกพร่องจากโรงงาน ทางร้าน ไม่สามารถดำเนินการเปลี่ยนหรือคืนเงินได้โดยตรง กรุณานำใบเสร็จไปที่ Apple Authorized Service Provider เพื่อรับการตรวจสอบ ซ่อมแซม หรือเปลี่ยนสินค้า การพิจารณาสิทธิ์เปลี่ยนเครื่องภายใน 30 วันขึ้นอยู่กับการประเมินของ Apple', sub:'', red:false },
-      { num:5, text:'<u>Mac, iPad, Watch, AirPods</u> : หากพบปัญหาคุณภาพสินค้า ต้องนำสินค้าไปตรวจสอบที่ Apple Authorized Service Provider ภายใน 10 วันนับจากวันที่ซื้อ หลังจากได้รับการยืนยันแล้ว จึงสามารถดำเนินการเปลี่ยนหรือคืนเงินที่ร้านได้ โดยต้องนำ ใบเสร็จและอุปกรณ์ทั้งหมดมาครบถ้วน', sub:'*ความบกพร่องเบื้องต้น เช่น เครื่องไม่ติด หน้าจอไม่แสดงผล ระบบสัมผัสหรือแป้นพิมพ์ไม่ทำงาน', red:false },
-      { num:6, text:'รอยขีดข่วนเล็กน้อยหรือรอยบุบที่เกิดจากวัสดุหรือกระบวนการผลิต ไม่ถือเป็นความบกพร่องของสินค้า ทั้งนี้ขึ้นอยู่กับดุลยพินิจของช่างผู้ให้บริการที่ได้รับอนุญาตจาก Apple', sub:'*ขอแนะนำให้บันทึกวิดีโอขณะเปิดกล่องสินค้าเพื่อเป็นหลักฐานสภาพสินค้า', red:true },
-      { num:7, text:'หากคุณซื้อ AppleCare+ กรุณาตรวจสอบ ใบเสร็จก่อนเปิดกล่องเพื่อยืนยันว่ามีรายการดังกล่าว', sub:'', red:false },
-      { num:8, text:'สำหรับลูกค้าที่ซื้อ AppleCare+ สำหรับ iPad นั้น Apple Pencil และ Apple Keyboard จะได้รับความคุ้มครองภายใต้การรับประกันด้วย กรุณาติดต่อ Apple Support เพื่อลงทะเบียนหมายเลขซีเรียลของอุปกรณ์เสริม', sub:'', red:false },
-    ],
-    footer: '**หากคุณต้องการบริการดังต่อไปนี้ กรุณาแจ้งเจ้าหน้าที่ของเรา:',
-    links: ['บริการตั้งค่าเครื่องส่วนตัว']
-  }
+const $=id=>document.getElementById(id);
+let lang='ko';
+const EN={
+'AC+ 카탈로그':'AC+ Catalog','AppleCare+ 가격 안내':'AppleCare+ Price Guide','제품 검색…':'Search products…',
+'품목':'Product','구매 금액':'Purchase Price',
+'배터리 서비스':'Battery Service','화면 손상':'Screen Damage','화면 및 후면 유리 손상':'Screen & Back Glass Damage','후면 카메라 손상':'Rear Camera Damage','기타 우발적 손상':'Other Accidental Damage',
+'무상':'Free of charge','서비스 담당자에게 문의':'Contact a service representative',
+'교체가 필요한<br>부품에 따라 금액 상이':'Price varies by<br>parts needing replacement',
+'Apple 브랜드 액세서리 제한 보증':'Apple-branded accessory limited warranty',
+'시리즈 배터리 보증':'series battery warranty',
+'커버레이어':'Cover layer','후면 유리':'Back glass','외부 디스플레이':'Outer display','외부 및 후면 유리':'Outer display & back glass','내부 디스플레이':'Inner display',
+'후면 유리 손상':'Back glass damage','화면 및 후면 유리':'Screen & back glass',
+'셀룰러':'Cellular','Units(1개당)':'Units (per unit)','Units / Case (1개당)':'Units / Case (per unit)',
+'등록 시 함께 적용':'Applied upon registration','iPad AppleCare+ 등록 시 함께 적용':'Applied with iPad AppleCare+ registration',
+'티타늄':'Titanium','알루미늄':'Aluminum','무선':'Wireless','Magic Keyboard Folio 포함':'Magic Keyboard Folio included','Folio 포함':'Folio included',
+'iPhone을 위한':'iPhone','Mac을 위한':'Mac','iPad를 위한':'iPad','Apple Watch와 AirPods을 위한':'Apple Watch and AirPods',
+'2026. 10. 29. 기준':'As of Oct 29, 2026',
+'iPad AppleCare+ 구매 시 Apple Pencil 및 Magic Keyboard의 보증이 구입일로부터 최대 2년까지 연장되며, 우발적인 손상도 횟수 제한 없이 보장합니다.':'With iPad AppleCare+, the warranty on Apple Pencil and Magic Keyboard is extended up to 2 years from the date of purchase, and accidental damage is covered with no limit on the number of incidents.'
 };
+const t=k=>lang==='en'?(EN[k]??k):k;
+const T=(k,e)=>lang==='en'?e:k;
+const W=n=>lang==='en'?'₩'+n.toLocaleString('en-US'):n.toLocaleString('ko-KR')+'원';
+const c=(h,o={})=>`<td${o.k?` class="${o.k}"`:''}${o.r?` rowspan="${o.r}"`:''}${o.c?` colspan="${o.c}"`:''}>${h}</td>`;
+const nm=(n,s)=>c(n+(s?`<span class="sm">(${t(s)})</span>`:''),{k:'nm'});
+const pc=(p,r)=>c(W(p),{k:'pc',r});
+const tr=(k,h)=>`<tr data-k="${k}">${h}</tr>`;
+const ls=a=>a.map(([l,v])=>`<div class="ln"><span>${t(l)}</span><b>${W(v)}</b></div>`).join('');
+const two=(a,b,l1,l2)=>`${t(l1)} : ${W(a)}<br>${t(l2)} : ${W(b)}`;
+const TH=()=>T('<th>AppleCare+<br>미적용 시</th><th class="rd">AppleCare+<br>적용 시</th>','<th>Without<br>AppleCare+</th><th class="rd">With<br>AppleCare+</th>');
+const std1=()=>`<th rowspan="2">${t('품목')}</th><th rowspan="2">AppleCare+<br>${t('구매 금액')}</th>`;
+const head=(row1,row2,gs)=>`<thead><tr>${row1}${gs.map(g=>`<th colspan="2">${t(g)}</th>`).join('')}</tr><tr>${row2}${TH().repeat(gs.length)}</tr></thead>`;
+const table=(h,body)=>`<div class="sc"><table class="pt">${h}<tbody>${body}</tbody></table></div>`;
+const NOTE2=()=>T('최대 2년간 횟수 제한 없이 우발적인 손상 보장과 배터리 서비스를 통해 제품을 더 안심하고 사용할 수 있습니다. 배터리 성능이 80% 미만이면 무상 교체를 제공하며, 채팅과 전화로 우선 지원을 받을 수 있습니다. Apple 공인 서비스 제공업체는 자체적으로 요금을 책정할 수 있으므로, 자세한 예상 비용은 제공업체에 문의하세요. AppleCare+ 플랜이 적용되는 서비스의 경우 본인 부담금은 Apple 및 모든 Apple 공인 서비스 제공업체에서 동일합니다.',
+ 'Enjoy up to 2 years of unlimited incidents of accidental damage coverage and battery service for added peace of mind. If battery capacity falls below 80%, a free replacement is provided, and you get priority support by chat and phone. Apple Authorized Service Providers may set their own prices, so please ask the provider for an estimate. For services covered by an AppleCare+ plan, the out-of-pocket fee is the same at Apple and all Apple Authorized Service Providers.');
+const NOTE3=()=>NOTE2().replace(T('최대 2년간','up to 2 years'),T('최대 3년간','up to 3 years'));
+const ASK=()=>t('서비스 담당자에게 문의'), VAR=()=>t('교체가 필요한<br>부품에 따라 금액 상이');
+const FN=a=>`<div class="fn">${a.map(x=>`<p>${x}</p>`).join('')}</div>`;
 
-const langFlags = { en:'🇺🇸', zh:'🇨🇳', id:'🇮🇩', vi:'🇻🇳', th:'🇹🇭' };
-
-function setLang(lang) {
-  currentLang = lang;
-  document.getElementById('fullPane').innerHTML = renderPolicy();
+/* ───── iPhone ───── */
+const IP=[
+ {n:'iPhone Duo',p:549000},{n:'iPhone 18 Pro Max',p:359000},{n:'iPhone 18 Pro',p:359000},
+ {n:'iPhone Air',p:359000},{n:'iPhone 17',p:259000},{n:'iPhone 17e',p:209000}];
+function iphone(){
+ const scr=(a,d)=>ls([[T('화면 손상','Screen damage'),a],['후면 유리 손상',240000],['화면 및 후면 유리',d]]);
+ let b=tr(0,nm('iPhone Duo')+pc(549000)+c(W(349000))+c(t('무상'),{k:'rd',r:6})
+  +c(ls([['커버레이어',79000],['후면 유리',299000],['외부 디스플레이',559000],['외부 및 후면 유리',759000],['내부 디스플레이',1649000]]),{k:'mu'})
+  +c(ls([['커버레이어',29000],['후면 유리',40000],['외부 디스플레이',40000],['내부 디스플레이',120000]]),{k:'rd mu'})
+  +c(W(339000))+c(W(120000),{k:'rd',r:6})+c(W(2469000))+c(W(120000),{k:'rd',r:6}));
+ b+=tr(1,nm('iPhone 18 Pro Max')+pc(359000,3)+c(W(179000))+c(scr(559000,695000),{k:'mu'})+c(`${W(40000)}<span class="sm">(${T('화면 및 후면 '+W(80000),'Screen & back: '+W(80000))})</span>`,{k:'rd',r:5})+c(W(368000))+c(W(1379000)));
+ b+=tr(2,nm('iPhone 18 Pro')+c(W(179000))+c(scr(499000,635000),{k:'mu'})+c(W(368000))+c(W(1299000)));
+ b+=tr(3,nm('iPhone Air')+c(W(179000))+c(scr(499000,635000),{k:'mu'})+c(W(229000))+c(W(1229000)));
+ b+=tr(4,nm('iPhone 17')+pc(259000)+c(W(146000))+c(scr(499000,635000),{k:'mu'})+c(W(229000))+c(W(1039000)));
+ b+=tr(5,nm('iPhone 17e')+pc(209000)+c(W(146000))+c(scr(360000,495000),{k:'mu'})+c(W(205000))+c(W(839000)));
+ return table(head(std1(),'',['배터리 서비스','화면 및 후면 유리 손상','후면 카메라 손상','기타 우발적 손상']),b)+FN([NOTE2()]);
 }
 
-function renderPolicy() {
-  const d = policyData[currentLang];
-  const flags = Object.entries(langFlags).map(([k,f]) =>
-    `<button class="lang-btn${currentLang===k?' active':''}" onclick="setLang('${k}')">${f}</button>`
-  ).join('');
-  const items = d.items.map(item => `
-    <li class="policy-item${item.red?' red':''}">
-      <span class="policy-num">${item.num}.</span>
-      <span class="policy-text">${item.text}${item.sub?`<span class="policy-sub">${item.sub}</span>`:''}</span>
-    </li>`).join('');
-  const links = d.links.map(l => `<span class="policy-footer-link">${l}</span>`).join(' | ');
-  return `<div class="policy-wrap">
-    <div class="lang-switcher">${flags}</div>
-    <div class="policy-title">${d.title}</div>
-    <ul class="policy-list">${items}</ul>
-    <div class="policy-footer">${d.footer}<div class="policy-footer-links">${links}</div></div>
-  </div>`;
+/* ───── Mac ───── */
+const MAC=[
+ ['MacBook Neo','',239000,229000],['MacBook Pro 16 PROLED','M5 Pro / Max',799000,389000],['MacBook Pro 14 PROLED','M5 Pro / Max',659000,359000],
+ ['MacBook Pro 16','M5 Pro / Max',629000,389000],['MacBook Pro 14','M5 Pro / Max',599000,359000],['MacBook Pro 14','M6',499000,359000],
+ ['MacBook Air 15','M5',379000,309000],['MacBook Air 13','M5',329000,279000],
+ ['iMac','M6',279000],['Mac mini','M6',159000],['Mac Studio','M5 Max / M5 Ultra',249000],['Studio Display','',229000],['Studio Display XDR','',459000]];
+function mac(){
+ const n=MAC.length;
+ const b=MAC.map((x,i)=>{
+  let h=nm(x[0],x[1])+pc(x[2]);
+  if(x[3]){h+=c(W(x[3]));if(i===0)h+=c(t('무상'),{k:'rd',r:8})}
+  else if(i===8)h+=c(`<b>${t('Apple 브랜드 액세서리 제한 보증')}</b><span class="sm">Magic Keyboard, Mouse<br>${t('시리즈 배터리 보증')}</span><b style="color:var(--ac)">${W(45000)}</b>`,{c:2,r:3});
+  else if(i>10)h+=c('-',{c:2});
+  if(i===0)h+=c(VAR(),{r:n});
+  if(i<2)h+=c(W(i?120000:79000),{k:'rd',r:i?n-1:1});
+  if(i===0)h+=c(VAR(),{r:n});
+  if(i<2)h+=c(W(i?370000:239000),{k:'rd',r:i?n-1:1});
+  return tr(i,h);
+ }).join('');
+ return table(head(std1(),'',['배터리 서비스','화면 손상','기타 우발적 손상']),b)+FN([NOTE3()]);
 }
 
-function renderNav() {
-  const counts = { all: products.length };
-  products.forEach(p => { counts[p.cat] = (counts[p.cat] || 0) + 1; });
-
-  const catalogHtml = navItems.filter(n => n.group === 'catalog').map(n => `
-    <div class="nav-item${currentTab===n.id?' active':''}" onclick="setTab('${n.id}')">
-      <span class="nav-item-icon">${n.icon}</span>
-      <span class="nav-item-label">${n.label}</span>
-      <span class="nav-item-count">${counts[n.id] || 0}</span>
-    </div>`).join('');
-
-  const infoHtml = navItems.filter(n => n.group === 'info').map(n => `
-    <div class="nav-item${currentTab===n.id?' active':''}" onclick="setTab('${n.id}')">
-      <span class="nav-item-icon">${n.icon}</span>
-      <span class="nav-item-label">${n.label}</span>
-    </div>`).join('');
-
-  document.getElementById('sidebarNav').innerHTML = `
-    <div class="nav-section-label">제품군</div>
-    ${catalogHtml}
-    <div class="nav-divider"></div>
-    <div class="nav-section-label">안내</div>
-    ${infoHtml}
-  `;
-
-  document.getElementById('mobileTabs').innerHTML = navItems.map(n =>
-    `<div class="m-tab${currentTab===n.id?' active':''}" onclick="setTab('${n.id}')">${n.label}</div>`
-  ).join('');
+/* ───── iPad ───── */
+const PAD=[
+ ['iPad Pro 13','M5',279000,305000,1827000,1907000],['iPad Pro 11','M5',249000,279000,1587000,1667000],
+ ['iPad Air 13','M4',179000,232000,1115000,1195000],['iPad Air 11','M4',149000,205000,875000,955000],
+ ['iPad mini','A20 Pro',149000,185000,835000,918000],['iPad','A16',129000,185000,605000,685000]];
+function ipad(){
+ let b=PAD.map((x,i)=>tr(i,nm(x[0],x[1])+pc(x[2])+c(W(x[3]))+(i===0?c(t('무상'),{k:'rd',r:8})+c(ASK(),{r:9})+c(W(30000),{k:'rd',r:9}):'')+c(two(x[4],x[5],'Wi-Fi','셀룰러'),{k:'mu'})+(i===0?c(W(120000),{k:'rd',r:6}):''))).join('');
+ b+=tr(6,nm('Apple Pencil','USB-C')+c(`iPad<br>AppleCare+<span class="sm">${t('등록 시 함께 적용')}</span>`,{k:'pc',r:3})+c(W(44000),{r:2})+c(W(104000))+c(W(30000),{k:'rd',r:3}));
+ b+=tr(7,nm('Apple Pencil Pro')+c(W(169000)));
+ b+=tr(8,nm('Magic Keyboard','Magic Keyboard Folio 포함')+c('-')+c('-',{k:'rd'})+c('-'));
+ return table(head(std1(),'',['배터리 서비스','화면 손상','기타 우발적 손상']),b)+FN([t('iPad AppleCare+ 구매 시 Apple Pencil 및 Magic Keyboard의 보증이 구입일로부터 최대 2년까지 연장되며, 우발적인 손상도 횟수 제한 없이 보장합니다.'),NOTE3()]);
 }
 
-function setTab(tab) {
-  currentTab = tab;
-  closeDetail();
-  renderNav();
-  renderList();
+/* ───── Apple Watch · AirPods ───── */
+const WA=[
+ {n:'Ultra 4',g:'Apple Watch',p:149000},{n:'Series 12',s:'티타늄',g:'Apple Watch',p:119000},{n:'Series 12',s:'알루미늄',g:'Apple Watch',p:119000},{n:'SE 3',g:'Apple Watch',p:79000},
+ {n:'AirPods Max 2',g:'AirPods',p:99000},{n:'AirPods Pro 3',g:'AirPods',p:79000},{n:'AirPods 5',s:'무선',g:'AirPods',p:69000},{n:'AirPods 5',g:'AirPods',p:69000}];
+function watch(){
+ const w=tr(0,nm('Ultra 4')+pc(149000)+c(W(146000),{r:4})+c(t('무상'),{k:'rd',r:4})+c(W(739000))+c(W(100000),{k:'rd'}))
+  +tr(1,nm('Series 12','티타늄')+pc(119000)+c(W(619000))+c(W(80000),{k:'rd',r:3}))
+  +tr(2,nm('Series 12','알루미늄')+pc(119000)+c(two(480000,559000,'GPS','셀룰러'),{k:'mu'}))
+  +tr(3,nm('SE 3')+pc(79000)+c(two(305000,349000,'GPS','셀룰러'),{k:'mu'}));
+ const u=(a,b)=>`${t('Units(1개당)')} : ${W(a)}<br>Case : ${W(b)}`;
+ const a=tr(4,nm('AirPods Max 2')+pc(99000)+c(W(119000))+c(t('무상'),{k:'rd',r:4})+c(ASK())+c(W(40000),{k:'rd',r:4}))
+  +tr(5,nm('AirPods Pro 3')+pc(79000)+c(`${t('Units / Case (1개당)')}<br>${W(69000)}`,{r:3})+c(u(130000,130000),{k:'mu'}))
+  +tr(6,nm('AirPods 5','무선')+pc(69000,2)+c(u(95000,95000),{k:'mu'}))
+  +tr(7,nm('AirPods 5')+c(u(95000,85000),{k:'mu'}));
+ const gs=['배터리 서비스','기타 우발적 손상'],r2=`<th>${t('품목')}</th><th>AppleCare+<br>${t('구매 금액')}</th>`;
+ return table(head('<th colspan="2">Apple Watch</th>',r2,gs),w)+table(head('<th colspan="2">AirPods</th>',r2,gs),a)+FN([NOTE2()]);
 }
 
-function renderList() {
-  const search = document.getElementById('searchInput').value.trim().toLowerCase();
-  const listPane = document.getElementById('listPane');
-  const detailPane = document.getElementById('detailPane');
-  const fullPane = document.getElementById('fullPane');
-  const list = document.getElementById('productList');
+const CATS={
+ 'iPhone':{t:'iPhone을 위한',items:IP,html:iphone},
+ 'Mac':{t:'Mac을 위한',items:MAC.map(x=>({n:x[0],s:x[1],p:x[2]})),html:mac},
+ 'iPad':{t:'iPad를 위한',items:[...PAD.map(x=>({n:x[0],s:x[1],p:x[2]})),{n:'Apple Pencil',s:'USB-C',p:null},{n:'Apple Pencil Pro',p:null},{n:'Magic Keyboard',s:'Folio 포함',p:null}],html:ipad},
+ 'Apple Watch · AirPods':{t:'Apple Watch와 AirPods을 위한',items:WA,html:watch}
+};
+let cat='iPhone',sel=0;
+const names=Object.keys(CATS);
 
-  if (!search && (currentTab === 'contact' || currentTab === 'other')) {
-    listPane.style.display = 'none';
-    detailPane.style.display = 'none';
-    fullPane.style.display = 'block';
-    fullPane.innerHTML = currentTab === 'contact' ? renderContact() : renderPolicy();
-    return;
-  }
-
-  listPane.style.display = '';
-  detailPane.style.display = '';
-  fullPane.style.display = 'none';
-
-  const activeNav = navItems.find(n => n.id === currentTab);
-  document.getElementById('listPaneTitle').textContent = search ? `'${search}' 검색 결과` : (activeNav ? activeNav.label : '전체');
-
-  let filtered = products;
-  if (currentTab !== 'all' && currentTab !== 'other' && currentTab !== 'contact') {
-    filtered = filtered.filter(p => p.cat === currentTab);
-  }
-  if (search) filtered = filtered.filter(p => p.name.toLowerCase().includes(search));
-
-  const catOrder = [];
-  products.forEach(x => { if (!catOrder.includes(x.cat)) catOrder.push(x.cat); });
-  const rank = x => x.eol ? 2 : (x.isNew ? 0 : 1);
-  filtered = filtered.map((x, i) => [x, i]).sort((a, b) =>
-    (catOrder.indexOf(a[0].cat) - catOrder.indexOf(b[0].cat)) || (rank(a[0]) - rank(b[0])) || (a[1] - b[1])
-  ).map(a => a[0]);
-
-  currentFiltered = filtered;
-  document.getElementById('listPaneCount').textContent = `${filtered.length}개`;
-
-  if (!filtered.length) {
-    list.innerHTML = '<div class="empty-state"><div class="empty-icon">🔍</div>검색 결과가 없습니다</div>';
-    document.getElementById('detailBody').innerHTML = '<div class="empty-state"><div class="empty-icon">💻</div>왼쪽 목록에서 제품을 선택해 주세요</div>';
-    return;
-  }
-
-  if (!selectedProductId || !filtered.some(p => p.id === selectedProductId)) {
-    selectedProductId = filtered[0].id;
-  }
-
-  let html = '', lastCat = null;
-  filtered.forEach(p => {
-    if ((currentTab === 'all' || search) && p.cat !== lastCat) {
-      html += `<div class="category-header">${catLabels[p.cat]}</div>`;
-      lastCat = p.cat;
-    }
-    const eol = p.eol ? '<span class="eol-badge">EOL</span>' : '';
-    const isNew = p.isNew ? '<span class="new-badge">NEW</span>' : '';
-    const price = p.price ? `₩${p.price.toLocaleString()}` : (p.priceTbd ? '확인 중' : '-');
-    const selectedClass = p.id === selectedProductId ? ' selected' : '';
-    html += `
-      <div class="product-card${selectedClass}" data-id="${p.id}" onclick="selectProduct(${p.id}, true)">
-        <div class="product-icon">${iconHtml(p, false)}</div>
-        <div class="product-info">
-          <div class="product-name">${p.name}${eol}${isNew}</div>
-          <div class="product-meta">AppleCare+${p.warrantyWith ? ' · ' + p.warrantyWith + '년 보장' : ''}</div>
-        </div>
-        <div>
-          <div class="product-price">${price}</div>
-          <div class="product-price-label">AC+ 가격</div>
-        </div>
-      </div>`;
-  });
-  list.innerHTML = html;
-  renderDetail(selectedProductId);
+function nav(){
+ $('nav').innerHTML=names.map(k=>`<button class="nav ${k===cat?'on':''}" data-c="${k}">${k}<span>${CATS[k].items.length}</span></button>`).join('');
+ $('tabs').innerHTML=names.map(k=>`<button class="${k===cat?'on':''}" data-c="${k}">${k.replace('Apple Watch · AirPods','Watch·AirPods')}</button>`).join('');
+ document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{cat=b.dataset.c;sel=0;$('q').value='';render()});
 }
-
-function selectProduct(id, openMobile) {
-  selectedProductId = id;
-  document.querySelectorAll('.product-card').forEach(el => {
-    el.classList.toggle('selected', Number(el.dataset.id) === id);
-  });
-  renderDetail(id);
-  if (openMobile && window.innerWidth <= 900) {
-    document.getElementById('detailPane').classList.add('mobile-open');
-  }
+function list(){
+ const q=$('q').value.trim().toLowerCase(),it=CATS[cat].items;let g='',h='';
+ it.forEach((x,i)=>{
+  if(!((x.n+t(x.s||'')).toLowerCase().includes(q)))return;
+  if(x.g&&x.g!==g){g=x.g;h+=`<div class="gl">${g}</div>`}
+  h+=`<button class="it ${i===sel?'on':''}" data-i="${i}"><b>${x.n}${x.s?` <i>(${t(x.s)})</i>`:''}</b><small>${x.p?W(x.p):t('iPad AppleCare+ 등록 시 함께 적용')}</small></button>`;
+ });
+ $('lh').textContent=cat;$('items').innerHTML=h;
+ document.querySelectorAll('.it').forEach(b=>b.onclick=()=>{pick(+b.dataset.i);$('app').classList.add('show')});
 }
-
-function renderDetail(id) {
-  const p = products.find(x => x.id === id);
-  if (!p) return;
-  document.getElementById('detailHeaderTitle').textContent = p.name;
-
-  let rows = '';
-  if (p.price) {
-    rows += `<tr><td>보증 기간</td><td>${p.warrantyWithout}년</td><td class="highlight"><strong>${p.warrantyWith}년</strong></td></tr>`;
-    if (p.foldable) {
-      const w = v => '₩' + v.toLocaleString();
-      rows += `<tr><td>배터리 서비스</td><td>${w(p.batteryWithout)}</td><td class="highlight"><strong>${p.battery}</strong></td></tr>`;
-      rows += `<tr><td>외부 화면 파손</td><td>${w(p.oow.front)}</td><td class="highlight"><strong>${w(p.frontScreen)}</strong></td></tr>`;
-      rows += `<tr><td>커버 레이어 손상</td><td>${w(p.oow.cover)}</td><td class="highlight"><strong>${w(p.coverLayer)}</strong></td></tr>`;
-      rows += `<tr><td>내부 화면 파손</td><td>${w(p.oow.inner)}</td><td class="highlight"><strong>${w(p.innerScreen)}</strong></td></tr>`;
-      rows += `<tr><td>후면 유리 파손</td><td>${w(p.oow.back)}</td><td class="highlight"><strong>${w(p.backGlass)}</strong></td></tr>`;
-      rows += `<tr><td>후면 카메라 파손</td><td>${w(p.oow.cam)}</td><td class="highlight"><strong>${w(p.rearCamera)}</strong></td></tr>`;
-      rows += `<tr><td>기타 손상</td><td>${w(p.oow.other)}</td><td class="highlight"><strong>${w(p.otherDamage)}</strong></td></tr>`;
-    } else {
-      if (p.battery !== undefined && p.battery !== null) {
-        rows += `<tr><td>배터리 서비스</td><td>${p.batteryWithout ? '₩'+p.batteryWithout.toLocaleString() : '-'}</td><td class="highlight"><strong>${p.battery}</strong></td></tr>`;
-      }
-      if (p.backGlass) {
-        rows += `<tr><td>후면 유리 파손</td><td>₩${(p.backGlass*6).toLocaleString()}~</td><td class="highlight"><strong>₩${p.backGlass.toLocaleString()}</strong></td></tr>`;
-        rows += `<tr><td>전면 화면 파손</td><td>₩${((p.frontScreen||p.backGlass)*10).toLocaleString()}~</td><td class="highlight"><strong>₩${(p.frontScreen||p.backGlass).toLocaleString()}</strong></td></tr>`;
-        if (p.rearCamera) {
-          rows += `<tr><td>후면 카메라 파손</td><td>₩${(p.rearCamera*2).toLocaleString()}~</td><td class="highlight"><strong>₩${p.rearCamera.toLocaleString()}</strong></td></tr>`;
-        }
-      } else if (p.screenDamage) {
-        rows += `<tr><td>화면/외관 파손</td><td>부품 비용별 상이</td><td class="highlight"><strong>₩${p.screenDamage.toLocaleString()}</strong></td></tr>`;
-      }
-      if (p.otherDamage) {
-        rows += `<tr><td>기타 손상</td><td>부품 비용별 상이</td><td class="highlight"><strong>₩${p.otherDamage.toLocaleString()}</strong></td></tr>`;
-      }
-      if (p.pencil) {
-        rows += `<tr><td>Apple Pencil 또는 iPad 키보드</td><td>1년 / ₩169,000~</td><td class="highlight"><strong>₩30,000</strong></td></tr>`;
-      }
-    }
-  }
-
-  const tableHtml = p.price && rows ? `
-    <div class="section-label">보장 혜택 비교</div>
-    <table class="compare-table">
-      <tr><th>항목</th><th>제한 보증</th><th class="highlight">AC+ 적용 시</th></tr>
-      ${rows}
-    </table>` : '';
-
-  const eolHtml = p.eol ? `<div class="eol-notice">⚠️ EOL 제품 — 재고 소진 후 판매 종료</div>` : '';
-  const newHtml = p.isNew ? `<div class="new-notice">✨ 신규 제품</div>` : '';
-  const descHtml = p.desc ? `<div class="desc-box">${p.desc}</div>` : '';
-
-  document.getElementById('detailBody').innerHTML = `
-    <div class="detail-hero">
-      <div class="detail-product-img">${iconHtml(p, true)}</div>
-      <div class="detail-hero-info">
-        <div class="detail-title">${p.name}</div>
-        ${p.price ? `
-          <div class="detail-price-row">
-            <div class="detail-price">₩${p.price.toLocaleString()}</div>
-            <div class="detail-price-label">AppleCare+ 가격</div>
-          </div>
-          ${p.warrantyWith ? `<div class="detail-monthly-wrap">
-            <span class="detail-monthly">월 ${Math.ceil(p.price / (p.warrantyWith * 12)).toLocaleString()}원</span>
-            <span class="detail-monthly-sub">(AC+ 가격 ÷ ${p.warrantyWith * 12}개월 · 보장 ${p.warrantyWith}년)</span>
-          </div>` : ''}
-        ` : (p.priceTbd ? `
-          <div class="detail-price-row">
-            <div class="detail-price" style="font-size:22px;color:#8e8e93;">가격 확인 중</div>
-          </div>
-        ` : '')}
-      </div>
-    </div>
-    ${eolHtml}${newHtml}${descHtml}${tableHtml}
-    ${p.price ? `<div class="info-box">
-      <div class="info-box-row"><span class="info-dot">•</span><span>Apple 공인 서비스 및 지원 보증 제공</span></div>
-      <div class="info-box-row"><span class="info-dot">•</span><span>우선 기술 지원 제공</span></div>
-      <div class="info-box-row"><span class="info-dot">•</span><span>우발적 손상 횟수 제한 없음</span></div>
-      <div class="info-box-row"><span class="info-dot">•</span><span>배터리 잔여 용량 80% 미만 시 무상 교체</span></div>
-    </div>` : ''}`;
+function mark(){
+ document.querySelectorAll('.pt tr[data-k]').forEach(r=>r.classList.toggle('sel',+r.dataset.k===sel));
+ document.querySelectorAll('.pt tbody').forEach(tb=>{
+  const rows=[...tb.rows],si=rows.findIndex(r=>r.classList.contains('sel'));
+  tb.querySelectorAll('td.pc').forEach(td=>td.classList.remove('hl'));
+  if(si<0)return;
+  rows.forEach((r,i)=>r.querySelectorAll('td.pc[rowspan]').forEach(td=>{if(si>=i&&si<i+td.rowSpan)td.classList.add('hl')}));
+ });
+ const tt=document.querySelector('.pt tr.sel');if(tt&&tt.scrollIntoView)tt.scrollIntoView({block:'nearest'});
 }
-
-function closeDetail() {
-  document.getElementById('detailPane').classList.remove('mobile-open');
+function pick(i){sel=i;list();mark()}
+function title(){
+ const s=t(CATS[cat].t);
+ return lang==='en'?`<em>AppleCare+</em> for ${s}`:`${s} <em>AppleCare+</em>`;
 }
-
-// Mac 키보드 단축키: ⌘K / '/' 로 검색, ↑ / ↓ 로 제품 이동
-document.addEventListener('keydown', function(e) {
-  const input = document.getElementById('searchInput');
-  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-    e.preventDefault();
-    input.focus();
-    input.select();
-    return;
-  }
-  if (e.key === '/' && document.activeElement !== input) {
-    e.preventDefault();
-    input.focus();
-    return;
-  }
-  if (e.key === 'Escape' && document.activeElement === input) {
-    input.value = '';
-    input.blur();
-    renderList();
-    return;
-  }
-  if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && document.activeElement !== input && currentFiltered.length) {
-    e.preventDefault();
-    const idx = currentFiltered.findIndex(p => p.id === selectedProductId);
-    const nextIdx = e.key === 'ArrowDown'
-      ? Math.min(currentFiltered.length - 1, idx + 1)
-      : Math.max(0, idx - 1);
-    const next = currentFiltered[nextIdx];
-    if (next) {
-      selectProduct(next.id, false);
-      const card = document.querySelector(`.product-card[data-id="${next.id}"]`);
-      if (card) card.scrollIntoView({ block: 'nearest' });
-    }
-  }
-});
-
-(function(){
-  renderNav();
-  try {
-    const c = new URLSearchParams(location.search).get('c');
-    const map = { iPhone:'iphone', iPad:'ipad', Mac:'mac', Watch:'aw', AirPods:'airpods', AppleTV:'appletv' };
-    if (c && map[c]) { setTab(map[c]); return; }
-  } catch(e) {}
-  renderList();
-})();
+function detail(){
+ const C=CATS[cat];
+ $('det').innerHTML=`<button class="back" id="bk">‹ ${T('목록','List')}</button><div class="pg"><div class="ti"><span class="lo">🍎</span><span>${title()}</span></div>${C.html()}<div class="dt">${t('2026. 10. 29. 기준')}</div></div>`;
+ $('bk').onclick=()=>$('app').classList.remove('show');
+ document.querySelectorAll('.pt tr[data-k]').forEach(r=>r.onclick=()=>pick(+r.dataset.k));
+ $('det').scrollTop=0;mark();
+}
+function fit(){
+ document.querySelectorAll('.sc').forEach(w=>{
+  const x=w.firstElementChild;x.style.zoom=1;
+  const r=w.clientWidth/x.scrollWidth;
+  if(r<1)x.style.zoom=Math.max(r,.55);
+ });
+}
+function chrome(){
+ $('brand').textContent=t('AC+ 카탈로그');$('sub0').textContent=t('AppleCare+ 가격 안내');
+ $('q').placeholder=t('제품 검색…');$('html').lang=lang;
+}
+window.addEventListener('resize',fit);
+function render(){chrome();nav();list();detail();fit()}
+$('lang').onclick=()=>{lang=lang==='ko'?'en':'ko';const y=$('det').scrollTop;render();$('det').scrollTop=y};
+$('q').oninput=list;
+render();
 </script>
 </body>
 </html>
