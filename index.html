@@ -3,27 +3,35 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>AC+ 카탈로그 차트</title>
+<title>AppleCare+ 카탈로그</title>
 <style>
 :root{--bg:#f5f5f7;--pane:#fff;--bd:#e5e5ea;--tx:#1d1d1f;--mu:#8e8e93;--ac:#d70015;--sel:#e8f0fe;--rd:rgba(215,0,21,.06);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#1c1c1e;--pane:#2c2c2e;--bd:#3a3a3c;--tx:#f5f5f7;--mu:#98989d;--ac:#ff453a;--sel:#1f3556;--rd:rgba(255,69,58,.1)}}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
 body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI','Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:var(--bg);color:var(--tx);-webkit-font-smoothing:antialiased}
-.app{display:flex;height:100%;overflow:hidden}
-.side{width:196px;flex-shrink:0;background:var(--bg);border-right:1px solid var(--bd);padding:20px 10px}
+.app{display:grid;grid-template-columns:196px 250px minmax(0,1fr);height:100%;overflow:hidden}
+.side{min-width:0;overflow-y:auto;background:var(--bg);border-right:1px solid var(--bd);padding:20px 10px}
 .brand{font-size:15px;font-weight:700;padding:0 10px 2px}.sub0{font-size:11px;color:var(--mu);padding:0 10px 16px}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;padding:8px 10px;border:0;border-radius:8px;background:none;color:var(--tx);font-size:14px;cursor:pointer;text-align:left}
 .nav.on{background:var(--sel);font-weight:600}.nav span{color:var(--mu);font-size:12px}
-.list{width:250px;flex-shrink:0;background:var(--pane);border-right:1px solid var(--bd);display:flex;flex-direction:column}
+.list{min-width:0;min-height:0;background:var(--pane);border-right:1px solid var(--bd);display:flex;flex-direction:column}
 .lh{padding:16px 16px 8px;font-size:17px;font-weight:700}
-.q{margin:0 12px 8px;padding:7px 10px;border:1px solid var(--bd);border-radius:9px;background:var(--bg);color:var(--tx);font-size:13px;outline:none}
+.sq{padding:0 4px 14px}.q{display:block;width:100%;padding:7px 10px;border:1px solid var(--bd);border-radius:9px;background:var(--bg);color:var(--tx);font-size:13px;outline:none}
 .items{overflow-y:auto;flex:1;padding:0 8px 12px}
 .gl{font-size:11px;color:var(--mu);font-weight:600;padding:10px 10px 4px}
 .it{display:block;width:100%;text-align:left;border:0;background:none;color:var(--tx);padding:9px 10px;border-radius:9px;cursor:pointer}
 .it.on{background:var(--sel)}.it b{display:block;font-size:14px;font-weight:600}.it b i{font-style:normal;font-size:12px;color:var(--mu);font-weight:500}.it small{font-size:12px;color:var(--mu)}
-.tabs{display:none;gap:6px;padding:0 12px 8px;flex-wrap:wrap}.tabs button{flex:1;padding:6px 4px;border:1px solid var(--bd);border-radius:9px;background:none;color:var(--tx);font-size:12px}.tabs button.on{background:var(--sel);font-weight:600}
-.det{flex:1;min-width:0;overflow-y:auto;background:var(--pane);padding:52px 22px 28px}
+.nl{font-size:11px;font-weight:600;color:var(--mu);padding:10px 10px 6px;letter-spacing:.3px}.nd{height:1px;background:var(--bd);margin:10px 8px}
+.app.info{grid-template-columns:196px minmax(0,1fr)}.app.info .list{display:none}
+.pw{max-width:740px;margin:0 auto}.ls{display:flex;gap:10px;margin-bottom:24px;flex-wrap:wrap}
+.lb{width:50px;height:50px;border-radius:12px;border:2px solid var(--bd);background:var(--bg);font-size:24px;cursor:pointer;display:flex;align-items:center;justify-content:center}.lb:hover{border-color:var(--mu)}.lb.on{border-color:var(--tx);background:var(--tx)}
+.pti{font-size:24px;font-weight:700;margin-bottom:22px}.pli{list-style:none}
+.pit{display:flex;gap:12px;margin-bottom:16px;font-size:14px;line-height:1.7}.pit.red{color:var(--ac);font-weight:500}
+.pn{font-weight:700;flex-shrink:0;min-width:20px}.ptx{flex:1}.ps{display:block;font-size:12px;color:var(--mu);margin-top:4px;font-weight:400}
+.pf{margin-top:24px;padding-top:18px;border-top:1px solid var(--bd);font-size:13px;color:var(--mu);line-height:1.7}.pfl{display:flex;gap:12px;margin-top:6px}.pfk{color:#007aff;text-decoration:underline}
+.cw{max-width:560px;margin:40px auto;text-align:center}.cb{background:var(--bg);border:1px solid var(--bd);border-radius:16px;padding:48px 24px}
+.det{min-width:0;min-height:0;overflow-y:auto;background:var(--pane);padding:52px 22px 28px}
 .lang{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:16px;z-index:20;border:0;border-radius:8px;background:#007aff;color:#fff;font-size:13px;font-weight:600;padding:6px 14px;cursor:pointer;box-shadow:0 2px 6px rgba(0,122,255,.3)}
 .lang:hover{background:#0a6be0}.lang:active{transform:scale(.96)}
 .back{display:none;border:0;background:none;color:var(--ac);font-size:14px;margin-bottom:12px;cursor:pointer}
@@ -46,22 +54,22 @@ body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI','Appl
 .sm{display:block;font-size:9.5px;font-weight:500;margin-top:1px}
 .fn{font-size:11.5px;color:var(--mu);text-align:center;line-height:1.7;margin:4px 8px 0}.fn p{margin-bottom:2px}
 .dt{font-size:11px;color:var(--mu);text-align:center;margin-top:10px}
-@media(max-width:860px){.side{display:none}.list{width:230px}.tabs{display:flex}.det{padding:20px 14px}}
-@media(max-width:560px){.list{width:100%}.det{display:none;position:fixed;inset:0;padding:20px 12px;z-index:5}.show .det{display:block}.back{display:block}}
+@media(max-width:860px){.app,.app.info{grid-template-columns:230px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}.app.info{grid-template-columns:minmax(0,1fr)}.side{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:10px 90px 10px 14px;border-right:0;border-bottom:1px solid var(--bd);overflow:visible}.side .brand,.side .sub0{padding:0}.sub0{margin-top:1px}.sq{flex:1;max-width:320px;padding:0}#nav{display:flex;flex:1 1 100%;gap:6px;overflow-x:auto;padding-bottom:2px}.nl,.nd{display:none}.nav{width:auto;white-space:nowrap;border:1px solid var(--bd);border-radius:999px;padding:5px 12px;font-size:13px;gap:8px}.det{padding:52px 14px 20px}}
+@media(max-width:560px){.app{grid-template-columns:minmax(0,1fr)}.sq{flex:1 1 100%;max-width:none}.det{display:none;position:fixed;inset:0;padding:52px 12px 20px;z-index:5}.show .det{display:block}.back{display:block}.app.info .det{display:block;position:static;padding:20px 12px}}
 </style>
 </head>
 <body>
 <button class="lang" id="lang" type="button" title="한국어 / English" aria-label="한국어 / English 전환">한/영</button>
 <div class="app" id="app">
-  <aside class="side"><div class="brand" id="brand"></div><div class="sub0" id="sub0"></div><div id="nav"></div></aside>
-  <section class="list"><div class="lh" id="lh"></div><div class="tabs" id="tabs"></div><input class="q" id="q" type="search" placeholder="제품 검색…"><div class="items" id="items"></div></section>
+  <aside class="side"><div class="bw"><div class="brand" id="brand"></div><div class="sub0" id="sub0"></div></div><div class="sq"><input class="q" id="q" type="search" placeholder="제품 검색…"></div><div id="nav"></div></aside>
+  <section class="list"><div class="lh" id="lh"></div><div class="items" id="items"></div></section>
   <main class="det" id="det"></main>
 </div>
 <script>
 const $=id=>document.getElementById(id);
 let lang='ko';
 const EN={
-'AC+ 카탈로그':'AC+ Catalog','AppleCare+ 가격 안내':'AppleCare+ Price Guide','제품 검색…':'Search products…',
+'AppleCare+ 카탈로그':'AppleCare+ Catalog','AppleCare+ 가격 안내':'AppleCare+ Price Guide','제품 검색…':'Search products…',
 '품목':'Product','구매 금액':'Purchase Price',
 '배터리 서비스':'Battery Service','화면 손상':'Screen Damage','화면 및 후면 유리 손상':'Screen & Back Glass Damage','후면 카메라 손상':'Rear Camera Damage','기타 우발적 손상':'Other Accidental Damage',
 '무상':'Free of charge','서비스 담당자에게 문의':'Contact a service representative',
@@ -75,6 +83,7 @@ const EN={
 '티타늄':'Titanium','알루미늄':'Aluminum','무선':'Wireless','Magic Keyboard Folio 포함':'Magic Keyboard Folio included','Folio 포함':'Folio included',
 'iPhone을 위한':'iPhone','Mac을 위한':'Mac','iPad를 위한':'iPad','Apple Watch와 AirPods을 위한':'Apple Watch and AirPods',
 '2026. 10. 29. 기준':'As of Oct 29, 2026',
+'제품군':'Categories','안내':'Info','교환/환불 규정':'Return & Exchange Policy','업데이트 및 문의':'Updates & Contact','업데이트: 2026. 12. 4.':'Updated: Dec 4, 2026','버전':'Version',
 'iPad AppleCare+ 구매 시 Apple Pencil 및 Magic Keyboard의 보증이 구입일로부터 최대 2년까지 연장되며, 우발적인 손상도 횟수 제한 없이 보장합니다.':'With iPad AppleCare+, the warranty on Apple Pencil and Magic Keyboard is extended up to 2 years from the date of purchase, and accidental damage is covered with no limit on the number of incidents.'
 };
 const t=k=>lang==='en'?(EN[k]??k):k;
@@ -173,13 +182,96 @@ const CATS={
  'iPad':{t:'iPad를 위한',items:[...PAD.map(x=>({n:x[0],s:x[1],p:x[2]})),{n:'Apple Pencil',s:'USB-C',p:null},{n:'Apple Pencil Pro',p:null},{n:'Magic Keyboard',s:'Folio 포함',p:null}],html:ipad},
  'Apple Watch · AirPods':{t:'Apple Watch와 AirPods을 위한',items:WA,html:watch}
 };
-let cat='iPhone',sel=0;
+let cat='iPhone',sel=0,info=null,lastCat='iPhone',pLang='en';
+const APP_VERSION='2026-12-04.1';
+const INFO=[['policy','교환/환불 규정'],['contact','업데이트 및 문의']];
+const policyData = {
+  en: {
+    title: 'Purchase Agreement',
+    items: [
+      { num:1, text:'Unopened products may be returned or exchanged within 30 days of purchase when accompanied by the original receipt and payment method.', sub:'*Products with damaged or tampered packaging, or Configure-to-Order (CTO) models, are not eligible for return.', red:false },
+      { num:2, text:'Once opened, products cannot be returned or exchanged due to customer damage or change of mind.', sub:'', red:true },
+      { num:3, text:'Our team will help confirm the product details with you before checkout. Please double-check the model and specifications on the box before opening to ensure you have received the correct item.', sub:'', red:false },
+      { num:4, text:'<u>iPhone</u> : For defective products, exchanges or refunds are not available through the store—please visit an Apple Authorized Service Provider with your receipt for repair or replacement; products may be eligible for exchange within 30 days, subject to Apple\'s evaluation.', sub:'', red:false },
+      { num:5, text:'<u>Mac, iPad, Watch, AirPods</u> : For defective products, store exchanges or refunds are only available after verification at an Apple Authorized Service Provider within 10 days of purchase—please bring your receipt and all original components.', sub:'*Initial defects may include: the device does not power on, the screen does not display, or the input device (touchscreen or keyboard) is non-functional.', red:false },
+      { num:6, text:'Minor surface marks such as light scratches or dents may occur due to the materials or manufacturing process. These cosmetic issues are not considered defects and are handled at the discretion of the authorized service technician.', sub:'*We strongly recommend recording a video during unboxing to document the product\'s condition.', red:true },
+      { num:7, text:'If you purchased AppleCare+, please check your receipt before opening to ensure it was included in your purchase.', sub:'', red:false },
+      { num:8, text:'For customers with AppleCare+ for iPad, your Apple Pencil and Apple Keyboard are also covered during the warranty period. To activate coverage, please contact Apple Support to register the serial numbers of your accessories.', sub:'', red:false },
+    ],
+    footer: '**If you need any of the following services, please let us know:',
+    links: ['Personal setup assistance']
+  },
+  zh: {
+    title: '购买协议',
+    items: [
+      { num:1, text:'未开封的产品，可在购买之日起30天内，凭有效收据及原支付方式申请退换或退款。', sub:'*包装破损、已拆封或定制型号（CTO）的产品不予退换。', red:false },
+      { num:2, text:'产品一经开封，因人为损坏或个人原因（如改变主意）恕不接受退换。', sub:'', red:true },
+      { num:3, text:'付款前，工作人员会协助您核对商品型号及规格。请在开封前再次核对包装盒上的型号及规格，确保收到的是正确商品。', sub:'', red:false },
+      { num:4, text:'<u>iPhone</u>：如产品存在初始故障，店内不提供退换服务。请携带有效收据前往 Apple 授权服务提供商安排维修或更换。是否符合30天内更换新机条件，需以 Apple 的评估结果为准。', sub:'', red:false },
+      { num:5, text:'<u>Mac, iPad, Watch, AirPods</u>：如产品存在质量问题，须在购买之日起10天内前往 Apple 授权服务提供商检测，经确认后方可在本店申请换货或退款。', sub:'*初始故障包括但不限于：无法开机、屏幕无显示、触控屏或键盘无响应等。', red:false },
+      { num:6, text:'由于材质或制造工艺原因，产品表面可能存在轻微划痕或小凹痕，非质量问题。是否属于质量问题，以Apple 授权服务提供商人员的检测结果为准。', sub:'*建议您在开箱时录制视频，以便记录产品状况。', red:true },
+      { num:7, text:'请您在开封前确认收据是否包含 AppleCare+ 服务项目。', sub:'', red:false },
+      { num:8, text:'如您为 iPad 购买了 AppleCare+，您的 Apple Pencil 与 Apple Keyboard 亦包含在保修范围内。请联系 Apple 支持登记配件序列号，以激活保障。', sub:'', red:false },
+    ],
+    footer: '**如果您需要以下任何服务，请联系我们：',
+    links: ['个人设置帮助']
+  },
+  id: {
+    title: 'Perjanjian Pembelian',
+    items: [
+      { num:1, text:'Produk yang belum dibuka dapat dikembalikan atau ditukar dalam waktu 30 hari sejak tanggal pembelian, dengan menunjukkan struk asli dan metode pembayaran yang sama.', sub:'*Produk dengan kemasan rusak atau telah dibuka, serta model Configure-to-Order (CTO), tidak dapat dikembalikan atau ditukar.', red:false },
+      { num:2, text:'Setelah produk dibuka, pengembalian atau penukaran tidak dapat dilakukan karena kerusakan oleh pelanggan atau perubahan pikiran.', sub:'', red:true },
+      { num:3, text:'Staf kami akan membantu mengonfirmasi model dan spesifikasi produk sebelum pembayaran. Harap periksa kembali model dan spesifikasi pada kotak sebelum membuka segel untuk memastikan produk yang diterima sudah benar.', sub:'', red:false },
+      { num:4, text:'<u>iPhone</u> : Untuk produk dengan cacat awal, toko tidak menyediakan penukaran atau pengembalian dana. Silakan membawa struk pembelian dan mengunjungi Apple Authorized Service Provider untuk perbaikan atau penggantian. Kelayakan penggantian dalam 30 hari akan ditentukan oleh Apple.', sub:'', red:false },
+      { num:5, text:'<u>Mac, iPad, Watch, AirPods</u> : Untuk cacat produk, pelanggan harus mengunjungi Apple Authorized Service Provider dalam waktu 10 hari sejak pembelian untuk pemeriksaan. Setelah diverifikasi, penukaran atau pengembalian dana dapat diproses di toko dengan membawa struk dan semua aksesori asli.', sub:'* Cacat awal meliputi: perangkat tidak menyala, layar tidak menampilkan gambar, atau layar sentuh/keyboard tidak berfungsi.', red:false },
+      { num:6, text:'Goresan ringan atau penyok kecil akibat bahan atau proses produksi bukan dianggap sebagai cacat. Penilaian akhir ditentukan oleh teknisi resmi Apple.', sub:'*Sangat disarankan untuk merekam video saat membuka kemasan.', red:true },
+      { num:7, text:'Jika Anda membeli AppleCare+, harap periksa struk untuk memastikan layanan tersebut telah disertakan.', sub:'', red:false },
+      { num:8, text:'Untuk pelanggan iPad dengan AppleCare+, Apple Pencil dan Apple Keyboard juga tercakup. Silakan hubungi Apple Support untuk mendaftarkan nomor seri aksesori.', sub:'', red:false },
+    ],
+    footer: '** Jika Anda memerlukan layanan berikut, silakan beri tahu kami:',
+    links: ['Bantuan pengaturan pribadi']
+  },
+  vi: {
+    title: 'Thỏa Thuận Mua Hàng',
+    items: [
+      { num:1, text:'Sản phẩm chưa mở hộp có thể được đổi hoặc trả trong vòng 30 ngày kể từ ngày mua, khi có hóa đơn gốc và phương thức thanh toán ban đầu.', sub:'*Sản phẩm có bao bì bị hư hỏng, đã mở hoặc là mẫu Configure-to-Order (CTO) sẽ không được đổi/trả.', red:false },
+      { num:2, text:'Sau khi mở hộp, sản phẩm không thể đổi hoặc trả do hư hỏng từ phía khách hàng hoặc thay đổi ý định.', sub:'', red:true },
+      { num:3, text:'Nhân viên sẽ hỗ trợ xác nhận mẫu mã và thông số trước khi thanh toán. Vui lòng kiểm tra kỹ mẫu và thông số trên hộp trước khi mở để đảm bảo đúng sản phẩm.', sub:'', red:false },
+      { num:4, text:'<u>iPhone</u> : Đối với lỗi ban đầu, cửa hàng không hỗ trợ đổi hoặc hoàn tiền. Vui lòng mang hóa đơn đến Apple Authorized Service Provider để sửa chữa hoặc thay thế. Việc đủ điều kiện đổi máy trong 30 ngày sẽ do Apple đánh giá.', sub:'', red:false },
+      { num:5, text:'<u>Mac, iPad, Watch, AirPods</u> : Nếu có lỗi sản phẩm, khách hàng cần đến Apple Authorized Service Provider trong vòng 10 ngày kể từ ngày mua để kiểm tra. Sau khi xác nhận, cửa hàng sẽ xử lý đổi hoặc hoàn tiền khi có đầy đủ hóa đơn và phụ kiện.', sub:'*Lỗi ban đầu bao gồm: không lên nguồn, màn hình không hiển thị, cảm ứng hoặc bàn phím không hoạt động.', red:false },
+      { num:6, text:'Vết trầy xước nhẹ hoặc móp nhỏ do vật liệu hoặc quy trình sản xuất không được xem là lỗi. Quyết định cuối cùng thuộc về kỹ thuật viên Apple.', sub:'*Khuyến nghị quay video khi mở hộp.', red:true },
+      { num:7, text:'Nếu bạn mua AppleCare+, vui lòng kiểm tra hóa đơn trước khi mở hộp.', sub:'', red:false },
+      { num:8, text:'Đối với iPad có AppleCare+, Apple Pencil và Apple Keyboard cũng được bảo hành. Vui lòng liên hệ Apple Support để đăng ký số sê-ri.', sub:'', red:false },
+    ],
+    footer: '**Nếu bạn cần các dịch vụ sau, vui lòng liên hệ:',
+    links: ['Hỗ trợ cài đặt cá nhân']
+  },
+  th: {
+    title: 'ข้อตกลงการซื้อสินค้า',
+    items: [
+      { num:1, text:'สินค้าที่ยังไม่ได้เปิดกล่อง สามารถเปลี่ยนหรือคืนสินค้าได้ภายใน 30 วันนับจากวันที่ซื้อ โดยต้องแสดง ใบเสร็จรับเงินตัวจริงและใช้วิธีการชำระเงินเดิม', sub:'* สินค้าที่บรรจุภัณฑ์ชำรุด ถูกเปิดแล้ว หรือเป็นรุ่นสั่งผลิตพิเศษ (Configure-to-Order: CTO) ไม่สามารถเปลี่ยนหรือคืนได้', red:false },
+      { num:2, text:'เมื่อเปิดกล่องสินค้าแล้ว จะไม่สามารถเปลี่ยนหรือคืนสินค้าได้ ในกรณีที่เกิดความเสียหายจากลูกค้าหรือเปลี่ยนใจ', sub:'', red:true },
+      { num:3, text:'ก่อนชำระเงิน พนักงานของเราจะช่วยตรวจสอบรุ่นและรายละเอียดสินค้า กรุณา ตรวจสอบรุ่นและสเปกบนกล่องอีกครั้งก่อนเปิด เพื่อให้แน่ใจว่าได้รับสินค้าที่ถูกต้อง', sub:'', red:false },
+      { num:4, text:'<u>iPhone</u> : กรณีพบความบกพร่องจากโรงงาน ทางร้าน ไม่สามารถดำเนินการเปลี่ยนหรือคืนเงินได้โดยตรง กรุณานำใบเสร็จไปที่ Apple Authorized Service Provider เพื่อรับการตรวจสอบ ซ่อมแซม หรือเปลี่ยนสินค้า การพิจารณาสิทธิ์เปลี่ยนเครื่องภายใน 30 วันขึ้นอยู่กับการประเมินของ Apple', sub:'', red:false },
+      { num:5, text:'<u>Mac, iPad, Watch, AirPods</u> : หากพบปัญหาคุณภาพสินค้า ต้องนำสินค้าไปตรวจสอบที่ Apple Authorized Service Provider ภายใน 10 วันนับจากวันที่ซื้อ หลังจากได้รับการยืนยันแล้ว จึงสามารถดำเนินการเปลี่ยนหรือคืนเงินที่ร้านได้ โดยต้องนำ ใบเสร็จและอุปกรณ์ทั้งหมดมาครบถ้วน', sub:'*ความบกพร่องเบื้องต้น เช่น เครื่องไม่ติด หน้าจอไม่แสดงผล ระบบสัมผัสหรือแป้นพิมพ์ไม่ทำงาน', red:false },
+      { num:6, text:'รอยขีดข่วนเล็กน้อยหรือรอยบุบที่เกิดจากวัสดุหรือกระบวนการผลิต ไม่ถือเป็นความบกพร่องของสินค้า ทั้งนี้ขึ้นอยู่กับดุลยพินิจของช่างผู้ให้บริการที่ได้รับอนุญาตจาก Apple', sub:'*ขอแนะนำให้บันทึกวิดีโอขณะเปิดกล่องสินค้าเพื่อเป็นหลักฐานสภาพสินค้า', red:true },
+      { num:7, text:'หากคุณซื้อ AppleCare+ กรุณาตรวจสอบ ใบเสร็จก่อนเปิดกล่องเพื่อยืนยันว่ามีรายการดังกล่าว', sub:'', red:false },
+      { num:8, text:'สำหรับลูกค้าที่ซื้อ AppleCare+ สำหรับ iPad นั้น Apple Pencil และ Apple Keyboard จะได้รับความคุ้มครองภายใต้การรับประกันด้วย กรุณาติดต่อ Apple Support เพื่อลงทะเบียนหมายเลขซีเรียลของอุปกรณ์เสริม', sub:'', red:false },
+    ],
+    footer: '**หากคุณต้องการบริการดังต่อไปนี้ กรุณาแจ้งเจ้าหน้าที่ของเรา:',
+    links: ['บริการตั้งค่าเครื่องส่วนตัว']
+  }
+};
+const langFlags = { en:'🇺🇸', zh:'🇨🇳', id:'🇮🇩', vi:'🇻🇳', th:'🇹🇭' };
+
 const names=Object.keys(CATS);
 
 function nav(){
- $('nav').innerHTML=names.map(k=>`<button class="nav ${k===cat?'on':''}" data-c="${k}">${k}<span>${CATS[k].items.length}</span></button>`).join('');
- $('tabs').innerHTML=names.map(k=>`<button class="${k===cat?'on':''}" data-c="${k}">${k.replace('Apple Watch · AirPods','Watch·AirPods')}</button>`).join('');
- document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{cat=b.dataset.c;sel=0;$('q').value='';render()});
+ const cs=names.map(k=>`<button class="nav ${!info&&k===cat?'on':''}" data-c="${k}">${k}<span>${CATS[k].items.length}</span></button>`).join('');
+ const is=INFO.map(([id,ko])=>`<button class="nav ${info===id?'on':''}" data-n="${id}">${t(ko)}</button>`).join('');
+ $('nav').innerHTML=`<div class="nl">${t('제품군')}</div>${cs}<div class="nd"></div><div class="nl">${t('안내')}</div>${is}`;
+ document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{cat=lastCat=b.dataset.c;info=null;sel=0;$('q').value='';render()});
+ document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{info=b.dataset.n;render()});
 }
 function list(){
  const q=$('q').value.trim().toLowerCase(),it=CATS[cat].items;let g='',h='';
@@ -206,7 +298,22 @@ function title(){
  const s=t(CATS[cat].t);
  return lang==='en'?`<em>AppleCare+</em> for ${s}`:`${s} <em>AppleCare+</em>`;
 }
+function renderPolicy(){
+ const d=policyData[pLang];
+ const fl=Object.entries(langFlags).map(([k,f])=>`<button class="lb${pLang===k?' on':''}" data-l="${k}">${f}</button>`).join('');
+ const its=d.items.map(i=>`<li class="pit${i.red?' red':''}"><span class="pn">${i.num}.</span><span class="ptx">${i.text}${i.sub?`<span class="ps">${i.sub}</span>`:''}</span></li>`).join('');
+ const lk=d.links.map(l=>`<span class="pfk">${l}</span>`).join(' | ');
+ return `<div class="pw"><div class="ls">${fl}</div><div class="pti">${d.title}</div><ul class="pli">${its}</ul><div class="pf">${d.footer}<div class="pfl">${lk}</div></div></div>`;
+}
+function renderContact(){
+ return `<div class="cw"><div class="cb"><div style="font-size:20px;font-weight:700;margin-bottom:8px">${t('업데이트 및 문의')}</div><div style="font-size:18px;font-weight:600">ASC Zoe</div><div style="font-size:13px;color:var(--mu);margin-top:14px">${t('업데이트: 2026. 12. 4.')}</div><div style="font-size:12px;color:var(--mu);margin-top:4px">${t('버전')} ${APP_VERSION}</div></div></div>`;
+}
 function detail(){
+ if(info){
+  $('det').innerHTML=info==='policy'?renderPolicy():renderContact();
+  document.querySelectorAll('.lb[data-l]').forEach(b=>b.onclick=()=>{pLang=b.dataset.l;detail()});
+  $('det').scrollTop=0;return;
+ }
  const C=CATS[cat];
  $('det').innerHTML=`<button class="back" id="bk">‹ ${T('목록','List')}</button><div class="pg"><div class="ti"><span class="lo">🍎</span><span>${title()}</span></div>${C.html()}<div class="dt">${t('2026. 10. 29. 기준')}</div></div>`;
  $('bk').onclick=()=>$('app').classList.remove('show');
@@ -221,13 +328,13 @@ function fit(){
  });
 }
 function chrome(){
- $('brand').textContent=t('AC+ 카탈로그');$('sub0').textContent=t('AppleCare+ 가격 안내');
+ $('brand').textContent=t('AppleCare+ 카탈로그');$('sub0').textContent=t('AppleCare+ 가격 안내');
  $('q').placeholder=t('제품 검색…');$('html').lang=lang;
 }
 window.addEventListener('resize',fit);
-function render(){chrome();nav();list();detail();fit()}
+function render(){chrome();$('app').classList.toggle('info',!!info);nav();list();detail();fit()}
 $('lang').onclick=()=>{lang=lang==='ko'?'en':'ko';const y=$('det').scrollTop;render();$('det').scrollTop=y};
-$('q').oninput=list;
+$('q').oninput=()=>{if(info){info=null;cat=lastCat;render()}else list()};
 render();
 </script>
 </body>
