@@ -1,63 +1,280 @@
 <!DOCTYPE html>
-<html lang="ko" id="html">
+<html lang="ko" id="html" class="m">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#f5f5f7">
 <title>AppleCare+ 카탈로그</title>
 <style>
-:root{--bg:#f5f5f7;--pane:#fff;--bd:#e5e5ea;--tx:#1d1d1f;--mu:#8e8e93;--ac:#d70015;--sel:#e8f0fe;--rd:rgba(215,0,21,.06);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--bg:#f5f5f7;--pane:#fff;--bd:#e5e5ea;--tx:#1d1d1f;--mu:#8e8e93;--ac:#d70015;--sel:#e8f0fe;--rd:rgba(215,0,21,.06)}
 @media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#1c1c1e;--pane:#2c2c2e;--bd:#3a3a3c;--tx:#f5f5f7;--mu:#98989d;--ac:#ff453a;--sel:#1f3556;--rd:rgba(255,69,58,.1)}}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%}
-body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI','Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:var(--bg);color:var(--tx);-webkit-font-smoothing:antialiased}
-.app{display:grid;grid-template-columns:196px minmax(0,1fr);height:100%;overflow:hidden}
-.side{min-width:0;overflow-y:auto;background:var(--bg);border-right:1px solid var(--bd);padding:20px 10px}
-.brand{font-size:15px;font-weight:700;padding:0 10px 2px}.sub0{font-size:11px;color:var(--mu);padding:0 10px 16px}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;padding:8px 10px;border:0;border-radius:8px;background:none;color:var(--tx);font-size:14px;cursor:pointer;text-align:left}
-.nav.on{background:var(--sel);font-weight:600}.nav span{color:var(--mu);font-size:12px}
-.sq{padding:0 4px 14px}.q{display:block;width:100%;padding:7px 10px;border:1px solid var(--bd);border-radius:9px;background:var(--bg);color:var(--tx);font-size:13px;outline:none}
-.nl{font-size:11px;font-weight:600;color:var(--mu);padding:10px 10px 6px;letter-spacing:.3px}.nd{height:1px;background:var(--bd);margin:10px 8px}
-.rc{font-size:11px;color:var(--mu);padding:6px 4px 0}
-.pw{max-width:740px;margin:0 auto}.ls{display:flex;gap:10px;margin-bottom:24px;flex-wrap:wrap}
-.lb{width:50px;height:50px;border-radius:12px;border:2px solid var(--bd);background:var(--bg);font-size:24px;cursor:pointer;display:flex;align-items:center;justify-content:center}.lb:hover{border-color:var(--mu)}.lb.on{border-color:var(--tx);background:var(--tx)}
-.pti{font-size:24px;font-weight:700;margin-bottom:22px}.pli{list-style:none}
-.pit{display:flex;gap:12px;margin-bottom:16px;font-size:14px;line-height:1.7}.pit.red{color:var(--ac);font-weight:500}
-.pn{font-weight:700;flex-shrink:0;min-width:20px}.ptx{flex:1}.ps{display:block;font-size:12px;color:var(--mu);margin-top:4px;font-weight:400}
-.pf{margin-top:24px;padding-top:18px;border-top:1px solid var(--bd);font-size:13px;color:var(--mu);line-height:1.7}.pfl{display:flex;gap:12px;margin-top:6px}.pfk{color:#007aff;text-decoration:underline}
-.cw{max-width:560px;margin:40px auto;text-align:center}.cb{background:var(--bg);border:1px solid var(--bd);border-radius:16px;padding:48px 24px}
-.det{min-width:0;min-height:0;overflow-y:auto;background:var(--pane);padding:52px 22px 28px}
-.lang{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:16px;z-index:20;border:0;border-radius:8px;background:#007aff;color:#fff;font-size:13px;font-weight:600;padding:6px 14px;cursor:pointer;box-shadow:0 2px 6px rgba(0,122,255,.3)}
-.lang:hover{background:#0a6be0}.lang:active{transform:scale(.96)}
-.pg{max-width:1100px;margin:0 auto}
-.ti{display:flex;align-items:center;justify-content:center;gap:12px;font-size:26px;font-weight:800;letter-spacing:-.5px;margin:6px 0 26px;text-align:center;flex-wrap:wrap}
-.ti em{font-style:normal;color:var(--ac)}
-.lo{width:42px;height:42px;border-radius:11px;background:linear-gradient(#f4f4f6,#d9d9de);display:flex;align-items:center;justify-content:center;font-size:22px}
-.sc{overflow-x:auto;border:1px solid var(--bd);border-radius:16px;margin-bottom:18px}
-.pt{width:100%;border-collapse:collapse;font-size:11px;text-align:center;word-break:keep-all}
-.pt th,.pt td{border:1px solid var(--bd);padding:8px 5px;font-weight:600}
-.pt thead th{background:var(--bg)}
-.pt th.rd{color:var(--ac);background:var(--rd)}
-.pt td.rd{color:var(--ac);background:var(--rd);font-weight:700}
-.pt td.nm{font-weight:700;white-space:nowrap}.pt td.pc{background:var(--bg);font-weight:700}
-.pt td.mu{font-weight:500;line-height:1.6}
-.pt tr>*:first-child{border-left:0}.pt tr>*:last-child{border-right:0}.pt thead tr:first-child>*{border-top:0}.pt tbody tr:last-child>*{border-bottom:0}
-.pt tbody tr[data-k]{cursor:pointer}
-.pt tr.sel td.nm,.pt tr.sel td.pc,.pt td.pc.hl{background:var(--sel)}.pt tr.sel td.nm{box-shadow:inset 3px 0 0 var(--ac)}
-.ln{display:flex;justify-content:space-between;gap:8px;text-align:left;font-weight:500;line-height:1.7;white-space:nowrap}.ln b{font-weight:700}
-.sm{display:block;font-size:9.5px;font-weight:500;margin-top:1px}
-.fn{font-size:11.5px;color:var(--mu);text-align:center;line-height:1.7;margin:4px 8px 0}.fn p{margin-bottom:2px}
-.dt{font-size:11px;color:var(--mu);text-align:center;margin-top:10px}
-@media(max-width:860px){.app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}.side{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:10px 90px 10px 14px;border-right:0;border-bottom:1px solid var(--bd);overflow:visible}.side .brand,.side .sub0{padding:0}.sub0{margin-top:1px}.sq{flex:1;max-width:320px;padding:0}.rc{position:absolute;padding:0}#nav{display:flex;flex:1 1 100%;gap:6px;overflow-x:auto;padding-bottom:2px}.nl,.nd{display:none}.nav{width:auto;white-space:nowrap;border:1px solid var(--bd);border-radius:999px;padding:5px 12px;font-size:13px;gap:8px}.det{padding:52px 14px 20px}}
-@media(max-width:560px){.sq{flex:1 1 100%;max-width:none}.det{padding:20px 12px}}
+/* 데스크톱 */
+html.d,html.d body{height:100%}
+html.d body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI','Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:var(--bg);color:var(--tx);-webkit-font-smoothing:antialiased}
+html.d .app{display:grid;grid-template-columns:196px minmax(0,1fr);height:100%;overflow:hidden}
+html.d .side{min-width:0;overflow-y:auto;background:var(--bg);border-right:1px solid var(--bd);padding:20px 10px}
+html.d .brand{font-size:15px;font-weight:700;padding:0 10px 2px}
+html.d .sub0{font-size:11px;color:var(--mu);padding:0 10px 16px}
+html.d .nav{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;padding:8px 10px;border:0;border-radius:8px;background:none;color:var(--tx);font-size:14px;cursor:pointer;text-align:left}
+html.d .nav.on{background:var(--sel);font-weight:600}
+html.d .nav span{color:var(--mu);font-size:12px}
+html.d .sq{padding:0 4px 14px}
+html.d .q{display:block;width:100%;padding:7px 10px;border:1px solid var(--bd);border-radius:9px;background:var(--bg);color:var(--tx);font-size:13px;outline:none}
+html.d .nl{font-size:11px;font-weight:600;color:var(--mu);padding:10px 10px 6px;letter-spacing:.3px}
+html.d .nd{height:1px;background:var(--bd);margin:10px 8px}
+html.d .rc{font-size:11px;color:var(--mu);padding:6px 4px 0}
+html.d .pw{max-width:740px;margin:0 auto}
+html.d .ls{display:flex;gap:10px;margin-bottom:24px;flex-wrap:wrap}
+html.d .lb{width:50px;height:50px;border-radius:12px;border:2px solid var(--bd);background:var(--bg);font-size:24px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+html.d .lb:hover{border-color:var(--mu)}
+html.d .lb.on{border-color:var(--tx);background:var(--tx)}
+html.d .pti{font-size:24px;font-weight:700;margin-bottom:22px}
+html.d .pli{list-style:none}
+html.d .pit{display:flex;gap:12px;margin-bottom:16px;font-size:14px;line-height:1.7}
+html.d .pit.red{color:var(--ac);font-weight:500}
+html.d .pn{font-weight:700;flex-shrink:0;min-width:20px}
+html.d .ptx{flex:1}
+html.d .ps{display:block;font-size:12px;color:var(--mu);margin-top:4px;font-weight:400}
+html.d .pf{margin-top:24px;padding-top:18px;border-top:1px solid var(--bd);font-size:13px;color:var(--mu);line-height:1.7}
+html.d .pfl{display:flex;gap:12px;margin-top:6px}
+html.d .pfk{color:#007aff;text-decoration:underline}
+html.d .cw{max-width:560px;margin:40px auto;text-align:center}
+html.d .cb{background:var(--bg);border:1px solid var(--bd);border-radius:16px;padding:48px 24px}
+html.d .det{min-width:0;min-height:0;overflow-y:auto;background:var(--pane);padding:52px 22px 28px}
+html.d .lang{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:16px;z-index:20;border:0;border-radius:8px;background:#007aff;color:#fff;font-size:13px;font-weight:600;padding:6px 14px;cursor:pointer;box-shadow:0 2px 6px rgba(0,122,255,.3)}
+html.d .lang:hover{background:#0a6be0}
+html.d .lang:active{transform:scale(.96)}
+html.d .pg{max-width:1100px;margin:0 auto}
+html.d .ti{display:flex;align-items:center;justify-content:center;gap:12px;font-size:26px;font-weight:800;letter-spacing:-.5px;margin:6px 0 26px;text-align:center;flex-wrap:wrap}
+html.d .ti em{font-style:normal;color:var(--ac)}
+html.d .lo{width:42px;height:42px;border-radius:11px;background:linear-gradient(#f4f4f6,#d9d9de);display:flex;align-items:center;justify-content:center;font-size:22px}
+html.d .sc{overflow-x:auto;border:1px solid var(--bd);border-radius:16px;margin-bottom:18px}
+html.d .pt{width:100%;border-collapse:collapse;font-size:11px;text-align:center;word-break:keep-all}
+html.d .pt th,html.d .pt td{border:1px solid var(--bd);padding:8px 5px;font-weight:600}
+html.d .pt thead th{background:var(--bg)}
+html.d .pt th.rd{color:var(--ac);background:var(--rd)}
+html.d .pt td.rd{color:var(--ac);background:var(--rd);font-weight:700}
+html.d .pt td.nm{font-weight:700;white-space:nowrap}
+html.d .pt td.pc{background:var(--bg);font-weight:700}
+html.d .pt td.mu{font-weight:500;line-height:1.6}
+html.d .pt tr>*:first-child{border-left:0}
+html.d .pt tr>*:last-child{border-right:0}
+html.d .pt thead tr:first-child>*{border-top:0}
+html.d .pt tbody tr:last-child>*{border-bottom:0}
+html.d .pt tbody tr[data-k]{cursor:pointer}
+html.d .pt tr.sel td.nm,html.d .pt tr.sel td.pc,html.d .pt td.pc.hl{background:var(--sel)}
+html.d .pt tr.sel td.nm{box-shadow:inset 3px 0 0 var(--ac)}
+html.d .ln{display:flex;justify-content:space-between;gap:8px;text-align:left;font-weight:500;line-height:1.7;white-space:nowrap}
+html.d .ln b{font-weight:700}
+html.d .sm{display:block;font-size:9.5px;font-weight:500;margin-top:1px}
+html.d .fn{font-size:11.5px;color:var(--mu);text-align:center;line-height:1.7;margin:4px 8px 0}
+html.d .fn p{margin-bottom:2px}
+html.d .dt{font-size:11px;color:var(--mu);text-align:center;margin-top:10px}
+@media(max-width:860px){html.d .app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+html.d .side{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:10px 90px 10px 14px;border-right:0;border-bottom:1px solid var(--bd);overflow:visible}
+html.d .side .brand,html.d .side .sub0{padding:0}
+html.d .sub0{margin-top:1px}
+html.d .sq{flex:1;max-width:320px;padding:0}
+html.d .rc{position:absolute;padding:0}
+html.d #nav{display:flex;flex:1 1 100%;gap:6px;overflow-x:auto;padding-bottom:2px}
+html.d .nl,html.d .nd{display:none}
+html.d .nav{width:auto;white-space:nowrap;border:1px solid var(--bd);border-radius:999px;padding:5px 12px;font-size:13px;gap:8px}
+html.d .det{padding:52px 14px 20px}}
+@media(max-width:560px){html.d .sq{flex:1 1 100%;max-width:none}
+html.d .det{padding:20px 12px}}
+/* 모바일 */
+html.m{-webkit-text-size-adjust:100%}
+html.m body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI','Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:var(--bg);color:var(--tx);-webkit-font-smoothing:antialiased}
+html.m .app{display:block}
+html.m .side{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);-webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid var(--bd);padding:calc(10px + env(safe-area-inset-top,0px)) 14px 8px}
+html.m .brand{font-size:19px;font-weight:700;letter-spacing:-.3px}
+html.m .sub0{font-size:12px;color:var(--mu);margin:1px 0 10px}
+html.m #nav{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:2px 0 4px;margin:0 -14px;padding-left:14px;padding-right:14px}
+html.m #nav::-webkit-scrollbar{display:none}
+html.m .nav{display:flex;align-items:center;gap:6px;flex-shrink:0;min-height:36px;padding:0 14px;border:1px solid var(--bd);border-radius:999px;background:var(--pane);color:var(--tx);font-size:14px;white-space:nowrap;cursor:pointer;scroll-snap-align:start;-webkit-tap-highlight-color:transparent}
+html.m .nav.on{background:#007aff;border-color:#007aff;color:#fff;font-weight:600}
+html.m .nav span{color:var(--mu);font-size:12px}
+html.m .nav.on span{color:rgba(255,255,255,.8)}
+html.m .sq{padding:0 0 8px}
+html.m .q{display:block;width:100%;height:40px;padding:0 12px;border:0;border-radius:11px;background:rgba(120,120,128,.14);color:var(--tx);font-size:16px;outline:none;-webkit-appearance:none}
+html.m .nl,html.m .nd{display:none}
+html.m .rc{font-size:12px;color:var(--mu);padding:6px 2px 0}
+html.m .rc:empty{display:none}
+html.m .pw{max-width:740px;margin:0 auto}
+html.m .ls{display:flex;gap:10px;margin-bottom:24px;flex-wrap:wrap}
+html.m .lb{width:48px;height:48px;border-radius:12px;border:2px solid var(--bd);background:var(--bg);font-size:24px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+html.m .lb:hover{border-color:var(--mu)}
+html.m .lb.on{border-color:var(--tx);background:var(--tx)}
+html.m .pti{font-size:21px;font-weight:700;margin-bottom:16px}
+html.m .pli{list-style:none}
+html.m .pit{display:flex;gap:10px;margin-bottom:14px;font-size:15px;line-height:1.65}
+html.m .pit.red{color:var(--ac);font-weight:500}
+html.m .pn{font-weight:700;flex-shrink:0;min-width:20px}
+html.m .ptx{flex:1}
+html.m .ps{display:block;font-size:12px;color:var(--mu);margin-top:4px;font-weight:400}
+html.m .pf{margin-top:24px;padding-top:18px;border-top:1px solid var(--bd);font-size:13px;color:var(--mu);line-height:1.7}
+html.m .pfl{display:flex;gap:12px;margin-top:6px}
+html.m .pfk{color:#007aff;text-decoration:underline}
+html.m .cw{max-width:560px;margin:16px auto;text-align:center}
+html.m .cb{background:var(--bg);border:1px solid var(--bd);border-radius:16px;padding:36px 20px}
+html.m .det{background:var(--pane);min-height:100vh;min-height:100dvh;padding:18px 14px calc(36px + env(safe-area-inset-bottom,0px))}
+html.m .lang{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:14px;z-index:30;min-width:48px;height:34px;border:0;border-radius:9px;background:#007aff;color:#fff;font-size:14px;font-weight:600;padding:0 12px;cursor:pointer;box-shadow:0 2px 6px rgba(0,122,255,.3)}
+html.m .lang:hover{background:#0a6be0}
+html.m .lang:active{transform:scale(.96)}
+html.m .pg{max-width:1100px;margin:0 auto}
+html.m .ti{display:flex;align-items:center;justify-content:flex-start;gap:10px;font-size:22px;font-weight:800;letter-spacing:-.5px;margin:2px 0 14px;text-align:left}
+html.m .ti em{font-style:normal;color:var(--ac)}
+html.m .lo{width:36px;height:36px;flex-shrink:0;border-radius:10px;background:linear-gradient(#f4f4f6,#d9d9de);display:flex;align-items:center;justify-content:center;font-size:22px}
+html.m .sc{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--bd);border-radius:14px;margin-bottom:16px;overscroll-behavior-x:contain}
+html.m .hint{font-size:12px;color:var(--mu);margin:0 2px 6px;display:flex;align-items:center;gap:6px}
+html.m .pt{width:max-content;min-width:100%;border-collapse:separate;border-spacing:0;font-size:13px;text-align:center;word-break:keep-all}
+html.m .pt th,html.m .pt td{border-right:1px solid var(--bd);border-bottom:1px solid var(--bd);padding:10px 10px;font-weight:600}
+html.m .pt thead th{background:var(--bg)}
+html.m .pt th.rd{color:var(--ac);background:var(--rd)}
+html.m .pt td.rd{color:var(--ac);background:var(--rd);font-weight:700}
+html.m .pt td.nm{font-weight:700;white-space:nowrap}
+html.m .pt td.pc{background:var(--bg);font-weight:700}
+html.m .pt td.mu{font-weight:500;line-height:1.6}
+html.m .pt tr>*:last-child{border-right:0}
+html.m .pt tbody tr:last-child>*{border-bottom:0}
+html.m .pt thead tr:first-child>th:first-child,html.m .pt td.nm{position:sticky;left:0;z-index:2;background:var(--pane);min-width:88px;max-width:112px;text-align:left;box-shadow:1px 0 0 var(--bd)}
+html.m .pt td.nm{white-space:normal!important;line-height:1.35;padding-left:10px;padding-right:8px}
+html.m .pt thead tr:first-child>th:first-child{z-index:3;background:var(--bg)}
+html.m .pt tr{scroll-margin-top:170px}
+html.m .pt tbody tr[data-k]{cursor:pointer}
+html.m .pt tr.sel td.nm,html.m .pt tr.sel td.pc,html.m .pt td.pc.hl{background:var(--sel)}
+html.m .pt tr.sel td.nm{box-shadow:inset 3px 0 0 var(--ac),1px 0 0 var(--bd)}
+html.m .ln{display:flex;justify-content:space-between;gap:14px;text-align:left;font-weight:500;line-height:1.7;white-space:nowrap}
+html.m .ln b{font-weight:700}
+html.m .sm{display:block;font-size:11px;font-weight:500;margin-top:1px}
+html.m .fn{font-size:12px;color:var(--mu);text-align:left;line-height:1.7;margin:4px 2px 0}
+html.m .fn p{margin-bottom:2px}
+html.m .dt{font-size:12px;color:var(--mu);text-align:left;margin:10px 2px 0}
+html.m .cards{display:flex;flex-direction:column;gap:12px;margin-bottom:16px}
+html.m .tl{font-size:15px;font-weight:700;margin:6px 2px 8px}
+html.m #subnav{display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:0 -14px;padding:2px 14px 4px}
+html.m #subnav::-webkit-scrollbar{display:none}
+html.m #subnav:empty{display:none}
+html.m .sn{flex-shrink:0;min-height:30px;padding:0 12px;border:0;border-radius:8px;background:rgba(120,120,128,.14);color:var(--tx);font-size:13px;font-weight:500;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
+html.m .sn.on{background:var(--tx);color:var(--pane);font-weight:600}
+html.m .card{background:var(--pane);border:1px solid var(--bd);border-radius:16px;overflow:hidden;scroll-margin-top:225px;-webkit-tap-highlight-color:transparent}
+html.m .card.sel{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac)}
+html.m .ch{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;background:var(--bg)}
+html.m .cn{font-size:17px;font-weight:700;line-height:1.3;min-width:0}
+html.m .cn .sm{color:var(--mu);font-size:12px}
+html.m .cp{flex-shrink:0;text-align:right;padding:6px 10px;border-radius:10px;background:var(--pane);border:1px solid var(--bd)}
+html.m .cp small{display:block;font-size:10.5px;color:var(--mu);font-weight:500;line-height:1.3}
+html.m .cp b{display:block;font-size:16px;font-weight:800;line-height:1.3}
+html.m .cp b .sm{font-size:11px;font-weight:500;color:var(--mu)}
+html.m .cp.hl,html.m .card.sel .cp{background:var(--sel);border-color:#007aff}
+html.m .cs{padding:10px 14px;border-top:1px solid var(--bd)}
+html.m .ct{font-size:12px;font-weight:700;color:var(--mu);margin-bottom:6px;letter-spacing:.2px}
+html.m .cr{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:6px 0;font-size:14px;font-weight:600;line-height:1.5}
+html.m .cr+.cr{border-top:1px dashed var(--bd)}
+html.m .cl{flex-shrink:0;color:var(--mu);font-weight:500;font-size:13px;padding-top:1px}
+html.m .cv{text-align:right;min-width:0}
+html.m .cv .sm{color:var(--mu)}
+html.m .cr.rd{color:var(--ac);font-weight:700}
+html.m .cr.rd .cl{color:var(--ac);font-weight:600}
+html.m .cr.rd .cv .sm{color:var(--ac);opacity:.85}
+html.m .cr.st{flex-direction:column;gap:4px}
+html.m .cr.st .cv{width:100%;text-align:left}
+html.m .cr.st .ln{font-weight:600}
+html.m .cr.full{justify-content:center;text-align:center;color:var(--mu)}
+html.m .cr.full.rd{color:var(--ac)}
+@media(min-width:900px){html.m .app{max-width:900px;margin:0 auto}
+html.m .pt{font-size:13px}}
+@media(prefers-reduced-motion:reduce){}
+
+/* 홈(랜딩) */
+.hm{max-width:920px;margin:0 auto;text-align:left}
+.hm *{text-align:left}
+.hm-hero{padding:34px 26px;border-radius:22px;background:linear-gradient(135deg,var(--bg),var(--sel));border:1px solid var(--bd);margin-bottom:26px}
+.hm-badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#007aff;background:var(--pane);border:1px solid var(--bd);border-radius:999px;padding:5px 12px;margin-bottom:14px}
+.hm-hero h1{font-size:34px;line-height:1.2;font-weight:800;letter-spacing:-.8px;margin-bottom:12px}
+.hm-hero h1 em{font-style:normal;color:var(--ac)}
+.hm-hero p{font-size:16px;line-height:1.65;color:var(--mu);max-width:560px}
+.hm-cta{display:flex;flex-wrap:wrap;gap:10px}
+.hm-intro{background:var(--pane);border:1px solid var(--bd);border-radius:16px;padding:20px 22px;margin-top:6px}
+.hm .hm-intro h2{margin:0 0 8px;font-size:19px}
+.hm-intro p{font-size:16px;line-height:1.8;letter-spacing:-.1px}
+.hm-intro p b{font-weight:700;color:var(--ac)}
+.hm-hero .hm-intro p{color:var(--tx);max-width:none;margin:0;word-break:keep-all}
+.hm-hero .hm-intro{margin-top:18px}
+.hm-b{height:44px;padding:0 22px;border-radius:999px;border:1px solid var(--bd);background:var(--pane);color:var(--tx);font-size:15px;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hm-b.p{background:#007aff;border-color:#007aff;color:#fff}
+.hm h2{font-size:22px;font-weight:800;letter-spacing:-.4px;margin:30px 2px 6px}
+.hm .hm-sub{font-size:14px;color:var(--mu);margin:0 2px 14px;line-height:1.6}
+.hm-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.hm-c{background:var(--bg);border:1px solid var(--bd);border-radius:16px;padding:18px}
+.hm-c .ic{font-size:26px;margin-bottom:8px}
+.hm-c h3{font-size:16px;font-weight:700;margin-bottom:6px}
+.hm-c p{font-size:14px;line-height:1.6;color:var(--mu)}
+.hm-p{display:flex;flex-direction:column;gap:6px;text-align:left;cursor:pointer;font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+.hm-p:hover{border-color:#007aff}
+.hm-p h3{display:flex;justify-content:space-between;align-items:center}
+.hm-p h3 span{font-size:12px;font-weight:600;color:#007aff;background:var(--sel);border-radius:999px;padding:3px 10px}
+.hm-p .ln2{font-size:13.5px;line-height:1.55;display:flex;justify-content:space-between;gap:10px;border-top:1px dashed var(--bd);padding-top:6px}
+.hm-p .ln2 b{font-weight:700;color:var(--ac);white-space:nowrap}
+.hm-p .go{margin-top:4px;font-size:13px;font-weight:600;color:#007aff}
+.hm-s{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;counter-reset:st}
+.hm-s .hm-c{position:relative;padding-top:46px}
+.hm-s .hm-c::before{counter-increment:st;content:counter(st);position:absolute;top:14px;left:18px;width:26px;height:26px;border-radius:50%;background:#007aff;color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center}
+.hm-n{list-style:none;background:var(--bg);border:1px solid var(--bd);border-radius:16px;padding:6px 18px}
+.hm-n li{font-size:14px;line-height:1.65;padding:11px 0 11px 18px;position:relative;border-top:1px solid var(--bd)}
+.hm-n li:first-child{border-top:0}
+.hm-n li::before{content:'';position:absolute;left:0;top:19px;width:6px;height:6px;border-radius:50%;background:var(--ac)}
+.hm-qa{background:var(--bg);border:1px solid var(--bd);border-radius:16px;padding:4px 18px}
+.hm-q{border-top:1px solid var(--bd)}
+.hm-q:first-child{border-top:0}
+.hm-q summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 0;font-size:15px;font-weight:600;line-height:1.5;-webkit-tap-highlight-color:transparent}
+.hm-q summary::-webkit-details-marker{display:none}
+.hm-q summary::after{content:'+';flex-shrink:0;font-size:22px;font-weight:400;color:#007aff;line-height:1}
+.hm-q[open] summary::after{content:'−'}
+.hm-q p{font-size:14.5px;line-height:1.7;color:var(--mu);padding:0 0 16px}
+.hm-f{margin:26px 2px 8px;font-size:12.5px;color:var(--mu);line-height:1.7}
+@media(max-width:760px){.hm-g,.hm-s{grid-template-columns:1fr}.hm-hero{padding:24px 18px}.hm-hero h1{font-size:27px}.hm h2{font-size:20px}}
+.mph{display:none;margin:12px 0;padding:44px 20px;border:1.5px dashed var(--bd);border-radius:18px;text-align:center;font-size:16px;font-weight:600;color:var(--mu);line-height:1.6}.mph .mi{font-size:34px;margin-bottom:8px}.mph small{display:block;font-size:13px;font-weight:400;margin-top:4px}
+/* 할부(월 납입) 안내 */
+#inst{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:35;width:max-content;max-width:min(580px,calc(100vw - 24px));background:var(--tx);color:var(--pane);border-radius:18px;padding:12px 18px 11px;box-shadow:0 10px 30px rgba(0,0,0,.28);display:none}
+#inst.on{display:block}
+#inst .it{font-size:13px;font-weight:600;margin-bottom:8px}
+#inst .it b{font-weight:800}
+#inst .ir{display:flex;gap:10px}
+#inst .ib{flex:1;min-width:0;border-radius:12px;background:rgba(127,127,127,.22);padding:8px 14px}
+#inst .ib small{display:block;font-size:11.5px;opacity:.75}
+#inst .ib strong{display:block;font-size:17px;font-weight:800;white-space:nowrap}
+#inst .in{font-size:11px;opacity:.6;margin-top:7px}
+#det.hasinst{padding-bottom:150px!important}
+@media(max-width:560px){#inst{padding:11px 14px 10px}#inst .ib{padding:7px 10px}#inst .ib strong{font-size:15.5px}}
+html.d #subnav{display:none}
+.tools{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:14px;z-index:40;display:flex;gap:8px}
+html .tools .lang,html .tools .vbtn{position:static;top:auto;right:auto;height:32px;min-width:0;padding:0 12px;border-radius:9px;font-size:13px;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent}
+html .tools .vbtn{border:1px solid #007aff;background:var(--pane);color:#007aff}
 </style>
+
 </head>
 <body>
-<button class="lang" id="lang" type="button" title="한국어 / English" aria-label="한국어 / English 전환">한/영</button>
+<div class="tools"><button class="vbtn" id="view" type="button"></button><button class="lang" id="lang" type="button" title="한국어 / English" aria-label="한국어 / English 전환">한/영</button></div>
 <div class="app" id="app">
-  <aside class="side"><div class="bw"><div class="brand" id="brand"></div><div class="sub0" id="sub0"></div></div><div class="sq"><input class="q" id="q" type="search" placeholder="제품 검색…"><div class="rc" id="rc"></div></div><div id="nav"></div></aside>
+  <aside class="side"><div class="bw"><div class="brand" id="brand"></div><div class="sub0" id="sub0"></div></div><div class="sq"><input class="q" id="q" type="search" placeholder="제품 검색…"><div class="rc" id="rc"></div></div><div id="nav"></div><div id="subnav"></div></aside>
   <main class="det" id="det"></main>
 </div>
-<script>
+<script>let view='m',manual=false;
+const getY=()=>view==='m'?scrollY:$('det').scrollTop;
+const setY=y=>view==='m'?scrollTo(0,y):($('det').scrollTop=y);
+const scrollTo0=()=>{scrollTo(0,0);$('det').scrollTop=0};
+function setView(v){
+ view=v;const h=document.documentElement;h.classList.remove('m','d');h.classList.add(v);
+ document.querySelector('meta[name=viewport]').content=(v==='d'&&screen.width<=860)?'width=1100':'width=device-width, initial-scale=1, viewport-fit=cover';
+ $('view').textContent=v==='m'?T('데스크톱','Desktop'):T('모바일','Mobile');
+ $('view').title=v==='m'?T('데스크톱 버전으로 보기','View desktop version'):T('모바일 버전으로 보기','View mobile version');
+ render();
+}
+
 const $=id=>document.getElementById(id);
 let lang='ko';
 const EN={
@@ -74,7 +291,7 @@ const EN={
 '등록 시 함께 적용':'Applied upon registration','iPad AppleCare+ 등록 시 함께 적용':'Applied with iPad AppleCare+ registration',
 '티타늄':'Titanium','알루미늄':'Aluminum','무선':'Wireless','Magic Keyboard Folio 포함':'Magic Keyboard Folio included','Folio 포함':'Folio included',
 'iPhone을 위한':'iPhone','Mac을 위한':'Mac','iPad를 위한':'iPad','Apple Watch와 AirPods을 위한':'Apple Watch and AirPods',
-'2026. 10. 29. 기준':'As of Oct 29, 2026',
+'2026. 10. 29. 기준':'As of Oct 29, 2026','2026. 12. 4. 기준':'As of Dec 4, 2026',
 '제품군':'Categories','안내':'Info','교환/환불 규정':'Return & Exchange Policy','업데이트 및 문의':'Updates & Contact','업데이트: 2026. 12. 4.':'Updated: Dec 4, 2026','버전':'Version',
 'iPad AppleCare+ 구매 시 Apple Pencil 및 Magic Keyboard의 보증이 구입일로부터 최대 2년까지 연장되며, 우발적인 손상도 횟수 제한 없이 보장합니다.':'With iPad AppleCare+, the warranty on Apple Pencil and Magic Keyboard is extended up to 2 years from the date of purchase, and accidental damage is covered with no limit on the number of incidents.'
 };
@@ -90,7 +307,7 @@ const two=(a,b,l1,l2)=>`${t(l1)} : ${W(a)}<br>${t(l2)} : ${W(b)}`;
 const TH=()=>T('<th>AppleCare+<br>미적용 시</th><th class="rd">AppleCare+<br>적용 시</th>','<th>Without<br>AppleCare+</th><th class="rd">With<br>AppleCare+</th>');
 const std1=()=>`<th rowspan="2">${t('품목')}</th><th rowspan="2">AppleCare+<br>${t('구매 금액')}</th>`;
 const head=(row1,row2,gs)=>`<thead><tr>${row1}${gs.map(g=>`<th colspan="2">${t(g)}</th>`).join('')}</tr><tr>${row2}${TH().repeat(gs.length)}</tr></thead>`;
-const table=(h,body)=>`<div class="sc"><table class="pt">${h}<tbody>${body}</tbody></table></div>`;
+const table=(h,body)=>view==='m'?`<div class="tw"><table class="pt">${h}<tbody>${body}</tbody></table></div>`:`<div class="sc"><table class="pt">${h}<tbody>${body}</tbody></table></div>`;
 const NOTE2=()=>T('최대 2년간 횟수 제한 없이 우발적인 손상 보장과 배터리 서비스를 통해 제품을 더 안심하고 사용할 수 있습니다. 배터리 성능이 80% 미만이면 무상 교체를 제공하며, 채팅과 전화로 우선 지원을 받을 수 있습니다. Apple 공인 서비스 제공업체는 자체적으로 요금을 책정할 수 있으므로, 자세한 예상 비용은 제공업체에 문의하세요. AppleCare+ 플랜이 적용되는 서비스의 경우 본인 부담금은 Apple 및 모든 Apple 공인 서비스 제공업체에서 동일합니다.',
  'Enjoy up to 2 years of unlimited incidents of accidental damage coverage and battery service for added peace of mind. If battery capacity falls below 80%, a free replacement is provided, and you get priority support by chat and phone. Apple Authorized Service Providers may set their own prices, so please ask the provider for an estimate. For services covered by an AppleCare+ plan, the out-of-pocket fee is the same at Apple and all Apple Authorized Service Providers.');
 const NOTE3=()=>NOTE2().replace(T('최대 2년간','up to 2 years'),T('최대 3년간','up to 3 years'));
@@ -107,8 +324,8 @@ function iphone(){
   +c(ls([['커버레이어',79000],['후면 유리',299000],['외부 디스플레이',559000],['외부 및 후면 유리',759000],['내부 디스플레이',1649000]]),{k:'mu'})
   +c(ls([['커버레이어',29000],['후면 유리',40000],['외부 디스플레이',40000],['내부 디스플레이',120000]]),{k:'rd mu'})
   +c(W(339000))+c(W(120000),{k:'rd',r:6})+c(W(2469000))+c(W(120000),{k:'rd',r:6}));
- b+=tr(1,nm('iPhone 18 Pro Max')+pc(359000,3)+c(W(179000))+c(scr(559000,695000),{k:'mu'})+c(`${W(40000)}<span class="sm">(${T('화면 및 후면 '+W(80000),'Screen & back: '+W(80000))})</span>`,{k:'rd',r:5})+c(W(368000))+c(W(1379000)));
- b+=tr(2,nm('iPhone 18 Pro')+c(W(179000))+c(scr(499000,635000),{k:'mu'})+c(W(368000))+c(W(1299000)));
+ b+=tr(1,nm('iPhone 18 Pro Max')+pc(359000,3)+c(W(199000))+c(scr(559000,695000),{k:'mu'})+c(`${W(40000)}<span class="sm">(${T('화면 및 후면 '+W(80000),'Screen & back: '+W(80000))})</span>`,{k:'rd',r:5})+c(W(368000))+c(W(1379000)));
+ b+=tr(2,nm('iPhone 18 Pro')+c(W(199000))+c(scr(499000,635000),{k:'mu'})+c(W(368000))+c(W(1299000)));
  b+=tr(3,nm('iPhone Air')+c(W(179000))+c(scr(499000,635000),{k:'mu'})+c(W(229000))+c(W(1229000)));
  b+=tr(4,nm('iPhone 17')+pc(259000)+c(W(146000))+c(scr(499000,635000),{k:'mu'})+c(W(229000))+c(W(1039000)));
  b+=tr(5,nm('iPhone 17e')+pc(209000)+c(W(146000))+c(scr(360000,495000),{k:'mu'})+c(W(205000))+c(W(839000)));
@@ -117,10 +334,10 @@ function iphone(){
 
 /* ───── Mac ───── */
 const MAC=[
- ['MacBook Neo','',239000,229000],['MacBook Pro 16 PROLED','M5 Pro / Max',799000,389000],['MacBook Pro 14 PROLED','M5 Pro / Max',659000,359000],
- ['MacBook Pro 16','M5 Pro / Max',629000,389000],['MacBook Pro 14','M5 Pro / Max',599000,359000],['MacBook Pro 14','M6',499000,359000],
- ['MacBook Air 15','M5',379000,309000],['MacBook Air 13','M5',329000,279000],
- ['iMac','M6',279000],['Mac mini','M6',159000],['Mac Studio','M5 Max / M5 Ultra',249000],['Studio Display','',229000],['Studio Display XDR','',459000]];
+ ['MacBook Neo','',249000,229000],['MacBook Pro 16 PROLED','M5 Pro / Max',799000,389000],['MacBook Pro 14 PROLED','M5 Pro / Max',659000,359000],
+ ['MacBook Pro 16','M5 Pro / Max',699000,389000],['MacBook Pro 14','M5 Pro / Max',599000,359000],['MacBook Pro 14','M6',499000,359000],
+ ['MacBook Air 15','M5',399000,309000],['MacBook Air 13','M5',349000,279000],
+ ['iMac','M6',279000],['Mac mini','M6',169000],['Mac Studio','M5 Max / M5 Ultra',279000],['Studio Display','',229000],['Studio Display XDR','',459000]];
 function mac(){
  const n=MAC.length;
  const b=MAC.map((x,i)=>{
@@ -139,9 +356,9 @@ function mac(){
 
 /* ───── iPad ───── */
 const PAD=[
- ['iPad Pro 13','M5',279000,305000,1827000,1907000],['iPad Pro 11','M5',249000,279000,1587000,1667000],
- ['iPad Air 13','M4',179000,232000,1115000,1195000],['iPad Air 11','M4',149000,205000,875000,955000],
- ['iPad mini','A20 Pro',149000,185000,835000,918000],['iPad','A16',129000,185000,605000,685000]];
+ ['iPad Pro 13','M5',319000,305000,1827000,1907000],['iPad Pro 11','M5',289000,279000,1587000,1667000],
+ ['iPad Air 13','M4',199000,232000,1115000,1195000],['iPad Air 11','M4',169000,205000,875000,955000],
+ ['iPad mini','A20 Pro',149000,185000,835000,918000],['iPad','A16',149000,185000,605000,685000]];
 function ipad(){
  let b=PAD.map((x,i)=>tr(i,nm(x[0],x[1])+pc(x[2])+c(W(x[3]))+(i===0?c(t('무상'),{k:'rd',r:8})+c(ASK(),{r:9})+c(W(30000),{k:'rd',r:9}):'')+c(two(x[4],x[5],'Wi-Fi','셀룰러'),{k:'mu'})+(i===0?c(W(120000),{k:'rd',r:6}):''))).join('');
  b+=tr(6,nm('Apple Pencil','USB-C')+c(`iPad<br>AppleCare+<span class="sm">${t('등록 시 함께 적용')}</span>`,{k:'pc',r:3})+c(W(44000),{r:2})+c(W(104000))+c(W(30000),{k:'rd',r:3}));
@@ -155,8 +372,8 @@ const WA=[
  {n:'Ultra 4',g:'Apple Watch',p:149000},{n:'Series 12',s:'티타늄',g:'Apple Watch',p:119000},{n:'Series 12',s:'알루미늄',g:'Apple Watch',p:119000},{n:'SE 3',g:'Apple Watch',p:79000},
  {n:'AirPods Max 2',g:'AirPods',p:99000},{n:'AirPods Pro 3',g:'AirPods',p:79000},{n:'AirPods 5',s:'무선',g:'AirPods',p:69000},{n:'AirPods 5',g:'AirPods',p:69000}];
 function watch(){
- const w=tr(0,nm('Ultra 4')+pc(149000)+c(W(146000),{r:4})+c(t('무상'),{k:'rd',r:4})+c(W(739000))+c(W(100000),{k:'rd'}))
-  +tr(1,nm('Series 12','티타늄')+pc(119000)+c(W(619000))+c(W(80000),{k:'rd',r:3}))
+ const w=tr(0,nm('Ultra 4')+pc(149000)+c(W(146000),{r:4})+c(t('무상'),{k:'rd',r:4})+c(W(813000))+c(W(100000),{k:'rd'}))
+  +tr(1,nm('Series 12','티타늄')+pc(119000)+c(W(697000))+c(W(80000),{k:'rd',r:3}))
   +tr(2,nm('Series 12','알루미늄')+pc(119000)+c(two(480000,559000,'GPS','셀룰러'),{k:'mu'}))
   +tr(3,nm('SE 3')+pc(79000)+c(two(305000,349000,'GPS','셀룰러'),{k:'mu'}));
  const u=(a,b)=>`${t('Units(1개당)')} : ${W(a)}<br>Case : ${W(b)}`;
@@ -174,7 +391,7 @@ const CATS={
  'iPad':{t:'iPad를 위한',items:[...PAD.map(x=>({n:x[0],s:x[1],p:x[2]})),{n:'Apple Pencil',s:'USB-C',p:null},{n:'Apple Pencil Pro',p:null},{n:'Magic Keyboard',s:'Folio 포함',p:null}],html:ipad},
  'Apple Watch · AirPods':{t:'Apple Watch와 AirPods을 위한',items:WA,html:watch}
 };
-let cat='iPhone',sel=0,info=null,lastCat='iPhone',pLang='en';
+let cat='iPhone',sel=0,info='home',lastCat='iPhone',pLang='en',mPickCat=null;
 const APP_VERSION='2026-12-04.1';
 const INFO=[['policy','교환/환불 규정'],['contact','업데이트 및 문의']];
 const policyData = {
@@ -261,11 +478,30 @@ const names=Object.keys(CATS);
 function nav(){
  const cs=names.map(k=>`<button class="nav ${!info&&k===cat?'on':''}" data-c="${k}">${k}<span>${CATS[k].items.length}</span></button>`).join('');
  const is=INFO.map(([id,ko])=>`<button class="nav ${info===id?'on':''}" data-n="${id}">${t(ko)}</button>`).join('');
- $('nav').innerHTML=`<div class="nl">${t('제품군')}</div>${cs}<div class="nd"></div><div class="nl">${t('안내')}</div>${is}`;
+ $('nav').innerHTML=`<button class="nav ${info==='home'?'on':''}" data-n="home">🏠 ${T('홈','Home')}</button><div class="nd"></div><div class="nl">${t('제품군')}</div>${cs}<div class="nd"></div><div class="nl">${t('안내')}</div>${is}`;
  document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{cat=lastCat=b.dataset.c;info=null;sel=0;$('q').value='';$('rc').textContent='';matches=[];render()});
  document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{info=b.dataset.n;render()});
 }
-function mark(){
+function subnav(){
+ const el=$('subnav');
+ if(info){el.innerHTML='';return}
+ el.innerHTML=CATS[cat].items.map((x,i)=>`<button class="sn" data-i="${i}">${x.n}${x.s?' '+t(x.s):''}</button>`).join('');
+ el.querySelectorAll('.sn').forEach(b=>b.onclick=()=>{mPickCat=cat;sel=+b.dataset.i;mark(true)});
+}
+
+function updateInst(){
+ let el=$('inst');if(!el){el=document.createElement('div');el.id='inst';document.body.appendChild(el)}
+ const it=!info&&CATS[cat]&&CATS[cat].items[sel];
+ const on=!!(it&&it.p&&(view==='d'||mPickCat===cat));
+ el.classList.toggle('on',on);$('det').classList.toggle('hasinst',on);
+ if(!on){el.innerHTML='';return}
+ const per=m=>{const v=it.p/m;return (Number.isInteger(v)?'':T('약 ','≈ '))+W(Math.round(v))};
+ const name=it.n+(it.s?' '+t(it.s):'');
+ el.innerHTML=`<div class="it">${name} · AppleCare+ <b>${W(it.p)}</b></div>
+ <div class="ir"><div class="ib"><small>${T('10개월 할부','10 months')}</small><strong>${T('월 ','')}${per(10)}${T('',' / mo')}</strong></div><div class="ib"><small>${T('18개월 할부','18 months')}</small><strong>${T('월 ','')}${per(18)}${T('',' / mo')}</strong></div></div>
+ <div class="in">${T('무이자 단순 계산 기준이며, 실제 할부는 카드사·결제 조건에 따라 달라질 수 있어요.','Simple interest-free split; actual installments depend on your card issuer and payment terms.')}</div>`;
+}
+function markD(){
  document.querySelectorAll('.pt tr[data-k]').forEach(r=>r.classList.toggle('sel',+r.dataset.k===sel));
  document.querySelectorAll('.pt tbody').forEach(tb=>{
   const rows=[...tb.rows],si=rows.findIndex(r=>r.classList.contains('sel'));
@@ -275,10 +511,60 @@ function mark(){
  });
  const tt=document.querySelector('.pt tr.sel');if(tt&&tt.scrollIntoView)tt.scrollIntoView({block:'nearest'});
 }
+function mark(jump){
+ updateInst();
+ if(view==='d')return markD();
+ document.querySelectorAll('.sn').forEach(b=>{const on=mPickCat===cat&&+b.dataset.i===sel;b.classList.toggle('on',on);if(on&&b.scrollIntoView)b.scrollIntoView({inline:'center',block:'nearest'})});
+ const cs=[...document.querySelectorAll('.card')];
+ cs.forEach(x=>x.classList.toggle('sel',+x.dataset.k===sel));
+ const cur=cs.find(x=>+x.dataset.k===sel);
+ cs.forEach(x=>x.querySelector('.cp').classList.toggle('hl',!!cur&&x.dataset.s===cur.dataset.s));
+ const pk=mPickCat===cat;
+ cs.forEach(x=>{x.style.display=(pk&&+x.dataset.k===sel)?'':'none'});
+ document.querySelectorAll('.cards').forEach(c=>{const v=[...c.children].some(x=>x.style.display!=='none');c.style.display=v?'':'none';const pv=c.previousElementSibling;if(pv&&pv.classList.contains('tl'))pv.style.display=v?'':'none'});
+ const ph=$('mph');if(ph)ph.style.display=pk?'none':'block';
+ if(jump)window.scrollTo(0,0);
+}
+/* 표(rowspan/colspan 포함)를 해석해 제품별 카드로 변환 */
+function grid(rows){
+ const g=[];
+ rows.forEach((tr,r)=>{g[r]=g[r]||[];let c=0;
+  [...tr.cells].forEach(td=>{while(g[r][c])c++;
+   for(let i=0;i<td.rowSpan;i++)for(let j=0;j<td.colSpan;j++){(g[r+i]=g[r+i]||[])[c+j]=td}
+   c+=td.colSpan})});
+ return g;
+}
+const clean=h=>h.replace(/<br\s*\/?>/g,' ');
+function cardsFrom(tbl,uid){
+ const th=grid([...tbl.tHead.rows]),bd=grid([...tbl.tBodies[0].rows]);
+ const label=th[0][0]&&th[0][0].colSpan===2&&th[0][0].rowSpan===1?th[0][0].textContent.trim():'';
+ const ncol=th[0].length,groups=[];
+ for(let c=2;c<ncol;c+=2)groups.push([c,th[0][c].textContent.trim()]);
+ const srcs=[];
+ const html=[...tbl.tBodies[0].rows].map((tr,r)=>{
+  const row=bd[r],k=tr.dataset.k;
+  let si=srcs.indexOf(row[1]);if(si<0){si=srcs.length;srcs.push(row[1])}
+  let h=`<div class="card" data-k="${k}" data-s="${uid}-${si}"><div class="ch"><div class="cn">${row[0].innerHTML}</div><div class="cp"><small>AppleCare+ ${t('구매 금액')}</small><b>${row[1].innerHTML.replace(/<br>/g,' ')}</b></div></div>`;
+  groups.forEach(([c,name])=>{
+   const a=row[c],b=row[c+1];if(!a)return;
+   const one=a===b,txt=a.textContent.trim();
+   if(one&&(txt==='-'))return;
+   const cell=(td,cls,lab)=>{const st=td.querySelector('.ln')||td.querySelector('br');
+    return `<div class="cr ${cls} ${st?'st':''}"><span class="cl">${lab}</span><span class="cv">${td.innerHTML}</span></div>`};
+   h+=`<div class="cs"><div class="ct">${t(name)}</div>`;
+   if(one)h+=`<div class="cr full ${a.classList.contains('rd')?'rd':''}"><span class="cv">${a.innerHTML}</span></div>`;
+   else h+=cell(a,'',T('AppleCare+ 미적용 시','Without AppleCare+'))+cell(b,'rd',T('AppleCare+ 적용 시','With AppleCare+'));
+   h+='</div>';
+  });
+  return h+'</div>';
+ }).join('');
+ return (label?`<div class="tl">${label}</div>`:'')+`<div class="cards">${html}</div>`;
+}
+function toCards(root){root.querySelectorAll('.tw').forEach((w,i)=>{w.outerHTML=cardsFrom(w.querySelector('table'),'t'+i)})}
 function pick(i){sel=i;mark()}
 let matches=[],mi=0;
 function goto([k,i]){
- if(info||cat!==k){info=null;cat=lastCat=k;sel=i;render()}else pick(i);
+ mPickCat=k;if(info||cat!==k){info=null;cat=lastCat=k;sel=i;render()}else pick(i);
 }
 function search(){
  const v=$('q').value.trim().toLowerCase();matches=[];mi=0;
@@ -301,37 +587,78 @@ function renderPolicy(){
  const lk=d.links.map(l=>`<span class="pfk">${l}</span>`).join(' | ');
  return `<div class="pw"><div class="ls">${fl}</div><div class="pti">${d.title}</div><ul class="pli">${its}</ul><div class="pf">${d.footer}<div class="pfl">${lk}</div></div></div>`;
 }
+
+function renderHome(){
+ const go=(c,txt)=>`<button class="hm-c hm-p" data-go="${c}">${txt}</button>`;
+ const card=(ic,h,p)=>`<div class="hm-c"><div class="ic">${ic}</div><h3>${h}</h3><p>${p}</p></div>`;
+ const row=(a,b)=>`<div class="ln2"><span>${a}</span><b>${b}</b></div>`;
+ const qa=(q,a)=>`<details class="hm-q"><summary>${q}</summary><p>${a}</p></details>`;
+ const more=T('가격 보기 →','See prices →');
+ return `<div class="hm">
+ <section class="hm-hero"><div class="hm-badge">🍎 ${T('AppleCare+ 안내','AppleCare+ guide')}</div>
+  <h1>${T('내 Apple 기기를,<br><em>더 오래, 더 안심하고.</em>','Keep your Apple devices<br><em>protected for longer.</em>')}</h1>
+  <div class="hm-intro"><h2>${T('AppleCare+란?','What is AppleCare+?')}</h2>
+  <p>${T('<b>AppleCare+</b>는 Apple 제품을 가장 잘 아는 전문가의 원스톱 지원 및 서비스를 모든 Apple 제품에 제공합니다. 기기를 떨어뜨리거나 액체를 쏟은 경우와 같이 우발적인 손상에 대한 수리를 쉽고 빠르게 받을 수 있고, 배터리 용량이 80% 미만으로 떨어지면 배터리 교체 서비스도 이용할 수 있죠. 채팅, 전화 또는 탭 한 번으로 간편하게 지원받을 수 있답니다.','<b>AppleCare+</b> gives every Apple product one-stop support and service from the people who know Apple products best. You can get quick, easy repairs for accidental damage such as drops and spills, and battery service when battery capacity falls below 80%. Support is just a chat, a call, or a tap away.')}</p></div>
+
+  </section>
+
+
+
+ <h2>${T('AppleCare+ 혜택','AppleCare+ benefits')}</h2>
+ <div class="hm-sub">${T('모든 제품에서 이런 혜택을 받을 수 있어요.','What you get across products.')}</div>
+ <div class="hm-g">
+  ${card('🛡️',T('우발적 손상 수리','Accidental damage repair'),T('떨어뜨림이나 액체 손상 같은 우발적 손상을 횟수 제한 없이 수리받을 수 있어요. 건당 정해진 본인 부담금이 있어요.','Get repairs for drops, spills, and other accidental damage with no limit on the number of claims. A fixed service fee applies per claim.'))}
+  ${card('🔋',T('배터리 교체','Battery service'),T('배터리가 원래 용량의 80% 미만으로 떨어지면 추가 비용 없이 교체해 드려요.','If the battery drops below 80% of its original capacity, it is replaced at no extra charge.'))}
+  ${card('🎧',T('우선 지원','Priority support'),T('모든 제품에서 Apple 전문가의 우선 지원을 받을 수 있어요.','Get priority support from Apple experts on every product.'))}
+  ${card('⚡',T('빠른 수리','Faster repairs'),T('화면 수리 등은 가능한 경우 당일에 받을 수 있고, Mac은 운송업체가 픽업해 수리 후 배송해 드려요.','Screen repairs can often be done the same day, and for Mac a carrier can pick up the device and deliver it back after repair.'))}
+  ${card('🏬',T('글로벌 수리 서비스','Global repair service'),T('서비스 및 지원은 늘 가까이 있습니다. 전 세계의 Apple Store 또는 5,000개 이상의 Apple 공인 서비스 제공업체 중 가까운 곳을 방문할 수 있죠.','Service and support are always close by. Visit whichever Apple Store or any of the 5,000+ Apple Authorized Service Providers around the world is nearest to you.'))}
+  ${card('✏️',T('iPad 액세서리 보장','iPad accessory coverage'),T('Apple Pencil 1개와 Apple 브랜드 iPad 키보드 1개의 우발적 손상도 보장해요.','Accidental damage to one Apple Pencil and one Apple-branded iPad keyboard is covered too.'))}
+ </div>
+
+ <h2>${T('질문에 답해드립니다','Questions answered')}</h2>
+ <div class="hm-qa">
+  ${qa(T('AppleCare+ 보증은 어느 나라에서 적용되나요?','Where does AppleCare+ coverage apply?'),T('보증은 플랜을 구입한 국가에서만 적용돼요.','Coverage applies only in the country where the plan was purchased.'))}
+  ${qa(T('Apple Watch는 어디까지 보장되나요?','What does coverage include for Apple Watch?'),T('우발적 손상과 결함 보장은 상자에 기본 포함된 밴드에만 적용돼요.','Accidental damage and defect coverage applies only to the band included in the box.'))}
+  ${qa(T('우발적 손상 보장은 누가 제공하나요?','Who provides the accidental damage coverage?'),T('우발적 손상 보장은 AIG Korea와의 단체보험을 통해 제공돼요.','Accidental damage coverage is provided through a group policy with AIG Korea.'))}
+  ${qa(T('서비스 요금과 본인 부담금은 어디서 확인하나요?','Where can I check service fees and out-of-pocket costs?'),T('이용 약관을 참고하세요. 모델별 금액은 왼쪽 메뉴의 제품 가격표에서 볼 수 있어요. 가격은 2026. 12. 4. 기준이며 변동될 수 있어요.','See the terms of use. Per-model amounts are in the product price tables in the menu. Prices are as of Dec 4, 2026 and may change.'))}
+ </div>
+ <div class="hm-cta" style="margin-top:16px"><button class="hm-b" data-info="policy">${t('교환/환불 규정')}</button><button class="hm-b" data-info="contact">${t('업데이트 및 문의')}</button></div>
+ <div class="hm-f">${T('안내 내용은 Apple 한국 AppleCare+ 페이지(apple.com/kr/applecare)를 참고했어요.','Based on the Apple Korea AppleCare+ page (apple.com/kr/applecare).')} · ${t('버전')} ${APP_VERSION}</div>
+ </div>`;
+}
 function renderContact(){
  return `<div class="cw"><div class="cb"><div style="font-size:20px;font-weight:700;margin-bottom:8px">${t('업데이트 및 문의')}</div><div style="font-size:18px;font-weight:600">ASC Zoe</div><div style="font-size:13px;color:var(--mu);margin-top:14px">${t('업데이트: 2026. 12. 4.')}</div><div style="font-size:12px;color:var(--mu);margin-top:4px">${t('버전')} ${APP_VERSION}</div></div></div>`;
 }
 function detail(){
  if(info){
-  $('det').innerHTML=info==='policy'?renderPolicy():renderContact();
+  $('det').innerHTML=info==='home'?renderHome():info==='policy'?renderPolicy():renderContact();
   document.querySelectorAll('.lb[data-l]').forEach(b=>b.onclick=()=>{pLang=b.dataset.l;detail()});
-  $('det').scrollTop=0;return;
+  document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{cat=lastCat=b.dataset.go;info=null;sel=0;render()});
+  document.querySelectorAll('[data-info]').forEach(b=>b.onclick=()=>{info=b.dataset.info;render()});
+  updateInst();
+  scrollTo0();return;
  }
  const C=CATS[cat];
- $('det').innerHTML=`<div class="pg"><div class="ti"><span class="lo">🍎</span><span>${title()}</span></div>${C.html()}<div class="dt">${t('2026. 10. 29. 기준')}</div></div>`;
- document.querySelectorAll('.pt tr[data-k]').forEach(r=>r.onclick=()=>pick(+r.dataset.k));
- $('det').scrollTop=0;mark();
+ $('det').innerHTML=`<div class="pg"><div class="ti"><span class="lo">🍎</span><span>${title()}</span></div>${C.html()}<div class="dt">${t(['iPad','iPhone','Mac','Apple Watch · AirPods'].includes(cat)?'2026. 12. 4. 기준':'2026. 10. 29. 기준')}</div></div>`;
+ if(view==='m'){toCards($('det'));$('det').insertAdjacentHTML('beforeend',`<div class="mph" id="mph"><div class="mi">👆</div>${T('위에서 제품을 선택해 주세요','Choose a product above')}<small>${T('제품을 고르면 가격과 본인 부담금이 나와요.','Pick a product to see its price and service fees.')}</small></div>`);document.querySelectorAll('.card').forEach(r=>r.onclick=()=>pick(+r.dataset.k))}
+ else document.querySelectorAll('.pt tr[data-k]').forEach(r=>r.onclick=()=>pick(+r.dataset.k));
+ scrollTo0();mark();
 }
-function fit(){
- document.querySelectorAll('.sc').forEach(w=>{
-  const x=w.firstElementChild;x.style.zoom=1;
-  const r=w.clientWidth/x.scrollWidth;
-  if(r<1)x.style.zoom=Math.max(r,.55);
- });
-}
+function fit(){if(view!=='d')return;document.querySelectorAll('.sc').forEach(w=>{const x=w.firstElementChild;x.style.zoom=1;const r=w.clientWidth/x.scrollWidth;if(r<1)x.style.zoom=Math.max(r,.55);});}
 function chrome(){
+ $('view').textContent=view==='m'?T('데스크톱','Desktop'):T('모바일','Mobile');
  $('brand').textContent=t('AppleCare+ 카탈로그');$('sub0').textContent=t('AppleCare+ 가격 안내');
  $('q').placeholder=t('제품 검색…');$('html').lang=lang;
 }
 window.addEventListener('resize',fit);
-function render(){chrome();$('app').classList.toggle('info',!!info);nav();detail();fit()}
-$('lang').onclick=()=>{lang=lang==='ko'?'en':'ko';const y=$('det').scrollTop;render();$('det').scrollTop=y};
+function render(){chrome();$('app').classList.toggle('info',!!info);nav();subnav();detail();fit()}
+$('lang').onclick=()=>{lang=lang==='ko'?'en':'ko';const y=getY();render();setY(y)};
+$('view').onclick=()=>{manual=true;setView(view==='m'?'d':'m')};
+addEventListener('resize',()=>{if(!manual&&(innerWidth<=860?'m':'d')!==view)setView(innerWidth<=860?'m':'d')});
 $('q').oninput=search;
 $('q').onkeydown=e=>{if(e.key==='Enter'&&matches.length>1){e.preventDefault();mi=(mi+1)%matches.length;rcText();goto(matches[mi])}};
-render();
+$('brand').style.cursor='pointer';$('brand').onclick=()=>{info='home';render()};
+setView(innerWidth<=860?'m':'d');
 </script>
 </body>
 </html>
