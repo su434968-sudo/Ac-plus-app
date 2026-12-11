@@ -6,11 +6,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#f5f5f7">
-<meta name="apple-mobile-web-app-title" content="AC+ 카탈로그">
+<meta name="apple-mobile-web-app-title" content="AC+ Catalog">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-<title>AppleCare+ 카탈로그</title>
+<title>AppleCare+ Catalog</title>
 <style>
 :root{--bg:#f5f5f7;--pane:#fff;--bd:#e5e5ea;--tx:#1d1d1f;--mu:#8e8e93;--ac:#d70015;--sel:#e8f0fe;--rd:rgba(215,0,21,.06)}
 @media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#1c1c1e;--pane:#2c2c2e;--bd:#3a3a3c;--tx:#f5f5f7;--mu:#98989d;--ac:#ff453a;--sel:#1f3556;--rd:rgba(255,69,58,.1)}}
@@ -81,6 +81,8 @@ html.d .dt{font-size:11px;color:var(--mu);text-align:center;margin-top:10px}
 html.d .side{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:10px 90px 10px 14px;border-right:0;border-bottom:1px solid var(--bd);overflow:visible}
 html.d .side .brand,html.d .side .sub0{padding:0}
 html.d .sub0{margin-top:1px}
+html.d .sub0:empty{height:10px;padding:0;margin:0}
+html.m .sub0:empty{height:20px;margin:0}
 html.d .sq{flex:1;max-width:320px;padding:0}
 html.d .rc{position:absolute;padding:0}
 html.d #nav{display:flex;flex:1 1 100%;gap:6px;overflow-x:auto;padding-bottom:2px}
@@ -94,7 +96,7 @@ html.m{-webkit-text-size-adjust:100%}
 html.m body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI','Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:var(--bg);color:var(--tx);-webkit-font-smoothing:antialiased}
 html.m .app{display:block}
 html.m .side{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);-webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid var(--bd);padding:calc(10px + env(safe-area-inset-top,0px)) 14px 8px}
-html.m .brand{font-size:19px;font-weight:700;letter-spacing:-.3px}
+html.m .brand{font-size:17px;font-weight:700;letter-spacing:-.3px}
 html.m .sub0{font-size:12px;color:var(--mu);margin:1px 0 10px}
 html.m #nav{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:2px 0 4px;margin:0 -14px;padding-left:14px;padding-right:14px}
 html.m #nav::-webkit-scrollbar{display:none}
@@ -159,7 +161,8 @@ html.m .fn p{margin-bottom:2px}
 html.m .dt{font-size:12px;color:var(--mu);text-align:left;margin:10px 2px 0}
 html.m .cards{display:flex;flex-direction:column;gap:12px;margin-bottom:16px}
 html.m .tl{font-size:15px;font-weight:700;margin:6px 2px 8px}
-html.m #subnav{display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:0 -14px;padding:2px 14px 4px}
+html.m #subnav{display:none!important}
+html.m #subnav_old{display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:0 -14px;padding:2px 14px 4px}
 html.m #subnav::-webkit-scrollbar{display:none}
 html.m #subnav:empty{display:none}
 html.m .sn{flex-shrink:0;min-height:30px;padding:0 12px;border:0;border-radius:8px;background:rgba(120,120,128,.14);color:var(--tx);font-size:13px;font-weight:500;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -176,6 +179,33 @@ html.m .cp b .sm{font-size:11px;font-weight:500;color:var(--mu)}
 html.m .cp.hl,html.m .card.sel .cp{background:var(--sel);border-color:#007aff}
 html.m .cs{padding:10px 14px;border-top:1px solid var(--bd)}
 html.m .ct{font-size:12px;font-weight:700;color:var(--mu);margin-bottom:6px;letter-spacing:.2px}
+html.m .card{padding:22px 14px 16px;border-radius:22px}
+html.m .card.sel{border-color:var(--bd);box-shadow:none}
+html.m .sh-top{text-align:center}
+html.m .cn{font-size:17px;font-weight:700;color:var(--mu);margin-bottom:6px}
+html.m .cp{display:block;text-align:center;padding:0;border:0;background:none;border-radius:0}
+html.m .cp b{font-size:20px;font-weight:800}
+html.m .cp b.big{font-size:40px;letter-spacing:-1.5px;line-height:1.1}
+html.m .cp b.txt{font-size:17px}
+html.m .cp small{display:block;font-size:14px;color:var(--mu);font-weight:500;margin-top:4px}
+html.m .card.sel .cp,html.m .cp.hl{background:none;border:0}
+html.m .pill{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:12px 0 4px}
+html.m .pill span{background:var(--sel);color:#1d5fd1;border-radius:999px;padding:7px 12px;font-size:12px;font-weight:600}
+html.m .pill b{font-weight:800;font-size:17px}
+html.m .pill span{font-size:14px;padding:8px 18px}
+html.m .pn{text-align:center;font-size:12.5px;color:var(--mu);margin-top:6px}
+html.m .sh-h{font-size:14px;font-weight:600;color:var(--mu);margin:18px 4px 8px}
+html.m table.sh{width:100%;border-collapse:separate;border-spacing:0;background:var(--bg);border-radius:16px;overflow:hidden;font-size:14px}
+html.m table.sh thead th{font-size:12.5px;font-weight:600;color:var(--mu);padding:11px 6px;text-align:center;border-bottom:1px solid var(--bd)}
+html.m table.sh thead th.rd{color:#007aff}
+html.m table.sh tbody th.rl{font-weight:500;color:var(--mu);text-align:left;padding:13px 8px 13px 12px;width:30%;font-size:13px}
+html.m table.sh td{text-align:center;font-weight:700;padding:13px 6px;vertical-align:middle;line-height:1.45}
+html.m table.sh td.rd{color:#007aff}
+html.m table.sh tr+tr>*{border-top:1px solid var(--bd)}
+html.m table.sh tr.gh th{background:rgba(127,127,127,.08);color:var(--tx);font-weight:700;text-align:left;padding:9px 12px;font-size:13px}
+html.m table.sh tr.gh.acc th{background:var(--sel);color:#1d5fd1;font-size:14px;padding:11px 12px}
+html.m table.sh tr.gh.acc th .sm{display:inline;color:inherit;opacity:.75;font-size:12px;margin-left:4px}
+html.m table.sh .sm{display:block;font-weight:500;color:var(--mu);font-size:11px}
 html.m .cr{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:6px 0;font-size:14px;font-weight:600;line-height:1.5}
 html.m .cr+.cr{border-top:1px dashed var(--bd)}
 html.m .cl{flex-shrink:0;color:var(--mu);font-weight:500;font-size:13px;padding-top:1px}
@@ -196,9 +226,9 @@ html.m .pt{font-size:13px}}
 /* 홈(랜딩) */
 .hm{max-width:920px;margin:0 auto;text-align:left}
 .hm *{text-align:left}
-.hm-hero{padding:34px 26px;border-radius:22px;background:linear-gradient(135deg,var(--bg),var(--sel));border:1px solid var(--bd);margin-bottom:26px}
+.hm-hero{padding:18px 0 8px;margin-bottom:22px}
 .hm-badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#007aff;background:var(--pane);border:1px solid var(--bd);border-radius:999px;padding:5px 12px;margin-bottom:14px}
-.hm-hero h1{font-size:34px;line-height:1.2;font-weight:800;letter-spacing:-.8px;margin-bottom:12px}
+.hm-hero h1{font-size:34px;line-height:1.2;font-weight:800;letter-spacing:-.8px;margin-bottom:0}
 .hm-hero h1 em{font-style:normal;color:var(--ac)}
 .hm-hero p{font-size:16px;line-height:1.65;color:var(--mu);max-width:560px}
 .hm-cta{display:flex;flex-wrap:wrap;gap:10px}
@@ -212,6 +242,14 @@ html.m .pt{font-size:13px}}
 .hm-b.p{background:#007aff;border-color:#007aff;color:#fff}
 .hm h2{font-size:22px;font-weight:800;letter-spacing:-.4px;margin:30px 2px 6px}
 .hm .hm-sub{font-size:14px;color:var(--mu);margin:0 2px 14px;line-height:1.6}
+.hm-cats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:0 0 28px}
+.hm-cat{grid-column:span 2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:150px;background:var(--pane);border:2px solid var(--bd);border-radius:22px;font:inherit;font-size:18px;font-weight:700;color:var(--tx);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:border-color .15s,transform .1s}
+.hm-cat:nth-child(n+4){grid-column:span 3}
+.hm-cat .e{font-size:40px;line-height:1;height:42px;display:flex;align-items:center}
+.hm-cat .tab{display:block}
+.hm-cat:hover{border-color:#007aff}
+.hm-cat:active{transform:scale(.97)}
+@media(max-width:760px){.hm-cats{gap:10px}.hm-cat{min-height:128px;font-size:16px;border-radius:20px}.hm-cat .e{font-size:36px;height:40px}}
 .hm-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .hm-c{background:var(--bg);border:1px solid var(--bd);border-radius:16px;padding:18px}
 .hm-c .ic{font-size:26px;margin-bottom:8px}
@@ -240,8 +278,14 @@ html.m .pt{font-size:13px}}
 .hm-q[open] summary::after{content:'−'}
 .hm-q p{font-size:14.5px;line-height:1.7;color:var(--mu);padding:0 0 16px}
 .hm-f{margin:26px 2px 8px;font-size:12.5px;color:var(--mu);line-height:1.7}
-@media(max-width:760px){.hm-g,.hm-s{grid-template-columns:1fr}.hm-hero{padding:24px 18px}.hm-hero h1{font-size:27px}.hm h2{font-size:20px}}
-.mph{display:none;margin:12px 0;padding:44px 20px;border:1.5px dashed var(--bd);border-radius:18px;text-align:center;font-size:16px;font-weight:600;color:var(--mu);line-height:1.6}.mph .mi{font-size:34px;margin-bottom:8px}.mph small{display:block;font-size:13px;font-weight:400;margin-top:4px}
+@media(max-width:760px){.hm-s{grid-template-columns:1fr}.hm-g{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.hm-g .hm-c{padding:12px 11px;border-radius:14px}.hm-g .hm-c .ic{font-size:22px;margin-bottom:4px}.hm-g .hm-c h3{font-size:14px;margin-bottom:3px;line-height:1.3;word-break:keep-all}.hm-g .hm-c p{font-size:11.5px;line-height:1.5;word-break:keep-all}.hm-hero{padding:10px 0 4px}.hm-hero h1{font-size:27px}.hm h2{font-size:20px}}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:4px 0 14px}
+.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:104px;padding:12px 8px;background:var(--pane);border:2px solid var(--bd);border-radius:22px;font:inherit;font-size:17px;font-weight:700;line-height:1.3;color:var(--tx);text-align:center;word-break:keep-all;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tile small{font-size:12.5px;font-weight:500;color:var(--mu)}
+.tile:active{transform:scale(.97);border-color:#007aff}
+.mhint{font-size:14px;font-weight:600;color:var(--mu);margin:2px 4px 10px}
+.mback{display:none;margin:0 0 12px;padding:9px 16px;border:1px solid #007aff;border-radius:999px;background:var(--pane);color:#007aff;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.mph{display:none;margin:8px 0}.mph .mi{font-size:34px;margin-bottom:8px}.mph small{display:block;font-size:13px;font-weight:400;margin-top:4px}
 /* 할부(월 납입) 안내 */
 #inst{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:35;width:max-content;max-width:min(580px,calc(100vw - 24px));background:var(--tx);color:var(--pane);border-radius:18px;padding:12px 18px 11px;box-shadow:0 10px 30px rgba(0,0,0,.28);display:none}
 #inst.on{display:block}
@@ -255,14 +299,16 @@ html.m .pt{font-size:13px}}
 #det.hasinst{padding-bottom:150px!important}
 @media(max-width:560px){#inst{padding:11px 14px 10px}#inst .ib{padding:7px 10px}#inst .ib strong{font-size:15.5px}}
 html.d #subnav{display:none}
+html .sq{display:none!important}
 .tools{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:14px;z-index:40;display:flex;gap:8px}
 html .tools .lang,html .tools .vbtn{position:static;top:auto;right:auto;height:32px;min-width:0;padding:0 12px;border-radius:9px;font-size:13px;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent}
+html .tools .vbtn.on{background:#007aff;color:#fff}
 html .tools .vbtn{border:1px solid #007aff;background:var(--pane);color:#007aff}
 </style>
 
 </head>
 <body>
-<div class="tools"><button class="vbtn" id="view" type="button"></button><button class="lang" id="lang" type="button" title="한국어 / English" aria-label="한국어 / English 전환">한/영</button></div>
+<div class="tools"><button class="vbtn" id="home" type="button"></button><button class="vbtn" id="view" type="button"></button><button class="lang" id="lang" type="button" title="한국어 / English" aria-label="한국어 / English 전환">한/영</button></div>
 <div class="app" id="app">
   <aside class="side"><div class="bw"><div class="brand" id="brand"></div><div class="sub0" id="sub0"></div></div><div class="sq"><input class="q" id="q" type="search" placeholder="제품 검색…"><div class="rc" id="rc"></div></div><div id="nav"></div><div id="subnav"></div></aside>
   <main class="det" id="det"></main>
@@ -293,8 +339,8 @@ const EN={
 '후면 유리 손상':'Back glass damage','화면 및 후면 유리':'Screen & back glass',
 '셀룰러':'Cellular','Units(1개당)':'Units (per unit)','Units / Case (1개당)':'Units / Case (per unit)',
 '등록 시 함께 적용':'Applied upon registration','iPad AppleCare+ 등록 시 함께 적용':'Applied with iPad AppleCare+ registration',
-'티타늄':'Titanium','알루미늄':'Aluminum','무선':'Wireless','Magic Keyboard Folio 포함':'Magic Keyboard Folio included','Folio 포함':'Folio included',
-'iPhone을 위한':'iPhone','Mac을 위한':'Mac','iPad를 위한':'iPad','Apple Watch와 AirPods을 위한':'Apple Watch and AirPods',
+'티타늄':'Titanium','세라믹':'Ceramic','알루미늄':'Aluminum','무선':'Wireless','Magic Keyboard Folio 포함':'Magic Keyboard Folio included','Folio 포함':'Folio included',
+'iPhone을 위한':'iPhone','Mac을 위한':'Mac','iPad를 위한':'iPad','Apple Watch를 위한':'Apple Watch','AirPods를 위한':'AirPods',
 '2026. 10. 29. 기준':'As of Oct 29, 2026','2026. 12. 4. 기준':'As of Dec 4, 2026',
 '제품군':'Categories','안내':'Info','교환/환불 규정':'Return & Exchange Policy','업데이트 및 문의':'Updates & Contact','업데이트: 2026. 12. 4.':'Updated: Dec 4, 2026','버전':'Version',
 'iPad AppleCare+ 구매 시 Apple Pencil 및 Magic Keyboard의 보증이 구입일로부터 최대 2년까지 연장되며, 우발적인 손상도 횟수 제한 없이 보장합니다.':'With iPad AppleCare+, the warranty on Apple Pencil and Magic Keyboard is extended up to 2 years from the date of purchase, and accidental damage is covered with no limit on the number of incidents.'
@@ -364,36 +410,42 @@ const PAD=[
  ['iPad Air 13','M4',199000,232000,1115000,1195000],['iPad Air 11','M4',169000,205000,875000,955000],
  ['iPad mini','A20 Pro',149000,185000,835000,918000],['iPad','A16',149000,185000,605000,685000]];
 function ipad(){
- let b=PAD.map((x,i)=>tr(i,nm(x[0],x[1])+pc(x[2])+c(W(x[3]))+(i===0?c(t('무상'),{k:'rd',r:8})+c(ASK(),{r:8})+c(W(30000),{k:'rd',r:8}):'')+c(two(x[4],x[5],'Wi-Fi','셀룰러'),{k:'mu'})+(i===0?c(W(120000),{k:'rd',r:6}):''))).join('');
- b+=tr(6,nm('Apple Pencil','USB-C')+c(`iPad<br>AppleCare+<span class="sm">${t('등록 시 함께 적용')}</span>`,{k:'pc',r:3})+c(W(44000),{r:2})+c(W(104000))+c(W(30000),{k:'rd',r:3}));
- b+=tr(7,nm('Apple Pencil Pro')+c(W(169000)));
- b+=tr(8,nm('Magic Keyboard','Magic Keyboard Folio 포함')+c('-')+c('-',{k:'rd'})+c('-')+c('-',{k:'rd'})+c('-'));
+ const last=PAD.length-1, acc=c(`iPad<br>AppleCare+<span class="sm">${t('등록 시 함께 적용')}</span>`,{k:'pc'});
+ let b=PAD.map((x,i)=>tr(i,nm(x[0],x[1])+pc(x[2])+c(W(x[3]))+(i===0?c(t('무상'),{k:'rd',r:7})+c(ASK(),{r:7})+c(W(30000),{k:'rd',r:7}):'')+c(two(x[4],x[5],'Wi-Fi','셀룰러'),{k:'mu'})+(i===0?c(W(120000),{k:'rd',r:6}):''))).join('');
+ b+=tr('5',nm('Apple Pencil','USB-C')+c(`iPad<br>AppleCare+<span class="sm">${t('등록 시 함께 적용')}</span>`,{k:'pc',r:2})+c(W(44000))+c(W(104000))+c(W(30000),{k:'rd',r:2}));
+ b+=tr('0 1 2 3 5',nm('Magic Keyboard','Magic Keyboard Folio 포함')+c('-')+c('-',{k:'rd'})+c('-')+c('-',{k:'rd'})+c('-'));
+ b+=tr('0 1 2 3 4',nm('Apple Pencil Pro')+c(`iPad<br>AppleCare+<span class="sm">${t('등록 시 함께 적용')}</span>`,{k:'pc'})+c(W(44000))+c(t('무상'),{k:'rd'})+c(ASK())+c(W(30000),{k:'rd'})+c(W(169000))+c(W(30000),{k:'rd'}));
  return table(head(std1(),'',['배터리 서비스','화면 손상','기타 우발적 손상']),b)+FN([t('iPad AppleCare+ 구매 시 Apple Pencil 및 Magic Keyboard의 보증이 구입일로부터 최대 2년까지 연장되며, 우발적인 손상도 횟수 제한 없이 보장합니다.'),NOTE2()]);
 }
 
 /* ───── Apple Watch · AirPods ───── */
 const WA=[
- {n:'Ultra 4',g:'Apple Watch',p:149000},{n:'Series 12',s:'티타늄',g:'Apple Watch',p:119000},{n:'Series 12',s:'알루미늄',g:'Apple Watch',p:119000},{n:'SE 3',g:'Apple Watch',p:79000},
+ {n:'Ultra 4',g:'Apple Watch',p:149000},{n:'Series 12',s:'티타늄',g:'Apple Watch',p:119000},{n:'Series 12',s:'알루미늄',g:'Apple Watch',p:119000},{n:'Series 12',s:'세라믹',g:'Apple Watch',p:119000},{n:'SE 3',g:'Apple Watch',p:79000},
  {n:'AirPods Max 2',g:'AirPods',p:99000},{n:'AirPods Pro 3',g:'AirPods',p:79000},{n:'AirPods 5',s:'무선',g:'AirPods',p:69000},{n:'AirPods 5',g:'AirPods',p:69000}];
+const WG=['배터리 서비스','기타 우발적 손상'],WH2=()=>`<th>${t('품목')}</th><th>AppleCare+<br>${t('구매 금액')}</th>`;
 function watch(){
- const w=tr(0,nm('Ultra 4')+pc(149000)+c(W(146000),{r:4})+c(t('무상'),{k:'rd',r:4})+c(W(813000))+c(W(100000),{k:'rd'}))
-  +tr(1,nm('Series 12','티타늄')+pc(119000)+c(W(697000))+c(W(80000),{k:'rd',r:3}))
+ const w=tr(0,nm('Ultra 4')+pc(149000)+c(W(146000),{r:5})+c(t('무상'),{k:'rd',r:5})+c(W(813000))+c(W(100000),{k:'rd'}))
+  +tr(1,nm('Series 12','티타늄')+pc(119000)+c(W(697000))+c(W(80000),{k:'rd',r:4}))
   +tr(2,nm('Series 12','알루미늄')+pc(119000)+c(two(480000,559000,'GPS','셀룰러'),{k:'mu'}))
-  +tr(3,nm('SE 3')+pc(79000)+c(two(305000,349000,'GPS','셀룰러'),{k:'mu'}));
+  +tr(3,nm('Series 12','세라믹')+pc(119000)+c(W(889000)))
+  +tr(4,nm('SE 3')+pc(79000)+c(two(305000,349000,'GPS','셀룰러'),{k:'mu'}));
+ return table(head('<th colspan="2">Apple Watch</th>',WH2(),WG),w)+FN([NOTE2()]);
+}
+function airpods(){
  const u=(a,b)=>`${t('Units(1개당)')} : ${W(a)}<br>Case : ${W(b)}`;
- const a=tr(4,nm('AirPods Max 2')+pc(99000)+c(W(119000))+c(t('무상'),{k:'rd',r:4})+c(ASK())+c(W(40000),{k:'rd',r:4}))
-  +tr(5,nm('AirPods Pro 3')+pc(79000)+c(`${t('Units / Case (1개당)')}<br>${W(69000)}`,{r:3})+c(u(130000,130000),{k:'mu'}))
-  +tr(6,nm('AirPods 5','무선')+pc(69000,2)+c(u(95000,95000),{k:'mu'}))
-  +tr(7,nm('AirPods 5')+c(u(95000,85000),{k:'mu'}));
- const gs=['배터리 서비스','기타 우발적 손상'],r2=`<th>${t('품목')}</th><th>AppleCare+<br>${t('구매 금액')}</th>`;
- return table(head('<th colspan="2">Apple Watch</th>',r2,gs),w)+table(head('<th colspan="2">AirPods</th>',r2,gs),a)+FN([NOTE2()]);
+ const a=tr(0,nm('AirPods Max 2')+pc(99000)+c(W(119000))+c(t('무상'),{k:'rd',r:4})+c(ASK())+c(W(40000),{k:'rd',r:4}))
+  +tr(1,nm('AirPods Pro 3')+pc(79000)+c(`${t('Units / Case (1개당)')}<br>${W(69000)}`,{r:3})+c(u(130000,130000),{k:'mu'}))
+  +tr(2,nm('AirPods 5','무선')+pc(69000,2)+c(u(95000,95000),{k:'mu'}))
+  +tr(3,nm('AirPods 5')+c(u(95000,85000),{k:'mu'}));
+ return table(head('<th colspan="2">AirPods</th>',WH2(),WG),a)+FN([NOTE2()]);
 }
 
 const CATS={
- 'iPhone':{t:'iPhone을 위한',items:IP,html:iphone},
  'Mac':{t:'Mac을 위한',items:MAC.map(x=>({n:x[0],s:x[1],p:x[2]})),html:mac},
- 'iPad':{t:'iPad를 위한',items:[...PAD.map(x=>({n:x[0],s:x[1],p:x[2]})),{n:'Apple Pencil',s:'USB-C',p:null},{n:'Apple Pencil Pro',p:null},{n:'Magic Keyboard',s:'Folio 포함',p:null}],html:ipad},
- 'Apple Watch · AirPods':{t:'Apple Watch와 AirPods을 위한',items:WA,html:watch}
+ 'iPad':{t:'iPad를 위한',items:PAD.map(x=>({n:x[0],s:x[1],p:x[2]})),html:ipad},
+ 'iPhone':{t:'iPhone을 위한',items:IP,html:iphone},
+ 'Apple Watch':{t:'Apple Watch를 위한',items:WA.filter(x=>x.g==='Apple Watch'),html:watch},
+ 'AirPods':{t:'AirPods를 위한',items:WA.filter(x=>x.g==='AirPods'),html:airpods}
 };
 let cat='iPhone',sel=0,info='home',lastCat='iPhone',pLang='en',mPickCat=null;
 const APP_VERSION='2026-12-04.1';
@@ -482,7 +534,7 @@ const names=Object.keys(CATS);
 function nav(){
  const cs=names.map(k=>`<button class="nav ${!info&&k===cat?'on':''}" data-c="${k}">${k}<span>${CATS[k].items.length}</span></button>`).join('');
  const is=INFO.map(([id,ko])=>`<button class="nav ${info===id?'on':''}" data-n="${id}">${t(ko)}</button>`).join('');
- $('nav').innerHTML=`<button class="nav ${info==='home'?'on':''}" data-n="home">🏠 ${T('홈','Home')}</button><div class="nd"></div><div class="nl">${t('제품군')}</div>${cs}<div class="nd"></div><div class="nl">${t('안내')}</div>${is}`;
+ $('nav').innerHTML=`<div class="nl">${t('제품군')}</div>${cs}`;
  document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{cat=lastCat=b.dataset.c;info=null;sel=0;$('q').value='';$('rc').textContent='';matches=[];render()});
  document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{info=b.dataset.n;render()});
 }
@@ -496,7 +548,7 @@ function subnav(){
 function updateInst(){
  let el=$('inst');if(!el){el=document.createElement('div');el.id='inst';document.body.appendChild(el)}
  const it=!info&&CATS[cat]&&CATS[cat].items[sel];
- const on=!!(it&&it.p&&(view==='d'||mPickCat===cat));
+ const on=false;
  el.classList.toggle('on',on);$('det').classList.toggle('hasinst',on);
  if(!on){el.innerHTML='';return}
  const per=m=>{const v=it.p/m;return (Number.isInteger(v)?'':T('약 ','≈ '))+W(Math.round(v))};
@@ -505,13 +557,14 @@ function updateInst(){
  <div class="ir"><div class="ib"><small>${T('10개월 할부','10 months')}</small><strong>${T('월 ','')}${per(10)}${T('',' / mo')}</strong></div><div class="ib"><small>${T('18개월 할부','18 months')}</small><strong>${T('월 ','')}${per(18)}${T('',' / mo')}</strong></div></div>
  <div class="in">${T('무이자 단순 계산 기준이며, 실제 할부는 카드사·결제 조건에 따라 달라질 수 있어요.','Simple interest-free split; actual installments depend on your card issuer and payment terms.')}</div>`;
 }
+const inK=(el)=>String(el.dataset.k).split(' ').includes(String(sel));
 function markD(){
- document.querySelectorAll('.pt tr[data-k]').forEach(r=>r.classList.toggle('sel',+r.dataset.k===sel));
+ document.querySelectorAll('.pt tr[data-k]').forEach(r=>r.classList.toggle('sel',inK(r)));
  document.querySelectorAll('.pt tbody').forEach(tb=>{
-  const rows=[...tb.rows],si=rows.findIndex(r=>r.classList.contains('sel'));
+  const rows=[...tb.rows],sis=rows.map((r,i)=>r.classList.contains('sel')?i:-1).filter(i=>i>=0);
   tb.querySelectorAll('td.pc').forEach(td=>td.classList.remove('hl'));
-  if(si<0)return;
-  rows.forEach((r,i)=>r.querySelectorAll('td.pc[rowspan]').forEach(td=>{if(si>=i&&si<i+td.rowSpan)td.classList.add('hl')}));
+  if(!sis.length)return;
+  rows.forEach((r,i)=>r.querySelectorAll('td.pc[rowspan]').forEach(td=>{if(sis.some(si=>si>=i&&si<i+td.rowSpan))td.classList.add('hl')}));
  });
  const tt=document.querySelector('.pt tr.sel');if(tt&&tt.scrollIntoView)tt.scrollIntoView({block:'nearest'});
 }
@@ -520,13 +573,13 @@ function mark(jump){
  if(view==='d')return markD();
  document.querySelectorAll('.sn').forEach(b=>{const on=mPickCat===cat&&+b.dataset.i===sel;b.classList.toggle('on',on);if(on&&b.scrollIntoView)b.scrollIntoView({inline:'center',block:'nearest'})});
  const cs=[...document.querySelectorAll('.card')];
- cs.forEach(x=>x.classList.toggle('sel',+x.dataset.k===sel));
- const cur=cs.find(x=>+x.dataset.k===sel);
+ cs.forEach(x=>x.classList.toggle('sel',inK(x)));
+ const cur=cs.find(x=>inK(x));
  cs.forEach(x=>x.querySelector('.cp').classList.toggle('hl',!!cur&&x.dataset.s===cur.dataset.s));
  const pk=mPickCat===cat;
- cs.forEach(x=>{x.style.display=(pk&&+x.dataset.k===sel)?'':'none'});
+ cs.forEach(x=>{x.style.display=(pk&&inK(x))?'':'none'});
  document.querySelectorAll('.cards').forEach(c=>{const v=[...c.children].some(x=>x.style.display!=='none');c.style.display=v?'':'none';const pv=c.previousElementSibling;if(pv&&pv.classList.contains('tl'))pv.style.display=v?'':'none'});
- const ph=$('mph');if(ph)ph.style.display=pk?'none':'block';
+ const ph=$('mph');if(ph)ph.style.display=pk?'none':'block';const bk=$('mback');if(bk)bk.style.display=pk?'inline-block':'none';
  if(jump)window.scrollTo(0,0);
 }
 /* 표(rowspan/colspan 포함)를 해석해 제품별 카드로 변환 */
@@ -544,23 +597,46 @@ function cardsFrom(tbl,uid){
  const label=th[0][0]&&th[0][0].colSpan===2&&th[0][0].rowSpan===1?th[0][0].textContent.trim():'';
  const ncol=th[0].length,groups=[];
  for(let c=2;c<ncol;c+=2)groups.push([c,th[0][c].textContent.trim()]);
- const srcs=[];
- const html=[...tbl.tBodies[0].rows].map((tr,r)=>{
-  const row=bd[r],k=tr.dataset.k;
-  let si=srcs.indexOf(row[1]);if(si<0){si=srcs.length;srcs.push(row[1])}
-  let h=`<div class="card" data-k="${k}" data-s="${uid}-${si}"><div class="ch"><div class="cn">${row[0].innerHTML}</div><div class="cp"><small>AppleCare+ ${t('구매 금액')}</small><b>${row[1].innerHTML.replace(/<br>/g,' ')}</b></div></div>`;
+ const lines=td=>{const ln=[...td.querySelectorAll('.ln')];
+  if(ln.length)return ln.map(d=>[d.querySelector('span').innerHTML,d.querySelector('b').innerHTML]);
+  if(/<br>/.test(td.innerHTML)&&td.innerHTML.split('<br>').every(x=>x.includes(' : ')))return td.innerHTML.split('<br>').map(x=>{const i=x.indexOf(' : ');return [x.slice(0,i),x.slice(i+3)]});
+  return null};
+ const body=row=>{let h='';
   groups.forEach(([c,name])=>{
    const a=row[c],b=row[c+1];if(!a)return;
    const one=a===b,txt=a.textContent.trim();
    if(one&&(txt==='-'))return;
-   const cell=(td,cls,lab)=>{const st=td.querySelector('.ln')||td.querySelector('br');
-    return `<div class="cr ${cls} ${st?'st':''}"><span class="cl">${lab}</span><span class="cv">${td.innerHTML}</span></div>`};
-   h+=`<div class="cs"><div class="ct">${t(name)}</div>`;
-   if(one)h+=`<div class="cr full ${a.classList.contains('rd')?'rd':''}"><span class="cv">${a.innerHTML}</span></div>`;
-   else h+=cell(a,'',T('AppleCare+ 미적용 시','Without AppleCare+'))+cell(b,'rd',T('AppleCare+ 적용 시','With AppleCare+'));
-   h+='</div>';
+   if(txt==='-'&&b.textContent.trim()==='-')return;
+   const g=t(name);
+   if(one){h+=`<tr><th class="rl">${g}</th><td colspan="2" class="${a.classList.contains('rd')?'rd':''}">${a.innerHTML}</td></tr>`;return}
+   const la=lines(a),lb=lines(b);
+   if(la&&la.length>1){
+    h+=`<tr class="gh"><th colspan="3">${g}</th></tr>`;
+    la.forEach(([l,v],i)=>{
+     h+=`<tr><th class="rl">${l}</th><td>${v}</td>`;
+     if(lb&&lb.length===la.length)h+=`<td class="rd">${lb[i][1]}</td>`;
+     else if(i===0)h+=`<td class="rd" rowspan="${la.length}">${b.innerHTML}</td>`;
+     h+='</tr>';
+    });
+   }else h+=`<tr><th class="rl">${g}</th><td>${a.innerHTML}</td><td class="rd">${b.innerHTML}</td></tr>`;
   });
-  return h+'</div>';
+  return h};
+ const trs=[...tbl.tBodies[0].rows],seen=new Set(),prim=[],acc=[];
+ trs.forEach((tr,r)=>{const ks=String(tr.dataset.k).split(' ');
+  if(ks.length===1&&!seen.has(ks[0])){seen.add(ks[0]);prim.push(r)}else acc.push({r,ks})});
+ const srcs=[];
+ const html=prim.map(r=>{
+  const row=bd[r],k=trs[r].dataset.k;
+  let si=srcs.indexOf(row[1]);if(si<0){si=srcs.length;srcs.push(row[1])}
+  const ptxt=row[1].textContent.trim(),num=/^[₩\d,\s원]+$/.test(ptxt)?+ptxt.replace(/\D/g,''):0;
+  const mo=cat==='Mac'?36:24,yr=mo/12,monthly=Math.ceil(num/mo);
+  let h=`<div class="card" data-k="${k}" data-s="${uid}-${si}"><div class="sh-top"><div class="cn">${row[0].innerHTML}</div><div class="cp"><b class="${num?'big':'txt'}">${row[1].innerHTML.replace(/<br>/g,' ')}</b><small>AppleCare+ ${t('가격')}</small></div>`
+   +(num?`<div class="pill"><span>${T('월 ','')}<b>${W(monthly)}</b>${T('',' / mo')}</span></div><div class="pn">${T('AppleCare+ 가격 ÷ '+mo+'개월 · 보장 '+yr+'년','AppleCare+ price ÷ '+mo+' months · '+yr+'-year coverage')}</div>`:'')+`</div><div class="sh-h">${T('보장 혜택 비교','Coverage comparison')}</div><table class="sh"><thead><tr><th></th><th>${T('미적용 시','Without')}</th><th class="rd">${T('적용 시','With AC+')}</th></tr></thead><tbody>`;
+  h+=body(row);
+  acc.filter(x=>x.ks.includes(k)).forEach(x=>{
+   h+=`<tr class="gh acc"><th colspan="3">${bd[x.r][0].innerHTML}</th></tr>`+body(bd[x.r]);
+  });
+  return h+'</tbody></table></div>';
  }).join('');
  return (label?`<div class="tl">${label}</div>`:'')+`<div class="cards">${html}</div>`;
 }
@@ -599,14 +675,9 @@ function renderHome(){
  const qa=(q,a)=>`<details class="hm-q"><summary>${q}</summary><p>${a}</p></details>`;
  const more=T('가격 보기 →','See prices →');
  return `<div class="hm">
- <section class="hm-hero"><div class="hm-badge">🍎 ${T('AppleCare+ 안내','AppleCare+ guide')}</div>
-  <h1>${T('내 Apple 기기를,<br><em>더 오래, 더 안심하고.</em>','Keep your Apple devices<br><em>protected for longer.</em>')}</h1>
-  <div class="hm-intro"><h2>${T('AppleCare+란?','What is AppleCare+?')}</h2>
-  <p>${T('<b>AppleCare+</b>는 Apple 제품을 가장 잘 아는 전문가의 원스톱 지원 및 서비스를 모든 Apple 제품에 제공합니다. 기기를 떨어뜨리거나 액체를 쏟은 경우와 같이 우발적인 손상에 대한 수리를 쉽고 빠르게 받을 수 있고, 배터리 용량이 80% 미만으로 떨어지면 배터리 교체 서비스도 이용할 수 있죠. 채팅, 전화 또는 탭 한 번으로 간편하게 지원받을 수 있답니다.','<b>AppleCare+</b> gives every Apple product one-stop support and service from the people who know Apple products best. You can get quick, easy repairs for accidental damage such as drops and spills, and battery service when battery capacity falls below 80%. Support is just a chat, a call, or a tap away.')}</p></div>
-
+ <section class="hm-hero"><h1>${T('내 Apple 기기를,<br><em>더 오래, 더 안심하고.</em>','Keep your Apple devices<br><em>protected for longer.</em>')}</h1>
   </section>
-
-
+ <div class="hm-cats">${[['Mac','💻','Mac'],['iPad','<svg class="tab" viewBox="0 0 48 48" width="42" height="42" aria-hidden="true"><rect x="7" y="4" width="34" height="40" rx="5" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/><rect x="12" y="10" width="24" height="26" rx="1.5" fill="#fff" opacity=".8"/><circle cx="24" cy="7.2" r="1.1" fill="#1d4ed8"/><rect x="19" y="39.6" width="10" height="1.8" rx=".9" fill="#1d4ed8" opacity=".5"/></svg>','iPad'],['iPhone','📱','iPhone'],['Apple Watch','⌚','Apple Watch'],['AirPods','🎧','AirPods']].map(([c,e,n])=>`<button class="hm-cat" data-go="${c}"><span class="e">${e}</span>${n}</button>`).join('')}</div>
 
  <h2>${T('AppleCare+ 혜택','AppleCare+ benefits')}</h2>
  <div class="hm-sub">${T('모든 제품에서 이런 혜택을 받을 수 있어요.','What you get across products.')}</div>
@@ -626,7 +697,6 @@ function renderHome(){
   ${qa(T('AppleCare+ 보증에 액세서리도 포함되나요?','Are accessories covered by AppleCare+?'),T('iPad의 경우 Apple Pencil 1개와 Apple 브랜드 iPad 키보드 1개의 우발적 손상도 보장됩니다. 제품과 함께 제공되는 기본 케이블과 전원 어댑터도 보장 대상입니다.','For iPad, accidental damage to one Apple Pencil and one Apple-branded iPad keyboard is also covered. The cable and power adapter included in the box are covered as well.'))}
   ${qa(T('기기를 수리받으려면 어떻게 해야 하나요?','How do I get my device repaired?'),T('Apple의 선불 배송 라벨로 기기를 우편 발송하거나, 가까운 Apple Store 또는 Apple 공인 서비스 제공업체에 직접 맡길 수 있습니다. 접수는 support.apple.com/ko-kr, Apple 지원 앱 또는 Apple 지원 전화로 할 수 있습니다.','You can mail in your device with Apple\'s prepaid shipping label, or bring it to a nearby Apple Store or Apple Authorized Service Provider. Start a request at support.apple.com/ko-kr, in the Apple Support app, or by phone.'))}
  </div>
- <div class="hm-cta" style="margin-top:16px"><button class="hm-b" data-info="policy">${t('교환/환불 규정')}</button><button class="hm-b" data-info="contact">${t('업데이트 및 문의')}</button></div>
  <div class="hm-f">${T('안내 내용은 Apple 한국 AppleCare+ 페이지(apple.com/kr/applecare)를 참고했어요.','Based on the Apple Korea AppleCare+ page (apple.com/kr/applecare).')} · ${t('버전')} ${APP_VERSION}</div>
  </div>`;
 }
@@ -637,26 +707,31 @@ function detail(){
  if(info){
   $('det').innerHTML=info==='home'?renderHome():info==='policy'?renderPolicy():renderContact();
   document.querySelectorAll('.lb[data-l]').forEach(b=>b.onclick=()=>{pLang=b.dataset.l;detail()});
-  document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{cat=lastCat=b.dataset.go;info=null;sel=0;render()});
+  document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{cat=lastCat=b.dataset.go;mPickCat=null;info=null;sel=0;render();window.scrollTo(0,0)});
   document.querySelectorAll('[data-info]').forEach(b=>b.onclick=()=>{info=b.dataset.info;render()});
   updateInst();
   scrollTo0();return;
  }
  const C=CATS[cat];
- $('det').innerHTML=`<div class="pg"><div class="ti"><span class="lo">🍎</span><span>${title()}</span></div>${C.html()}<div class="dt">${t(['iPad','iPhone','Mac','Apple Watch · AirPods'].includes(cat)?'2026. 12. 4. 기준':'2026. 10. 29. 기준')}</div></div>`;
- if(view==='m'){toCards($('det'));$('det').insertAdjacentHTML('beforeend',`<div class="mph" id="mph"><div class="mi">👆</div>${T('위에서 제품을 선택해 주세요','Choose a product above')}<small>${T('제품을 고르면 가격과 본인 부담금이 나와요.','Pick a product to see its price and service fees.')}</small></div>`);document.querySelectorAll('.card').forEach(r=>r.onclick=()=>pick(+r.dataset.k))}
- else document.querySelectorAll('.pt tr[data-k]').forEach(r=>r.onclick=()=>pick(+r.dataset.k));
+ $('det').innerHTML=`<div class="pg"><div class="ti"><span class="lo">🍎</span><span>${title()}</span></div>${C.html()}<div class="dt">${t(['iPad','iPhone','Mac','Apple Watch','AirPods'].includes(cat)?'2026. 12. 4. 기준':'2026. 10. 29. 기준')}</div></div>`;
+ if(view==='m'){toCards($('det'));
+  const ti=$('det').querySelector('.ti');if(ti)ti.insertAdjacentHTML('afterend',`<button class="mback" id="mback" type="button">← ${T('다른 제품 선택','Choose another product')}</button><div class="mph" id="mph"><div class="mhint">${T('제품을 선택해 주세요','Choose a product')}</div><div class="tiles">${CATS[cat].items.map((x,i)=>`<button class="tile" data-i="${i}" type="button">${x.n}${x.s?`<small>${t(x.s)}</small>`:''}</button>`).join('')}</div></div>`);
+  document.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{mPickCat=cat;sel=+b.dataset.i;mark(true)});
+  $('mback').onclick=()=>{mPickCat=null;mark(true)};
+  document.querySelectorAll('.card').forEach(r=>r.onclick=()=>pick(parseInt(r.dataset.k)))}
+ else document.querySelectorAll('.pt tr[data-k]').forEach(r=>r.onclick=()=>pick(parseInt(r.dataset.k)));
  scrollTo0();mark();
 }
 function fit(){if(view!=='d')return;document.querySelectorAll('.sc').forEach(w=>{const x=w.firstElementChild;x.style.zoom=1;const r=w.clientWidth/x.scrollWidth;if(r<1)x.style.zoom=Math.max(r,.55);});}
 function chrome(){
  $('view').textContent=view==='m'?T('데스크톱','Desktop'):T('모바일','Mobile');
- $('brand').textContent=t('AppleCare+ 카탈로그');$('sub0').textContent=t('AppleCare+ 가격 안내');
+ $('brand').textContent='AppleCare+ Catalog';$('sub0').textContent='';$('home').textContent=T('홈','Home');$('home').classList.toggle('on',info==='home');
  $('q').placeholder=t('제품 검색…');$('html').lang=lang;
 }
 window.addEventListener('resize',fit);
 function render(){chrome();$('app').classList.toggle('info',!!info);nav();subnav();detail();fit()}
 $('lang').onclick=()=>{lang=lang==='ko'?'en':'ko';const y=getY();render();setY(y)};
+$('home').onclick=()=>{info='home';render()};
 $('view').onclick=()=>{manual=true;setView(view==='m'?'d':'m')};
 addEventListener('resize',()=>{if(!manual&&(innerWidth<=860?'m':'d')!==view)setView(innerWidth<=860?'m':'d')});
 $('q').oninput=search;
