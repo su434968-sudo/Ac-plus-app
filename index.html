@@ -51,18 +51,21 @@ html.d .det{min-width:0;min-height:0;overflow-y:auto;background:var(--pane);padd
 html.d .lang{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:16px;z-index:20;border:0;border-radius:8px;background:#007aff;color:#fff;font-size:13px;font-weight:600;padding:6px 14px;cursor:pointer;box-shadow:0 2px 6px rgba(0,122,255,.3)}
 html.d .lang:hover{background:#0a6be0}
 html.d .lang:active{transform:scale(.96)}
-html.d .pg{max-width:1100px;margin:0 auto}
-html.d .ti{display:flex;align-items:center;justify-content:center;gap:12px;font-size:26px;font-weight:800;letter-spacing:-.5px;margin:6px 0 26px;text-align:center;flex-wrap:wrap}
+html.d .pg{max-width:1900px;margin:0 auto;--u:clamp(11px,.82vw,17px)}
+html.d .ti{display:flex;align-items:center;justify-content:center;gap:12px;font-size:calc(var(--u)*2.36);font-weight:800;letter-spacing:-.5px;margin:6px 0 26px;text-align:center;flex-wrap:wrap}
 html.d .ti em{font-style:normal;color:var(--ac)}
 html.d .lo{width:42px;height:42px;border-radius:11px;background:linear-gradient(#f4f4f6,#d9d9de);display:flex;align-items:center;justify-content:center;font-size:22px}
 html.d .sc{overflow-x:auto;border:1px solid var(--bd);border-radius:16px;margin-bottom:18px}
-html.d .pt{width:100%;border-collapse:collapse;font-size:11px;text-align:center;word-break:keep-all}
-html.d .pt th,html.d .pt td{border:1px solid var(--bd);padding:8px 5px;font-weight:600}
+html.d .pt{width:100%;border-collapse:collapse;font-size:var(--u);text-align:center;word-break:keep-all}
+html.d .pt th,html.d .pt td{border:1px solid var(--bd);padding:.73em .45em;font-weight:600}
 html.d .pt thead th{background:var(--bg)}
 html.d .pt th.rd{color:var(--ac);background:var(--rd)}
 html.d .pt td.rd{color:var(--ac);background:var(--rd);font-weight:700}
 html.d .pt td.nm{font-weight:700;white-space:nowrap}
 html.d .pt td.pc{background:var(--bg);font-weight:700}
+html.d .pt .mo{display:block;margin:.45em auto 0;width:max-content;max-width:100%;padding:.3em .8em;border-radius:999px;background:rgba(0,122,255,.13);color:#0a5fd0;font-weight:600;line-height:1.35;white-space:nowrap}
+html.d .pt .mo b{font-weight:800}
+html.d .pt .mo small{display:block;font-size:.82em;font-weight:500;opacity:.8}
 html.d .pt td.mu{font-weight:500;line-height:1.6}
 html.d .pt tr>*:first-child{border-left:0}
 html.d .pt tr>*:last-child{border-right:0}
@@ -73,10 +76,10 @@ html.d .pt tr.sel td.nm,html.d .pt tr.sel td.pc,html.d .pt td.pc.hl{background:v
 html.d .pt tr.sel td.nm{box-shadow:inset 3px 0 0 var(--ac)}
 html.d .ln{display:flex;justify-content:space-between;gap:8px;text-align:left;font-weight:500;line-height:1.7;white-space:nowrap}
 html.d .ln b{font-weight:700}
-html.d .sm{display:block;font-size:9.5px;font-weight:500;margin-top:1px}
-html.d .fn{font-size:11.5px;color:var(--mu);text-align:center;line-height:1.7;margin:4px 8px 0}
+html.d .sm{display:block;font-size:.86em;font-weight:500;margin-top:1px}
+html.d .fn{font-size:calc(var(--u)*1.05);color:var(--mu);text-align:center;line-height:1.7;margin:4px 8px 0}
 html.d .fn p{margin-bottom:2px}
-html.d .dt{font-size:11px;color:var(--mu);text-align:center;margin-top:10px}
+html.d .dt{font-size:var(--u);color:var(--mu);text-align:center;margin-top:10px}
 @media(max-width:860px){html.d .app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
 html.d .side{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:10px 90px 10px 14px;border-right:0;border-bottom:1px solid var(--bd);overflow:visible}
 html.d .side .brand,html.d .side .sub0{padding:0}
@@ -98,7 +101,7 @@ html.m .app{display:block}
 html.m .side{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);-webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid var(--bd);padding:calc(10px + env(safe-area-inset-top,0px)) 14px 8px}
 html.m .brand{font-size:17px;font-weight:700;letter-spacing:-.3px}
 html.m .sub0{font-size:12px;color:var(--mu);margin:1px 0 10px}
-html.m #nav{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:2px 0 4px;margin:0 -14px;padding-left:14px;padding-right:14px}
+html.m #nav{display:none!important;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:2px 0 4px;margin:0 -14px;padding-left:14px;padding-right:14px}
 html.m #nav::-webkit-scrollbar{display:none}
 html.m .nav{display:flex;align-items:center;gap:6px;flex-shrink:0;min-height:36px;padding:0 14px;border:1px solid var(--bd);border-radius:999px;background:var(--pane);color:var(--tx);font-size:14px;white-space:nowrap;cursor:pointer;scroll-snap-align:start;-webkit-tap-highlight-color:transparent}
 html.m .nav.on{background:#007aff;border-color:#007aff;color:#fff;font-weight:600}
@@ -566,6 +569,16 @@ function markD(){
   if(!sis.length)return;
   rows.forEach((r,i)=>r.querySelectorAll('td.pc[rowspan]').forEach(td=>{if(sis.some(si=>si>=i&&si<i+td.rowSpan))td.classList.add('hl')}));
  });
+ document.querySelectorAll('.pt .mo').forEach(e=>e.remove());
+ const mo=cat==='Mac'?36:24;
+ document.querySelectorAll('.pt td.pc').forEach(td=>{
+  if(!(td.classList.contains('hl')||(td.parentElement&&td.parentElement.classList.contains('sel'))))return;
+  const m=/([\d,]+)\s*원/.exec(td.textContent);if(!m)return;
+  const n=parseInt(m[1].replace(/,/g,''),10);if(!n)return;
+  const sp=document.createElement('span');sp.className='mo';
+  sp.innerHTML=`${T('월 ','')}<b>${W(Math.ceil(n/mo))}</b>${T('',' / mo')}<small>${T('÷ '+mo+'개월 (보장 '+mo/12+'년)','÷ '+mo+' months ('+mo/12+'-yr coverage)')}</small>`;
+  td.appendChild(sp);
+ });
  const tt=document.querySelector('.pt tr.sel');if(tt&&tt.scrollIntoView)tt.scrollIntoView({block:'nearest'});
 }
 function mark(jump){
@@ -695,9 +708,10 @@ function renderHome(){
   ${qa(T('제한 보증과 AppleCare+ 보증의 차이점은 무엇인가요?','What is the difference between the limited warranty and AppleCare+?'),T('대부분의 Apple 제품에는 제한 보증을 통한 1년간의 하드웨어 보증이 제공됩니다. AppleCare+ 플랜을 구입하면 하드웨어 보증 기간이 연장되며, 우발적인 손상에 대한 보장, 우선적 지원 등 추가적인 혜택을 받을 수 있습니다.','Most Apple products include a one-year hardware warranty through the limited warranty. Purchasing an AppleCare+ plan extends the hardware coverage period and adds benefits such as accidental damage coverage and priority support.'))}
   ${qa(T('AppleCare+는 어떻게 구입할 수 있나요?','How can I purchase AppleCare+?'),T('Apple Store 또는 Apple 공인 리셀러에서 새 제품을 구입할 때 함께 구입할 수 있습니다. 제품 구입 후 60일 이내에는 Apple Store를 방문하거나 전화(080-333-4000)로도 가입할 수 있습니다.','You can add it when you buy a new product at an Apple Store or an Apple Authorized Reseller. Within 60 days of purchase, you can also enroll by visiting an Apple Store or calling 080-333-4000.'))}
   ${qa(T('AppleCare+ 보증에 액세서리도 포함되나요?','Are accessories covered by AppleCare+?'),T('iPad의 경우 Apple Pencil 1개와 Apple 브랜드 iPad 키보드 1개의 우발적 손상도 보장됩니다. 제품과 함께 제공되는 기본 케이블과 전원 어댑터도 보장 대상입니다.','For iPad, accidental damage to one Apple Pencil and one Apple-branded iPad keyboard is also covered. The cable and power adapter included in the box are covered as well.'))}
+  ${qa(T('AppleCare+ 취소도 가능한가요?','Can I cancel AppleCare+?'),T('네, 구입 방법과 관계없이 언제든 어떤 이유로든 취소할 수 있으며 즉시 효력이 생깁니다. 구입일로부터 30일 이내에 취소하면 이미 제공받은 혜택의 가치를 제외한 금액을 전액 환불받고, 30일이 지나면 남은 기간에 비례해 환불받습니다. Apple 공인 리셀러에서 구입한 경우 30일 이내에는 해당 리셀러를 통해, 이후에는 Apple 전화(080-333-4000)로 취소할 수 있습니다.','Yes. You can cancel at any time for any reason, effective immediately. If you cancel within 30 days of purchase, you get a full refund minus the value of any benefits already received; after 30 days the refund is prorated by the remaining term. If you bought from an Apple Authorized Reseller, cancel through the reseller within 30 days, and after that by calling Apple (080-333-4000).'))}
   ${qa(T('기기를 수리받으려면 어떻게 해야 하나요?','How do I get my device repaired?'),T('Apple의 선불 배송 라벨로 기기를 우편 발송하거나, 가까운 Apple Store 또는 Apple 공인 서비스 제공업체에 직접 맡길 수 있습니다. 접수는 support.apple.com/ko-kr, Apple 지원 앱 또는 Apple 지원 전화로 할 수 있습니다.','You can mail in your device with Apple\'s prepaid shipping label, or bring it to a nearby Apple Store or Apple Authorized Service Provider. Start a request at support.apple.com/ko-kr, in the Apple Support app, or by phone.'))}
  </div>
- <div class="hm-f">${T('안내 내용은 Apple 한국 AppleCare+ 페이지(apple.com/kr/applecare)를 참고했어요.','Based on the Apple Korea AppleCare+ page (apple.com/kr/applecare).')} · ${t('버전')} ${APP_VERSION}</div>
+ <div class="hm-f">${T('안내 내용은 Apple 한국 AppleCare+ 페이지(apple.com/kr/applecare)와 AppleCare+ 이용 약관(제9조 취소)을 참고했어요.','Based on the Apple Korea AppleCare+ page (apple.com/kr/applecare) and the AppleCare+ Terms and Conditions (Section 9, Cancellation).')} · ${t('버전')} ${APP_VERSION}</div>
  </div>`;
 }
 function renderContact(){
