@@ -54,7 +54,8 @@ html.d .lang:active{transform:scale(.96)}
 html.d .pg{max-width:1900px;margin:0 auto;--u:clamp(11px,.82vw,17px)}
 html.d .ti{display:flex;align-items:center;justify-content:center;gap:12px;font-size:calc(var(--u)*2.36);font-weight:800;letter-spacing:-.5px;margin:6px 0 26px;text-align:center;flex-wrap:wrap}
 html.d .ti em{font-style:normal;color:var(--ac)}
-html.d .lo{width:42px;height:42px;border-radius:11px;background:linear-gradient(#f4f4f6,#d9d9de);display:flex;align-items:center;justify-content:center;font-size:22px}
+html.d .lo{width:42px;height:42px;border-radius:11px;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:22px}
+html.d .lo img{width:100%;height:100%;display:block;object-fit:cover}
 html.d .sc{overflow-x:auto;border:1px solid var(--bd);border-radius:16px;margin-bottom:18px}
 html.d .pt{width:100%;border-collapse:collapse;font-size:var(--u);text-align:center;word-break:keep-all}
 html.d .pt th,html.d .pt td{border:1px solid var(--bd);padding:.73em .45em;font-weight:600}
@@ -136,7 +137,8 @@ html.m .lang:active{transform:scale(.96)}
 html.m .pg{max-width:1100px;margin:0 auto}
 html.m .ti{display:flex;align-items:center;justify-content:flex-start;gap:10px;font-size:22px;font-weight:800;letter-spacing:-.5px;margin:2px 0 14px;text-align:left}
 html.m .ti em{font-style:normal;color:var(--ac)}
-html.m .lo{width:36px;height:36px;flex-shrink:0;border-radius:10px;background:linear-gradient(#f4f4f6,#d9d9de);display:flex;align-items:center;justify-content:center;font-size:22px}
+html.m .lo{width:36px;height:36px;flex-shrink:0;border-radius:10px;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:22px}
+html.m .lo img{width:100%;height:100%;display:block;object-fit:cover}
 html.m .sc{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--bd);border-radius:14px;margin-bottom:16px;overscroll-behavior-x:contain}
 html.m .hint{font-size:12px;color:var(--mu);margin:0 2px 6px;display:flex;align-items:center;gap:6px}
 html.m .pt{width:max-content;min-width:100%;border-collapse:separate;border-spacing:0;font-size:13px;text-align:center;word-break:keep-all}
@@ -739,7 +741,7 @@ function detail(){
   scrollTo0();return;
  }
  const C=CATS[cat];
- $('det').innerHTML=`<div class="pg"><div class="ti"><span class="lo">🍎</span><span>${title()}</span></div>${C.html()}<div class="dt">${t(['iPad','iPhone','Mac','Apple Watch','AirPods'].includes(cat)?'2026. 12. 4. 기준':'2026. 10. 29. 기준')}</div></div>`;
+ $('det').innerHTML=`<div class="pg"><div class="ti"><span class="lo"><img src="logo-apple.png" alt=""></span><span>${title()}</span></div>${C.html()}<div class="dt">${t(['iPad','iPhone','Mac','Apple Watch','AirPods'].includes(cat)?'2026. 12. 4. 기준':'2026. 10. 29. 기준')}</div></div>`;
  if(view==='m'){toCards($('det'));
   const ti=$('det').querySelector('.ti');if(ti)ti.insertAdjacentHTML('afterend',`<button class="mback" id="mback" type="button">← ${T('다른 제품 선택','Choose another product')}</button><div class="mph" id="mph"><div class="mhint">${T('제품을 선택해 주세요','Choose a product')}</div><div class="tiles">${CATS[cat].items.map((x,i)=>`<button class="tile" data-i="${i}" type="button">${x.n}${x.s?`<small>${t(x.s)}</small>`:''}</button>`).join('')}</div></div>`);
   document.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{mPickCat=cat;sel=+b.dataset.i;mark(true)});
