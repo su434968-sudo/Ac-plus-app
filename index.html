@@ -201,10 +201,16 @@ html.m .sh-h{font-size:14px;font-weight:600;color:var(--mu);margin:18px 4px 8px}
 html.m table.sh{width:100%;border-collapse:separate;border-spacing:0;background:var(--bg);border-radius:16px;overflow:hidden;font-size:14px}
 html.m table.sh thead th{font-size:12.5px;font-weight:600;color:var(--mu);padding:11px 6px;text-align:center;border-bottom:1px solid var(--bd)}
 html.m table.sh thead th.rd{color:#007aff}
-html.m table.sh tbody th.rl{font-weight:500;color:var(--mu);text-align:left;padding:13px 8px 13px 12px;width:30%;font-size:13px}
+html.m table.sh tbody th.rl{font-weight:500;color:var(--mu);text-align:left;padding:13px 6px 13px 10px;width:36%;font-size:12.5px;word-break:keep-all}
 html.m table.sh td{text-align:center;font-weight:700;padding:13px 6px;vertical-align:middle;line-height:1.45}
 html.m table.sh td.rd{color:#007aff}
 html.m table.sh tr+tr>*{border-top:1px solid var(--bd)}
+html.m table.sh tr:not(.gh)>*+*{border-left:1px solid var(--bd)}
+html.m table.sh thead th{line-height:1.35}
+html.m ul.ck{list-style:none;margin:14px 0 0;padding:4px 16px;background:rgba(120,120,128,.1);border-radius:16px}
+html.m ul.ck li{position:relative;padding:14px 0 14px 34px;font-size:14.5px;line-height:1.4;color:var(--mu)}
+html.m ul.ck li+li{border-top:1px solid var(--bd)}
+html.m ul.ck li::before{content:'';position:absolute;left:4px;top:50%;width:6px;height:12px;margin-top:-9px;border:solid #007aff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
 html.m table.sh tr.gh th{background:rgba(127,127,127,.08);color:var(--tx);font-weight:700;text-align:left;padding:9px 12px;font-size:13px}
 html.m table.sh tr.gh.acc th{background:var(--sel);color:#1d5fd1;font-size:14px;padding:11px 12px}
 html.m table.sh tr.gh.acc th .sm{display:inline;color:inherit;opacity:.75;font-size:12px;margin-left:4px}
@@ -627,7 +633,10 @@ function cardsFrom(tbl,uid){
     h+=`<tr class="gh"><th colspan="3">${g}</th></tr>`;
     la.forEach(([l,v],i)=>{
      h+=`<tr><th class="rl">${l}</th><td>${v}</td>`;
+     const nl=x=>x.replace(/<[^>]*>/g,'').replace(/\s+/g,'');
+     const mt=lb&&lb.length!==la.length&&lb.every(y=>la.some(z=>nl(z[0])===nl(y[0])))?lb.find(y=>nl(y[0])===nl(l)):null;
      if(lb&&lb.length===la.length)h+=`<td class="rd">${lb[i][1]}</td>`;
+     else if(lb&&lb.length!==la.length&&lb.every(y=>la.some(z=>nl(z[0])===nl(y[0]))))h+=`<td class="rd">${mt?mt[1]:'-'}</td>`;
      else if(i===0)h+=`<td class="rd" rowspan="${la.length}">${b.innerHTML}</td>`;
      h+='</tr>';
     });
@@ -644,12 +653,15 @@ function cardsFrom(tbl,uid){
   const ptxt=row[1].textContent.trim(),num=/^[₩\d,\s원]+$/.test(ptxt)?+ptxt.replace(/\D/g,''):0;
   const mo=cat==='Mac'?36:24,yr=mo/12,monthly=Math.ceil(num/mo);
   let h=`<div class="card" data-k="${k}" data-s="${uid}-${si}"><div class="sh-top"><div class="cn">${row[0].innerHTML}</div><div class="cp"><b class="${num?'big':'txt'}">${row[1].innerHTML.replace(/<br>/g,' ')}</b><small>AppleCare+ ${t('가격')}</small></div>`
-   +(num?`<div class="pill"><span>${T('월 ','')}<b>${W(monthly)}</b>${T('',' / mo')}</span></div><div class="pn">${T('AppleCare+ 가격 ÷ '+mo+'개월 · 보장 '+yr+'년','AppleCare+ price ÷ '+mo+' months · '+yr+'-year coverage')}</div>`:'')+`</div><div class="sh-h">${T('보장 혜택 비교','Coverage comparison')}</div><table class="sh"><thead><tr><th></th><th>${T('미적용 시','Without')}</th><th class="rd">${T('적용 시','With AC+')}</th></tr></thead><tbody>`;
+   +(num?`<div class="pill"><span>${T('월 ','')}<b>${W(monthly)}</b>${T('',' / mo')}</span></div><div class="pn">${T('AppleCare+ 가격 ÷ '+mo+'개월 · 보장 '+yr+'년','AppleCare+ price ÷ '+mo+' months · '+yr+'-year coverage')}</div>`:'')+`</div><div class="sh-h">${T('보장 혜택 비교','Coverage comparison')}</div><table class="sh"><thead><tr><th></th><th>AppleCare+<br>${T('미적용 시','not applied')}</th><th class="rd">AppleCare+<br>${T('적용 시','applied')}</th></tr></thead><tbody>`;
   h+=body(row);
   acc.filter(x=>x.ks.includes(k)).forEach(x=>{
    h+=`<tr class="gh acc"><th colspan="3">${bd[x.r][0].innerHTML}</th></tr>`+body(bd[x.r]);
   });
-  return h+'</tbody></table></div>';
+  const bat=/배터리 서비스|Battery/.test(h.split('<tbody>')[1]||'');
+  const ck=[T('Apple 공인 서비스 및 지원 보증 제공','Service and support backed by Apple'),T('우선 기술 지원 제공','Priority technical support'),T('우발적 손상 횟수 제한 없음','Unlimited accidental damage incidents')];
+  if(bat)ck.push(T('배터리 잔여 용량 80% 미만 시 무상 교체','Free battery replacement below 80% capacity'));
+  return h+'</tbody></table><ul class="ck">'+ck.map(x=>`<li>${x}</li>`).join('')+'</ul></div>';
  }).join('');
  return (label?`<div class="tl">${label}</div>`:'')+`<div class="cards">${html}</div>`;
 }
