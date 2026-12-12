@@ -203,12 +203,14 @@ html.m .sh-h{font-size:14px;font-weight:600;color:var(--mu);margin:18px 4px 8px}
 html.m table.sh{width:100%;border-collapse:separate;border-spacing:0;background:var(--bg);border-radius:16px;overflow:hidden;font-size:14px}
 html.m table.sh thead th{font-size:12.5px;font-weight:600;color:var(--mu);padding:11px 6px;text-align:center;border-bottom:1px solid var(--bd)}
 html.m table.sh thead th.rd{color:#007aff}
-html.m table.sh tbody th.rl{font-weight:500;color:var(--mu);text-align:left;padding:13px 6px 13px 10px;width:36%;font-size:12.5px;word-break:keep-all}
+html.m table.sh tbody th.rl{font-weight:500;color:var(--mu);text-align:left;padding:13px 4px 13px 10px;width:36%;font-size:12.5px;word-break:keep-all}
 html.m table.sh td{text-align:center;font-weight:700;padding:13px 6px;vertical-align:middle;line-height:1.45}
 html.m table.sh td.rd{color:#007aff}
 html.m table.sh tr+tr>*{border-top:1px solid var(--bd)}
 html.m table.sh tr:not(.gh)>*+*{border-left:1px solid var(--bd)}
 html.m table.sh thead th{line-height:1.35}
+html.m table.sh{table-layout:fixed}
+html.m table.sh thead th:nth-child(2),html.m table.sh thead th:nth-child(3){width:32%}
 html.m ul.ck{list-style:none;margin:14px 0 0;padding:4px 16px;background:rgba(120,120,128,.1);border-radius:16px}
 html.m ul.ck li{position:relative;padding:14px 0 14px 34px;font-size:14.5px;line-height:1.4;color:var(--mu)}
 html.m ul.ck li+li{border-top:1px solid var(--bd)}
@@ -645,7 +647,7 @@ function cardsFrom(tbl,uid){
    if(one){h+=`<tr><th class="rl">${g}</th><td colspan="2" class="${a.classList.contains('rd')?'rd':''}">${a.innerHTML}</td></tr>`;return}
    const la=lines(a),lb=lines(b);
    if(la&&la.length>1){
-    h+=`<tr class="gh"><th colspan="3">${g}</th></tr>`;
+    if(!['화면 및 후면 유리 손상','Screen & Back Glass Damage'].includes(name))h+=`<tr class="gh"><th colspan="3">${g}</th></tr>`;
     la.forEach(([l,v],i)=>{
      h+=`<tr><th class="rl">${l}</th><td>${v}</td>`;
      const nl=x=>x.replace(/<[^>]*>/g,'').replace(/\s+/g,'');
