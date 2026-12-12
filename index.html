@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="theme-color" content="#f5f5f7">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light only">
 <meta name="apple-mobile-web-app-title" content="AC+ Catalog">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <title>AppleCare+ Catalog</title>
 <style>
-:root{--bg:#f5f5f7;--pane:#fff;--bd:#e5e5ea;--tx:#1d1d1f;--mu:#8e8e93;--ac:#d70015;--sel:#e8f0fe;--rd:rgba(215,0,21,.06)}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#1c1c1e;--pane:#2c2c2e;--bd:#3a3a3c;--tx:#f5f5f7;--mu:#98989d;--ac:#ff453a;--sel:#1f3556;--rd:rgba(255,69,58,.1)}}
+:root{color-scheme:light;--bg:#f8f8fa;--pane:#fff;--bd:#e5e5ea;--tx:#1d1d1f;--mu:#8e8e93;--ac:#d70015;--sel:#e8f0fe;--rd:rgba(215,0,21,.06)}
 *{box-sizing:border-box;margin:0;padding:0}
 /* 데스크톱 */
 html.d,html.d body{height:100%}
@@ -398,18 +398,31 @@ const MAC=[
  ['MacBook Neo','',249000,229000],['MacBook Pro 16 PROLED','M5 Pro / Max',799000,389000],['MacBook Pro 14 PROLED','M5 Pro / Max',659000,359000],
  ['MacBook Pro 16','M5 Pro / Max',699000,389000],['MacBook Pro 14','M5 Pro / Max',599000,359000],['MacBook Pro 14','M6',499000,359000],
  ['MacBook Air 15','M5',399000,309000],['MacBook Air 13','M5',349000,279000],
- ['iMac','M6',279000],['Mac mini','M6',169000],['Mac Studio','M5 Max / M5 Ultra',279000],['Studio Display','',229000],['Studio Display XDR','',459000]];
+ ['iMac','M6',279000],['Mac mini','M6',169000],['Mac Studio','M5 Max / M5 Ultra',279000],['Studio Display','',229000],['Studio Display XDR','',459000]].sort((x,y)=>{const g=n=>n.startsWith('MacBook')?0:n.startsWith('Studio Display')?2:1;return g(x[0])-g(y[0])||y[2]-x[2]});
 function mac(){
- const n=MAC.length;
+ const DK=['iMac','Mac mini','Mac Studio'];
+ const cells=MAC.map(x=>{
+  const mb=!!x[3],dk=DK.includes(x[0]),neo=x[0]==='MacBook Neo';
+  const r=[];
+  if(mb){r[0]={h:W(x[3]),k:'',c:1,u:1};r[1]={h:t('무상'),k:'rd',c:1}}
+  else if(dk)r[0]={h:`<b>${t('Apple 브랜드 액세서리 제한 보증')}</b><span class="sm">Magic Keyboard, Mouse<br>${t('시리즈 배터리 보증')}</span><b style="color:var(--ac)">${W(45000)}</b>`,k:'',c:2};
+  else r[0]={h:'-',k:'',c:2};
+  r[2]={h:VAR(),k:'',c:1};
+  r[3]={h:W(neo?79000:120000),k:'rd',c:1};
+  r[4]={h:VAR(),k:'',c:1};
+  r[5]={h:W(neo?239000:370000),k:'rd',c:1};
+  return r;
+ });
+ /* 세로로 이어지는 같은 값은 하나로 합침 */
+ const own=[];
+ cells.forEach((row,i)=>{own[i]=[];
+  for(let s=0;s<6;s++){const cl=row[s];if(!cl)continue;
+   const po=i&&own[i-1][s];
+   if(!cl.u&&po&&po.h===cl.h&&po.k===cl.k&&po.c===cl.c&&po.r0+po.span===i){po.span++;cl.skip=true;for(let w=0;w<cl.c;w++)own[i][s+w]=po}
+   else{cl.r0=i;cl.span=1;for(let w=0;w<cl.c;w++)own[i][s+w]=cl}}});
  const b=MAC.map((x,i)=>{
   let h=nm(x[0],x[1])+pc(x[2]);
-  if(x[3]){h+=c(W(x[3]));if(i===0)h+=c(t('무상'),{k:'rd',r:8})}
-  else if(i===8)h+=c(`<b>${t('Apple 브랜드 액세서리 제한 보증')}</b><span class="sm">Magic Keyboard, Mouse<br>${t('시리즈 배터리 보증')}</span><b style="color:var(--ac)">${W(45000)}</b>`,{c:2,r:3});
-  else if(i>10)h+=c('-',{c:2});
-  if(i===0)h+=c(VAR(),{r:n});
-  if(i<2)h+=c(W(i?120000:79000),{k:'rd',r:i?n-1:1});
-  if(i===0)h+=c(VAR(),{r:n});
-  if(i<2)h+=c(W(i?370000:239000),{k:'rd',r:i?n-1:1});
+  cells[i].forEach(cl=>{if(cl&&!cl.skip)h+=c(cl.h,{k:cl.k||undefined,r:cl.span>1?cl.span:undefined,c:cl.c>1?cl.c:undefined})});
   return tr(i,h);
  }).join('');
  return table(head(std1(),'',['배터리 서비스','화면 손상','기타 우발적 손상']),b)+FN([NOTE3()]);
@@ -431,14 +444,14 @@ function ipad(){
 
 /* ───── Apple Watch · AirPods ───── */
 const WA=[
- {n:'Ultra 4',g:'Apple Watch',p:149000},{n:'Series 12',s:'티타늄',g:'Apple Watch',p:119000},{n:'Series 12',s:'알루미늄',g:'Apple Watch',p:119000},{n:'Series 12',s:'세라믹',g:'Apple Watch',p:119000},{n:'SE 3',g:'Apple Watch',p:79000},
+ {n:'Ultra 4',g:'Apple Watch',p:149000},{n:'Series 12',s:'세라믹',g:'Apple Watch',p:119000},{n:'Series 12',s:'티타늄',g:'Apple Watch',p:119000},{n:'Series 12',s:'알루미늄',g:'Apple Watch',p:119000},{n:'SE 3',g:'Apple Watch',p:79000},
  {n:'AirPods Max 2',g:'AirPods',p:99000},{n:'AirPods Pro 3',g:'AirPods',p:79000},{n:'AirPods 5',s:'무선',g:'AirPods',p:69000},{n:'AirPods 5',g:'AirPods',p:69000}];
 const WG=['배터리 서비스','기타 우발적 손상'],WH2=()=>`<th>${t('품목')}</th><th>AppleCare+<br>${t('구매 금액')}</th>`;
 function watch(){
  const w=tr(0,nm('Ultra 4')+pc(149000)+c(W(146000),{r:5})+c(t('무상'),{k:'rd',r:5})+c(W(813000))+c(W(100000),{k:'rd'}))
-  +tr(1,nm('Series 12','티타늄')+pc(119000)+c(W(697000))+c(W(80000),{k:'rd',r:4}))
-  +tr(2,nm('Series 12','알루미늄')+pc(119000)+c(two(480000,559000,'GPS','셀룰러'),{k:'mu'}))
-  +tr(3,nm('Series 12','세라믹')+pc(119000)+c(W(889000)))
+  +tr(1,nm('Series 12','세라믹')+pc(119000)+c(W(889000))+c(W(80000),{k:'rd',r:4}))
+  +tr(2,nm('Series 12','티타늄')+pc(119000)+c(W(697000)))
+  +tr(3,nm('Series 12','알루미늄')+pc(119000)+c(two(480000,559000,'GPS','셀룰러'),{k:'mu'}))
   +tr(4,nm('SE 3')+pc(79000)+c(two(305000,349000,'GPS','셀룰러'),{k:'mu'}));
  return table(head('<th colspan="2">Apple Watch</th>',WH2(),WG),w)+FN([NOTE2()]);
 }
