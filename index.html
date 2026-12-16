@@ -28,6 +28,24 @@ html.d .nav span{color:var(--mu);font-size:12px}
 html.d .sq{padding:0 4px 14px}
 html.d .q{display:block;width:100%;padding:7px 10px;border:1px solid var(--bd);border-radius:9px;background:var(--bg);color:var(--tx);font-size:13px;outline:none}
 html.d .nl{font-size:11px;font-weight:600;color:var(--mu);padding:10px 10px 6px;letter-spacing:.3px}
+
+.mbsub{text-align:center;color:var(--mu);font-weight:600;font-size:calc(var(--u,12px)*1.2);margin:-14px 0 18px}
+.mbt{width:100%;border-collapse:separate;border-spacing:4px;font-size:var(--u,12px);text-align:center;word-break:keep-all;--c1:#d6e8ee;--c2:#c8d3ec}
+.mbt.mbai{--c1:#f0e4ee;--c2:#d9cde0}
+.mbt th,.mbt td{padding:.55em .5em;border-radius:10px}
+.mbt thead tr:first-child th.g1{background:var(--c1);font-weight:700;font-size:1.25em;padding:.7em}
+.mbt thead tr:first-child th.g2{background:var(--c2);font-weight:700;font-size:1.25em;padding:.7em}
+.mbt th.chip{font-size:1.05em;font-weight:800;padding:.5em .2em 0}
+.mbt th.spec{font-weight:600;font-size:.8em;padding:.1em .2em .6em;line-height:1.5}
+.mbt th.chip.g1,.mbt th.spec.g1{background:var(--c1)}.mbt th.chip.g2,.mbt th.spec.g2{background:var(--c2)}
+.mbt .mbn{text-align:center;font-weight:800;background:transparent;white-space:nowrap;padding-right:.8em}
+.mbt tbody td.mc{background:#ececef;font-weight:500;line-height:1.55}
+.mbt tbody td.em{background:var(--c1);opacity:.5}
+.mbt tbody td.em:nth-child(n+8){background:var(--c2)}
+.mbt .sm{display:block;font-size:.78em;color:var(--mu);margin-top:.2em}
+html.d .nav{word-break:keep-all;line-height:1.35}
+html.d .nl.g{font-size:14px;font-weight:700;color:var(--tx);padding:14px 10px 6px}
+html.d .nl.g:first-child{padding-top:4px}
 html.d .nd{height:1px;background:var(--bd);margin:10px 8px}
 html.d .rc{font-size:11px;color:var(--mu);padding:6px 4px 0}
 html.d .pw{max-width:740px;margin:0 auto}
@@ -319,6 +337,28 @@ html .sq{display:none!important}
 html .tools .lang,html .tools .vbtn{position:static;top:auto;right:auto;height:32px;min-width:0;padding:0 12px;border-radius:9px;font-size:13px;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent}
 html .tools .vbtn.on{background:#007aff;color:#fff}
 html .tools .vbtn{border:1px solid #007aff;background:var(--pane);color:#007aff}
+/* MacBook 제안 가이드 (PDF 페이지 뷰어) */
+.hm-mbg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:28px}
+.hm-mbg .hm-c{background:var(--pane)}
+@media(max-width:760px){.hm-mbg{grid-template-columns:1fr;gap:8px}.hm-mbg .hm-c{padding:14px 12px;border-radius:14px}}
+.mbv-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px}
+.mbv-back{height:34px;padding:0 14px;border:1px solid var(--bd);border-radius:999px;background:var(--pane);color:var(--tx);font-size:13px;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mbv-back:hover{border-color:#007aff;color:#007aff}
+.mbv-sub{font-size:14px;font-weight:700;word-break:keep-all}
+.mbv-pg{font-size:12px;font-weight:600;color:var(--mu);border:1px solid var(--bd);border-radius:999px;padding:3px 10px}
+.mbv-list{display:flex;flex-direction:column;gap:18px}
+.mbv-c{margin:0;background:var(--pane);border:1px solid var(--bd);border-radius:16px;padding:10px;box-shadow:0 1px 2px rgba(0,0,0,.05),0 10px 28px rgba(0,0,0,.06)}
+.mbv-c img{display:block;width:100%;height:auto;border-radius:10px;background:#fff;cursor:zoom-in;-webkit-tap-highlight-color:transparent}
+.mbv-c figcaption{display:flex;justify-content:space-between;gap:10px;padding:8px 4px 2px;font-size:12px;color:var(--mu)}
+.mbv-note{margin-top:14px;font-size:12px;color:var(--mu);text-align:center;line-height:1.6}
+.vlb{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.95);display:flex;flex-direction:column}
+.vlb[hidden]{display:none}
+html.vlbopen{overflow:hidden}
+.vlb-bar{display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 8px}
+.vlb-t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:rgba(255,255,255,.85);font-size:13px;font-weight:600}
+.vlb-bar button{height:34px;padding:0 13px;border-radius:9px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.14);color:#fff;font-size:13px;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.vlb-sc{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:0 10px calc(16px + env(safe-area-inset-bottom,0px))}
+.vlb-i{display:block;width:100%;height:auto;margin:0 auto;border-radius:8px;background:#fff;cursor:zoom-in}
 </style>
 
 </head>
@@ -328,6 +368,7 @@ html .tools .vbtn{border:1px solid #007aff;background:var(--pane);color:#007aff}
   <aside class="side"><div class="bw"><div class="brand" id="brand"></div><div class="sub0" id="sub0"></div></div><div class="sq"><input class="q" id="q" type="search" placeholder="제품 검색…"><div class="rc" id="rc"></div></div><div id="nav"></div><div id="subnav"></div></aside>
   <main class="det" id="det"></main>
 </div>
+<div class="vlb" id="vlb" hidden><div class="vlb-bar"><span class="vlb-t" id="vlbt"></span><button class="vlb-z" id="vlbz" type="button"></button><button class="vlb-x" id="vlbx" type="button"></button></div><div class="vlb-sc" id="vlbsc"><img class="vlb-i" id="vlbi" alt=""></div></div>
 <script>let view='m',manual=false;
 const getY=()=>view==='m'?scrollY:$('det').scrollTop;
 const setY=y=>view==='m'?scrollTo(0,y):($('det').scrollTop=y);
@@ -343,7 +384,7 @@ function setView(v){
 const $=id=>document.getElementById(id);
 let lang='ko';
 const EN={
-' 제안 가이드':' 제안 가이드','AppleCare+ 가격 안내':'AppleCare+ Price Guide','제품 검색…':'Search products…',
+'AppleCare+ 카탈로그':'AppleCare+ Catalog','AppleCare+ 가격 안내':'AppleCare+ Price Guide','제품 검색…':'Search products…',
 '품목':'Product','구매 금액':'Purchase Price',
 '배터리 서비스':'Battery Service','화면 손상':'Screen Damage','화면 및 후면 유리 손상':'Screen & Back Glass Damage','후면 카메라 손상':'Rear Camera Damage','기타 우발적 손상':'Other Accidental Damage',
 '무상':'Free of charge','서비스 담당자에게 문의':'Contact a service representative',
@@ -479,6 +520,7 @@ const CATS={
 };
 let cat='iPhone',sel=0,info='home',lastCat='iPhone',pLang='en',mPickCat=null;
 const APP_VERSION='2026-12-04.1';
+const MBG=[['mbdoc','문서 • 편집디자인 • 영상편집 • 음악','Documents • Design • Video • Music'],['mbai','AI • 설계 및 도면 • 3D모델링 • 애니메이션','AI • CAD • 3D Modeling • Animation']];
 const INFO=[['policy','교환/환불 규정'],['contact','업데이트 및 문의']];
 const policyData = {
   en: {
@@ -564,7 +606,8 @@ const names=Object.keys(CATS);
 function nav(){
  const cs=names.map(k=>`<button class="nav ${!info&&k===cat?'on':''}" data-c="${k}">${k}<span>${CATS[k].items.length}</span></button>`).join('');
  const is=INFO.map(([id,ko])=>`<button class="nav ${info===id?'on':''}" data-n="${id}">${t(ko)}</button>`).join('');
- $('nav').innerHTML=`<div class="nl">${t('제품군')}</div>${cs}`;
+ const mb=MBG.map(([id,ko,en])=>`<button class="nav ${info===id?'on':''}" data-n="${id}">${T(ko,en)}</button>`).join('');
+ $('nav').innerHTML=`<div class="nl g">${T('MacBook 제안 가이드','MacBook Guide')}</div>${mb}<div class="nl g">AppleCare+</div>${cs}`;
  document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{cat=lastCat=b.dataset.c;info=null;sel=0;$('q').value='';$('rc').textContent='';matches=[];render()});
  document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{info=b.dataset.n;render()});
 }
@@ -727,6 +770,13 @@ function renderHome(){
   </section>
  <div class="hm-cats">${[['Mac','💻','Mac'],['iPad','<svg class="tab" viewBox="0 0 48 48" width="42" height="42" aria-hidden="true"><rect x="7" y="4" width="34" height="40" rx="5" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/><rect x="12" y="10" width="24" height="26" rx="1.5" fill="#fff" opacity=".8"/><circle cx="24" cy="7.2" r="1.1" fill="#1d4ed8"/><rect x="19" y="39.6" width="10" height="1.8" rx=".9" fill="#1d4ed8" opacity=".5"/></svg>','iPad'],['iPhone','📱','iPhone'],['Apple Watch','⌚','Apple Watch'],['AirPods','🎧','AirPods']].map(([c,e,n])=>`<button class="hm-cat" data-go="${c}"><span class="e">${e}</span>${n}</button>`).join('')}</div>
 
+ <h2>${T('MacBook 제안 가이드','MacBook Guide')}</h2>
+ <div class="hm-sub">${T('용도별 MacBook 추천 표를 PDF 원본 그대로 볼 수 있어요.','See the MacBook recommendations for each line of work, straight from the PDF.')}</div>
+ <div class="hm-mbg">
+  <button class="hm-c hm-p" data-info="mbdoc" type="button"><div class="ic">📝</div><h3>${T('문서 • 편집디자인 • 영상편집 • 음악','Documents • Design • Video • Music')}</h3><p>${T('1 · 3페이지','Pages 1 · 3')}</p><div class="go">${T('가이드 보기 →','View guide →')}</div></button>
+  <button class="hm-c hm-p" data-info="mbai" type="button"><div class="ic">🤖</div><h3>${T('AI • 설계 및 도면 • 3D모델링 • 애니메이션','AI • CAD • 3D Modeling • Animation')}</h3><p>${T('2 · 4페이지','Pages 2 · 4')}</p><div class="go">${T('가이드 보기 →','View guide →')}</div></button>
+ </div>
+
  <h2>${T('AppleCare+ 혜택','AppleCare+ benefits')}</h2>
  <div class="hm-sub">${T('모든 제품에서 이런 혜택을 받을 수 있어요.','What you get across products.')}</div>
  <div class="hm-g">
@@ -749,15 +799,33 @@ function renderHome(){
  <div class="hm-f">${T('안내 내용은 Apple 한국 AppleCare+ 페이지(apple.com/kr/applecare)와 AppleCare+ 이용 약관(제9조 취소)을 참고했어요.','Based on the Apple Korea AppleCare+ page (apple.com/kr/applecare) and the AppleCare+ Terms and Conditions (Section 9, Cancellation).')} · ${t('버전')} ${APP_VERSION}</div>
  </div>`;
 }
+const MBIMG={
+ mbdoc:['macbook-guide-p1.webp','macbook-guide-p3.webp'],
+ mbai:['macbook-guide-p2.webp','macbook-guide-p4.webp']
+};
+const MBPG={mbdoc:['1','3'],mbai:['2','4']};
+let vZoom=1;
+function renderMB(){
+ const m=MBG.find(x=>x[0]===info),imgs=MBIMG[info]||[],pgs=MBPG[info]||[];
+ const alt=T('MacBook 제안 가이드','MacBook guide');
+ const cards=imgs.map((src,i)=>`<figure class="mbv-c"><img src="${src}" alt="${alt} ${pgs[i]}${T('페이지','')}" decoding="async"><figcaption><span>${pgs[i]}${T('페이지','')}</span><span>${T('눌러서 크게 보기','Tap to enlarge')}</span></figcaption></figure>`).join('');
+ return `<div class="pg mbv">
+ <div class="mbv-top"><button class="mbv-back" id="mbback" type="button">← ${T('홈으로','Home')}</button><span class="mbv-sub">${T(m[1],m[2])}</span><span class="mbv-pg">${pgs.join(' · ')}${T('페이지','')}</span></div>
+ <div class="mbv-list">${cards}</div>
+ <div class="mbv-note">${T('PDF 원본 페이지를 그대로 담았어요. 이미지를 누르면 크게 볼 수 있습니다.','These are the original PDF pages. Tap an image to view it larger.')}</div>
+ </div>`;
+}
 function renderContact(){
  return `<div class="cw"><div class="cb"><div style="font-size:20px;font-weight:700;margin-bottom:8px">${t('업데이트 및 문의')}</div><div style="font-size:18px;font-weight:600">ASC Zoe</div><div style="font-size:13px;color:var(--mu);margin-top:14px">${t('업데이트: 2026. 12. 4.')}</div><div style="font-size:12px;color:var(--mu);margin-top:4px">${t('버전')} ${APP_VERSION}</div></div></div>`;
 }
 function detail(){
  if(info){
-  $('det').innerHTML=info==='home'?renderHome():info==='policy'?renderPolicy():renderContact();
+  $('det').innerHTML=info==='home'?renderHome():info==='policy'?renderPolicy():(info==='mbdoc'||info==='mbai')?renderMB():renderContact();
   document.querySelectorAll('.lb[data-l]').forEach(b=>b.onclick=()=>{pLang=b.dataset.l;detail()});
   document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{cat=lastCat=b.dataset.go;mPickCat=null;info=null;sel=0;render();window.scrollTo(0,0)});
   document.querySelectorAll('[data-info]').forEach(b=>b.onclick=()=>{info=b.dataset.info;render()});
+  const bk=$('mbback');if(bk)bk.onclick=()=>{info='home';render()};
+  document.querySelectorAll('.mbv-c img').forEach(im=>{im.onclick=()=>vlbOpen(im.getAttribute('src'),im.alt)});
   updateInst();
   scrollTo0();return;
  }
@@ -786,6 +854,15 @@ addEventListener('resize',()=>{if(!manual&&(innerWidth<=860?'m':'d')!==view)setV
 $('q').oninput=search;
 $('q').onkeydown=e=>{if(e.key==='Enter'&&matches.length>1){e.preventDefault();mi=(mi+1)%matches.length;rcText();goto(matches[mi])}};
 $('brand').style.cursor='pointer';$('brand').onclick=()=>{info='home';render()};
+function vlbOpen(src,alt){vZoom=1;const b=$('vlb'),im=$('vlbi');im.src=src;im.alt=alt;im.style.width='100%';$('vlbt').textContent=alt;$('vlbz').textContent=T('확대','Zoom');$('vlbx').textContent=T('닫기','Close');b.hidden=false;document.documentElement.classList.add('vlbopen');$('vlbsc').scrollTop=0;$('vlbsc').scrollLeft=0}
+function vlbClose(){const b=$('vlb');b.hidden=true;$('vlbi').removeAttribute('src');document.documentElement.classList.remove('vlbopen')}
+function vlbZoomToggle(){vZoom=vZoom===1?2:1;const im=$('vlbi');im.style.width=vZoom===1?'100%':'200%';im.style.cursor=vZoom===1?'zoom-in':'zoom-out';$('vlbz').textContent=vZoom===1?T('확대','Zoom'):T('맞춤','Fit');if(vZoom===1)$('vlbsc').scrollLeft=0}
+$('vlbx').onclick=vlbClose;
+$('vlbz').onclick=vlbZoomToggle;
+$('vlbi').onclick=vlbZoomToggle;
+$('vlbsc').onclick=e=>{if(e.target.id==='vlbsc')vlbClose()};
+$('vlb').onclick=e=>{if(e.target.id==='vlb')vlbClose()};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('vlb').hidden)vlbClose()});
 setView(innerWidth<=860?'m':'d');
 </script>
 </body>
