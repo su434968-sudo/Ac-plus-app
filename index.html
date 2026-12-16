@@ -809,10 +809,10 @@ function renderHome(){
  </div>`;
 }
 const MBIMG={
- mbdoc:['macbook-guide-p1.webp','macbook-guide-p3.webp'],
- mbai:['macbook-guide-p2.webp','macbook-guide-p4.webp']
+ mbdoc:['macbook-guide-p1.webp'],
+ mbai:['macbook-guide-p2.webp']
 };
-const MBPG={mbdoc:['1','3'],mbai:['2','4']};
+const MBPG={mbdoc:['1'],mbai:['2']};
 let vZoom=1;
 function renderMB(){
  const m=MBG.find(x=>x[0]===info),imgs=MBIMG[info]||[],pgs=MBPG[info]||[];
