@@ -7,11 +7,11 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#ffffff">
 <meta name="color-scheme" content="light only">
-<meta name="apple-mobile-web-app-title" content="AC+ Catalog">
+<meta name="apple-mobile-web-app-title" content=" 제안 가이드">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-<title>AppleCare+ Catalog</title>
+<title> 제안 가이드</title>
 <style>
 :root{color-scheme:light;--bg:#f8f8fa;--pane:#fff;--bd:#e5e5ea;--tx:#1d1d1f;--mu:#8e8e93;--ac:#d70015;--sel:#e8f0fe;--rd:rgba(215,0,21,.06)}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -343,7 +343,7 @@ function setView(v){
 const $=id=>document.getElementById(id);
 let lang='ko';
 const EN={
-'AppleCare+ 카탈로그':'AppleCare+ Catalog','AppleCare+ 가격 안내':'AppleCare+ Price Guide','제품 검색…':'Search products…',
+' 제안 가이드':' 제안 가이드','AppleCare+ 가격 안내':'AppleCare+ Price Guide','제품 검색…':'Search products…',
 '품목':'Product','구매 금액':'Purchase Price',
 '배터리 서비스':'Battery Service','화면 손상':'Screen Damage','화면 및 후면 유리 손상':'Screen & Back Glass Damage','후면 카메라 손상':'Rear Camera Damage','기타 우발적 손상':'Other Accidental Damage',
 '무상':'Free of charge','서비스 담당자에게 문의':'Contact a service representative',
@@ -774,7 +774,7 @@ function detail(){
 function fit(){if(view!=='d')return;document.querySelectorAll('.sc').forEach(w=>{const x=w.firstElementChild;x.style.zoom=1;const r=w.clientWidth/x.scrollWidth;if(r<1)x.style.zoom=Math.max(r,.55);});}
 function chrome(){
  $('view').textContent=view==='m'?T('데스크톱','Desktop'):T('모바일','Mobile');
- $('brand').textContent='AppleCare+ Catalog';$('sub0').textContent='';$('home').textContent=T('홈','Home');$('home').classList.toggle('on',info==='home');
+ $('brand').textContent=' 제안 가이드';$('sub0').textContent='';$('home').textContent=T('홈','Home');$('home').classList.toggle('on',info==='home');
  $('q').placeholder=t('제품 검색…');$('html').lang=lang;
 }
 window.addEventListener('resize',fit);
