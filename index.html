@@ -54,7 +54,7 @@ html.d .lang:active{transform:scale(.96)}
 html.d .pg{max-width:1900px;margin:0 auto;--u:clamp(11px,.82vw,17px)}
 html.d .ti{display:flex;align-items:center;justify-content:center;gap:12px;font-size:calc(var(--u)*2.36);font-weight:800;letter-spacing:-.5px;margin:6px 0 26px;text-align:center;flex-wrap:wrap}
 html.d .ti em{font-style:normal;color:var(--ac)}
-html.d .lo{width:42px;height:42px;border-radius:11px;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:22px}
+html.d .lo{width:42px;height:42px;border-radius:11px;overflow:hidden;background:linear-gradient(#f4f4f6,#d9d9de);display:flex;align-items:center;justify-content:center;font-size:22px}
 html.d .lo img{width:100%;height:100%;display:block;object-fit:cover}
 html.d .sc{overflow-x:auto;border:1px solid var(--bd);border-radius:16px;margin-bottom:18px}
 html.d .pt{width:100%;border-collapse:collapse;font-size:var(--u);text-align:center;word-break:keep-all}
@@ -66,7 +66,9 @@ html.d .pt td.nm{font-weight:700;white-space:nowrap}
 html.d .pt td.pc{background:var(--bg);font-weight:700}
 html.d .pt .mo{display:block;margin:.45em auto 0;width:max-content;max-width:100%;padding:.3em .8em;border-radius:999px;background:rgba(0,122,255,.13);color:#0a5fd0;font-weight:600;line-height:1.35;white-space:nowrap}
 html.d .pt .mo b{font-weight:800}
-html.d .pt .mo small{display:block;font-size:.82em;font-weight:500;opacity:.8}
+html.d .pt .mo small{display:none}
+html.d .pt .yb{display:inline-block;margin-top:.35em;padding:.25em .9em;border-radius:999px;background:rgba(0,122,255,.13);color:#0a5fd0;font-weight:600;font-size:.88em;white-space:nowrap}
+html.m .yb{display:none}
 html.d .pt td.mu{font-weight:500;line-height:1.6}
 html.d .pt tr>*:first-child{border-left:0}
 html.d .pt tr>*:last-child{border-right:0}
@@ -137,7 +139,7 @@ html.m .lang:active{transform:scale(.96)}
 html.m .pg{max-width:1100px;margin:0 auto}
 html.m .ti{display:flex;align-items:center;justify-content:flex-start;gap:10px;font-size:22px;font-weight:800;letter-spacing:-.5px;margin:2px 0 14px;text-align:left}
 html.m .ti em{font-style:normal;color:var(--ac)}
-html.m .lo{width:36px;height:36px;flex-shrink:0;border-radius:10px;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:22px}
+html.m .lo{width:36px;height:36px;flex-shrink:0;border-radius:10px;overflow:hidden;background:linear-gradient(#f4f4f6,#d9d9de);display:flex;align-items:center;justify-content:center;font-size:22px}
 html.m .lo img{width:100%;height:100%;display:block;object-fit:cover}
 html.m .sc{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--bd);border-radius:14px;margin-bottom:16px;overscroll-behavior-x:contain}
 html.m .hint{font-size:12px;color:var(--mu);margin:0 2px 6px;display:flex;align-items:center;gap:6px}
@@ -197,22 +199,22 @@ html.m .card.sel .cp,html.m .cp.hl{background:none;border:0}
 html.m .pill{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:12px 0 4px}
 html.m .pill span{background:var(--sel);color:#1d5fd1;border-radius:999px;padding:7px 12px;font-size:12px;font-weight:600}
 html.m .pill b{font-weight:800;font-size:17px}
-html.m .pill span{font-size:14px;padding:8px 18px}
+html.m .pill span{font-size:14px;padding:8px 18px;font-weight:400}html.m .pill span b{font-weight:800}
 html.m .pn{text-align:center;font-size:12.5px;color:var(--mu);margin-top:6px}
 html.m .sh-h{font-size:14px;font-weight:600;color:var(--mu);margin:18px 4px 8px}
 html.m table.sh{width:100%;border-collapse:separate;border-spacing:0;background:var(--bg);border-radius:16px;overflow:hidden;font-size:14px}
 html.m table.sh thead th{font-size:12.5px;font-weight:600;color:var(--mu);padding:11px 6px;text-align:center;border-bottom:1px solid var(--bd)}
 html.m table.sh thead th.rd{color:#007aff}
 html.m table.sh tbody th.rl{font-weight:500;color:var(--mu);text-align:left;padding:13px 4px 13px 10px;width:36%;font-size:12.5px;word-break:keep-all}
-html.m table.sh td{text-align:center;font-weight:700;padding:13px 6px;vertical-align:middle;line-height:1.45}
+html.m table.sh td{font-size:13.5px;word-break:keep-all;text-align:center;font-weight:700;padding:13px 6px;vertical-align:middle;line-height:1.45}
 html.m table.sh td.rd{color:#007aff}
 html.m table.sh tr+tr>*{border-top:1px solid var(--bd)}
 html.m table.sh tr:not(.gh)>*+*{border-left:1px solid var(--bd)}
 html.m table.sh thead th{line-height:1.35}
 html.m table.sh{table-layout:fixed}
-html.m table.sh thead th:nth-child(2),html.m table.sh thead th:nth-child(3){width:32%}
+html.m table.sh thead th:nth-child(2),html.m table.sh thead th:nth-child(3){width:34%}
 html.m ul.ck{list-style:none;margin:14px 0 0;padding:4px 16px;background:rgba(120,120,128,.1);border-radius:16px}
-html.m ul.ck li{position:relative;padding:14px 0 14px 34px;font-size:14.5px;line-height:1.4;color:var(--mu)}
+html.m ul.ck li{position:relative;word-break:keep-all;padding:14px 0 14px 30px;font-size:12.8px;line-height:1.4;color:var(--mu)}
 html.m ul.ck li+li{border-top:1px solid var(--bd)}
 html.m ul.ck li::before{content:'';position:absolute;left:4px;top:50%;width:6px;height:12px;margin-top:-9px;border:solid #007aff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
 html.m table.sh tr.gh th{background:rgba(127,127,127,.08);color:var(--tx);font-weight:700;text-align:left;padding:9px 12px;font-size:13px}
@@ -368,7 +370,8 @@ const tr=(k,h)=>`<tr data-k="${k}">${h}</tr>`;
 const ls=a=>a.map(([l,v])=>`<div class="ln"><span>${t(l)}</span><b>${W(v)}</b></div>`).join('');
 const two=(a,b,l1,l2)=>`${t(l1)} : ${W(a)}<br>${t(l2)} : ${W(b)}`;
 const TH=()=>T('<th>AppleCare+<br>미적용 시</th><th class="rd">AppleCare+<br>적용 시</th>','<th>Without<br>AppleCare+</th><th class="rd">With<br>AppleCare+</th>');
-const std1=()=>`<th rowspan="2">${t('품목')}</th><th rowspan="2">AppleCare+<br>${t('구매 금액')}</th>`;
+const YB=y=>`<span class="yb">${T(y+'년 보장',y+'-yr coverage')}</span>`;
+const std1=y=>`<th rowspan="2">${t('품목')}</th><th rowspan="2">AppleCare+<br>${YB(y)}</th>`;
 const head=(row1,row2,gs)=>`<thead><tr>${row1}${gs.map(g=>`<th colspan="2">${t(g)}</th>`).join('')}</tr><tr>${row2}${TH().repeat(gs.length)}</tr></thead>`;
 const table=(h,body)=>view==='m'?`<div class="tw"><table class="pt">${h}<tbody>${body}</tbody></table></div>`:`<div class="sc"><table class="pt">${h}<tbody>${body}</tbody></table></div>`;
 const NOTE2=()=>T('최대 2년간 횟수 제한 없이 우발적인 손상 보장과 배터리 서비스를 통해 제품을 더 안심하고 사용할 수 있습니다. 배터리 성능이 80% 미만이면 무상 교체를 제공하며, 채팅과 전화로 우선 지원을 받을 수 있습니다. Apple 공인 서비스 제공업체는 자체적으로 요금을 책정할 수 있으므로, 자세한 예상 비용은 제공업체에 문의하세요. AppleCare+ 플랜이 적용되는 서비스의 경우 본인 부담금은 Apple 및 모든 Apple 공인 서비스 제공업체에서 동일합니다.',
@@ -392,7 +395,7 @@ function iphone(){
  b+=tr(3,nm('iPhone Air')+c(W(179000))+c(scr(499000,635000),{k:'mu'})+c(W(229000))+c(W(1229000)));
  b+=tr(4,nm('iPhone 17')+pc(259000)+c(W(146000))+c(scr(499000,635000),{k:'mu'})+c(W(229000))+c(W(1039000)));
  b+=tr(5,nm('iPhone 17e')+pc(209000)+c(W(146000))+c(scr(360000,495000),{k:'mu'})+c(W(205000))+c(W(839000)));
- return table(head(std1(),'',['배터리 서비스','화면 및 후면 유리 손상','후면 카메라 손상','기타 우발적 손상']),b)+FN([NOTE2()]);
+ return table(head(std1(2),'',['배터리 서비스','화면 및 후면 유리 손상','후면 카메라 손상','기타 우발적 손상']),b)+FN([NOTE2()]);
 }
 
 /* ───── Mac ───── */
@@ -427,7 +430,7 @@ function mac(){
   cells[i].forEach(cl=>{if(cl&&!cl.skip)h+=c(cl.h,{k:cl.k||undefined,r:cl.span>1?cl.span:undefined,c:cl.c>1?cl.c:undefined})});
   return tr(i,h);
  }).join('');
- return table(head(std1(),'',['배터리 서비스','화면 손상','기타 우발적 손상']),b)+FN([NOTE3()]);
+ return table(head(std1(3),'',['배터리 서비스','화면 손상','기타 우발적 손상']),b)+FN([NOTE3()]);
 }
 
 /* ───── iPad ───── */
@@ -438,17 +441,18 @@ const PAD=[
 function ipad(){
  const last=PAD.length-1, acc=c(`iPad<br>AppleCare+<span class="sm">${t('등록 시 함께 적용')}</span>`,{k:'pc'});
  let b=PAD.map((x,i)=>tr(i,nm(x[0],x[1])+pc(x[2])+c(W(x[3]))+(i===0?c(t('무상'),{k:'rd',r:7})+c(ASK(),{r:7})+c(W(30000),{k:'rd',r:7}):'')+c(two(x[4],x[5],'Wi-Fi','셀룰러'),{k:'mu'})+(i===0?c(W(120000),{k:'rd',r:6}):''))).join('');
- b+=tr('5',nm('Apple Pencil','USB-C')+c(`iPad<br>AppleCare+<span class="sm">${t('등록 시 함께 적용')}</span>`,{k:'pc',r:2})+c(W(44000))+c(W(104000))+c(W(30000),{k:'rd',r:2}));
- b+=tr('0 1 2 3 5',nm('Magic Keyboard','Magic Keyboard Folio 포함')+c('-')+c('-',{k:'rd'})+c('-')+c('-',{k:'rd'})+c('-'));
- b+=tr('0 1 2 3 4',nm('Apple Pencil Pro')+c(`iPad<br>AppleCare+<span class="sm">${t('등록 시 함께 적용')}</span>`,{k:'pc'})+c(W(44000))+c(t('무상'),{k:'rd'})+c(ASK())+c(W(30000),{k:'rd'})+c(W(169000))+c(W(30000),{k:'rd'}));
- return table(head(std1(),'',['배터리 서비스','화면 손상','기타 우발적 손상']),b)+FN([t('iPad AppleCare+ 구매 시 Apple Pencil 및 Magic Keyboard의 보증이 구입일로부터 최대 2년까지 연장되며, 우발적인 손상도 횟수 제한 없이 보장합니다.'),NOTE2()]);
+ const ac3=c(`iPad<br>AppleCare+<span class="sm">${t('등록 시 함께 적용')}</span>`,{k:'pc',r:3});
+ b+=tr('5',nm('Apple Pencil','USB-C')+ac3+c(W(44000))+c(W(104000))+c(W(30000),{k:'rd'}));
+ b+=tr('0 1 2 3 4',nm('Apple Pencil Pro')+c(W(44000))+c(t('무상'),{k:'rd'})+c(ASK())+c(W(30000),{k:'rd'})+c(W(169000))+c(W(30000),{k:'rd'}));
+ b+=tr('0 1 2 3 5',nm('Magic Keyboard','Magic Keyboard Folio 포함')+c('-')+c('-',{k:'rd'})+c('-')+c('-',{k:'rd'})+c('-')+c(W(30000),{k:'rd'}));
+ return table(head(std1(2),'',['배터리 서비스','화면 손상','기타 우발적 손상']),b)+FN([t('iPad AppleCare+ 구매 시 Apple Pencil 및 Magic Keyboard의 보증이 구입일로부터 최대 2년까지 연장되며, 우발적인 손상도 횟수 제한 없이 보장합니다.'),NOTE2()]);
 }
 
 /* ───── Apple Watch · AirPods ───── */
 const WA=[
  {n:'Ultra 4',g:'Apple Watch',p:149000},{n:'Series 12',s:'세라믹',g:'Apple Watch',p:119000},{n:'Series 12',s:'티타늄',g:'Apple Watch',p:119000},{n:'Series 12',s:'알루미늄',g:'Apple Watch',p:119000},{n:'SE 3',g:'Apple Watch',p:79000},
  {n:'AirPods Max 2',g:'AirPods',p:99000},{n:'AirPods Pro 3',g:'AirPods',p:79000},{n:'AirPods 5',s:'무선',g:'AirPods',p:69000},{n:'AirPods 5',g:'AirPods',p:69000}];
-const WG=['배터리 서비스','기타 우발적 손상'],WH2=()=>`<th>${t('품목')}</th><th>AppleCare+<br>${t('구매 금액')}</th>`;
+const WG=['배터리 서비스','기타 우발적 손상'],WH2=()=>`<th>${t('품목')}</th><th>AppleCare+<br>${YB(2)}</th>`;
 function watch(){
  const w=tr(0,nm('Ultra 4')+pc(149000)+c(W(146000),{r:5})+c(t('무상'),{k:'rd',r:5})+c(W(813000))+c(W(100000),{k:'rd'}))
   +tr(1,nm('Series 12','세라믹')+pc(119000)+c(W(889000))+c(W(80000),{k:'rd',r:4}))
@@ -599,7 +603,7 @@ function markD(){
   const m=/(\d{1,3}(?:,\d{3})+)/.exec(td.textContent);if(!m)return;
   const n=parseInt(m[1].replace(/,/g,''),10);if(!n)return;
   const sp=document.createElement('span');sp.className='mo';
-  sp.innerHTML=`${T('월 ','')}<b>${W(Math.ceil(n/mo))}</b>${T('',' / mo')}<small>${T('÷ '+mo+'개월 (보장 '+mo/12+'년)','÷ '+mo+' months ('+mo/12+'-yr coverage)')}</small>`;
+  sp.innerHTML=`${T('월 ','')}<b>${W(Math.ceil(n/mo))}</b>${T('',' / mo')}`;
   td.appendChild(sp);
  });
  const tt=document.querySelector('.pt tr.sel');if(tt&&tt.scrollIntoView)tt.scrollIntoView({block:'nearest'});
@@ -628,6 +632,7 @@ function grid(rows){
  return g;
 }
 const clean=h=>h.replace(/<br\s*\/?>/g,' ');
+const nb=h=>/교체가 필요한|Price varies/.test(h)?clean(h).replace('금액 상이','<span style="white-space:nowrap">금액 상이</span>'):h;
 function cardsFrom(tbl,uid){
  const th=grid([...tbl.tHead.rows]),bd=grid([...tbl.tBodies[0].rows]);
  const label=th[0][0]&&th[0][0].colSpan===2&&th[0][0].rowSpan===1?th[0][0].textContent.trim():'';
@@ -657,7 +662,7 @@ function cardsFrom(tbl,uid){
      else if(i===0)h+=`<td class="rd" rowspan="${la.length}">${b.innerHTML}</td>`;
      h+='</tr>';
     });
-   }else h+=`<tr><th class="rl">${g}</th><td>${a.innerHTML}</td><td class="rd">${b.innerHTML}</td></tr>`;
+   }else h+=`<tr><th class="rl">${g}</th><td>${nb(a.innerHTML)}</td><td class="rd">${nb(b.innerHTML)}</td></tr>`;
   });
   return h};
  const trs=[...tbl.tBodies[0].rows],seen=new Set(),prim=[],acc=[];
@@ -669,15 +674,16 @@ function cardsFrom(tbl,uid){
   let si=srcs.indexOf(row[1]);if(si<0){si=srcs.length;srcs.push(row[1])}
   const ptxt=row[1].textContent.trim(),num=/^[₩\d,\s원]+$/.test(ptxt)?+ptxt.replace(/\D/g,''):0;
   const mo=cat==='Mac'?36:24,yr=mo/12,monthly=Math.ceil(num/mo);
-  let h=`<div class="card" data-k="${k}" data-s="${uid}-${si}"><div class="sh-top"><div class="cn">${row[0].innerHTML}</div><div class="cp"><b class="${num?'big':'txt'}">${row[1].innerHTML.replace(/<br>/g,' ')}</b><small>AppleCare+ ${t('가격')}</small></div>`
-   +(num?`<div class="pill"><span>${T('월 ','')}<b>${W(monthly)}</b>${T('',' / mo')}</span></div><div class="pn">${T('AppleCare+ 가격 ÷ '+mo+'개월 · 보장 '+yr+'년','AppleCare+ price ÷ '+mo+' months · '+yr+'-year coverage')}</div>`:'')+`</div><div class="sh-h">${T('보장 혜택 비교','Coverage comparison')}</div><table class="sh"><thead><tr><th></th><th>AppleCare+<br>${T('미적용 시','not applied')}</th><th class="rd">AppleCare+<br>${T('적용 시','applied')}</th></tr></thead><tbody>`;
+  let h=`<div class="card" data-k="${k}" data-s="${uid}-${si}"><div class="sh-top"><div class="cn">${row[0].innerHTML}</div><div class="cp"><b class="${num?'big':'txt'}">${row[1].innerHTML.replace(/<br>/g,' ')}</b></div>`
+   +(num?`<div class="pill"><span>${T('월 <b>'+W(monthly)+'</b>으로 <b>'+yr+'년</b> 동안 안심','<b>'+W(monthly)+'</b> / mo for <b>'+yr+' years</b> of peace of mind')}</span></div>`:'')+`</div><div class="sh-h">${T('보장 혜택 비교','Coverage comparison')}</div><table class="sh"><thead><tr><th></th><th>AppleCare+<br>${T('미적용 시','not applied')}</th><th class="rd">AppleCare+<br>${T('적용 시','applied')}</th></tr></thead><tbody>`;
   h+=body(row);
   acc.filter(x=>x.ks.includes(k)).forEach(x=>{
    h+=`<tr class="gh acc"><th colspan="3">${bd[x.r][0].innerHTML}</th></tr>`+body(bd[x.r]);
   });
   const bat=/배터리 서비스|Battery/.test(h.split('<tbody>')[1]||'');
-  const ck=[T('Apple 공인 서비스 및 지원 보증 제공','Service and support backed by Apple'),T('우선 기술 지원 제공','Priority technical support'),T('우발적 손상 횟수 제한 없음','Unlimited accidental damage incidents')];
-  if(bat)ck.push(T('배터리 잔여 용량 80% 미만 시 무상 교체','Free battery replacement below 80% capacity'));
+  const ck=[T('기기를 떨어뜨리거나 액체를 쏟은 경우 등<br>우발적인 손상에 대한 횟수 제한 없는 수리 서비스','Unlimited repair service for accidental damage, such as drops and liquid spills')];
+  if(bat)ck.push(T('추가 비용 없는 배터리 교체','Battery replacement at no additional cost'));
+  ck.push(T('Apple 전문가의 우선적인 지원','Priority support from Apple experts'));
   return h+'</tbody></table><ul class="ck">'+ck.map(x=>`<li>${x}</li>`).join('')+'</ul></div>';
  }).join('');
  return (label?`<div class="tl">${label}</div>`:'')+`<div class="cards">${html}</div>`;
@@ -737,8 +743,8 @@ function renderHome(){
   ${qa(T('제한 보증과 AppleCare+ 보증의 차이점은 무엇인가요?','What is the difference between the limited warranty and AppleCare+?'),T('대부분의 Apple 제품에는 제한 보증을 통한 1년간의 하드웨어 보증이 제공됩니다. AppleCare+ 플랜을 구입하면 하드웨어 보증 기간이 연장되며, 우발적인 손상에 대한 보장, 우선적 지원 등 추가적인 혜택을 받을 수 있습니다.','Most Apple products include a one-year hardware warranty through the limited warranty. Purchasing an AppleCare+ plan extends the hardware coverage period and adds benefits such as accidental damage coverage and priority support.'))}
   ${qa(T('AppleCare+는 어떻게 구입할 수 있나요?','How can I purchase AppleCare+?'),T('Apple Store 또는 Apple 공인 리셀러에서 새 제품을 구입할 때 함께 구입할 수 있습니다. 제품 구입 후 60일 이내에는 Apple Store를 방문하거나 전화(080-333-4000)로도 가입할 수 있습니다.','You can add it when you buy a new product at an Apple Store or an Apple Authorized Reseller. Within 60 days of purchase, you can also enroll by visiting an Apple Store or calling 080-333-4000.'))}
   ${qa(T('AppleCare+ 보증에 액세서리도 포함되나요?','Are accessories covered by AppleCare+?'),T('iPad의 경우 Apple Pencil 1개와 Apple 브랜드 iPad 키보드 1개의 우발적 손상도 보장됩니다. 제품과 함께 제공되는 기본 케이블과 전원 어댑터도 보장 대상입니다.','For iPad, accidental damage to one Apple Pencil and one Apple-branded iPad keyboard is also covered. The cable and power adapter included in the box are covered as well.'))}
-  ${qa(T('AppleCare+ 취소도 가능한가요?','Can I cancel AppleCare+?'),T('네, 구입 방법과 관계없이 언제든 어떤 이유로든 취소할 수 있으며 즉시 효력이 생깁니다. 구입일로부터 30일 이내에 취소하면 이미 제공받은 혜택의 가치를 제외한 금액을 전액 환불받고, 30일이 지나면 남은 기간에 비례해 환불받습니다. Apple 공인 리셀러에서 구입한 경우 30일 이내에는 해당 리셀러를 통해, 이후에는 Apple 전화(080-333-4000)로 취소할 수 있습니다.','Yes. You can cancel at any time for any reason, effective immediately. If you cancel within 30 days of purchase, you get a full refund minus the value of any benefits already received; after 30 days the refund is prorated by the remaining term. If you bought from an Apple Authorized Reseller, cancel through the reseller within 30 days, and after that by calling Apple (080-333-4000).'))}
   ${qa(T('기기를 수리받으려면 어떻게 해야 하나요?','How do I get my device repaired?'),T('Apple의 선불 배송 라벨로 기기를 우편 발송하거나, 가까운 Apple Store 또는 Apple 공인 서비스 제공업체에 직접 맡길 수 있습니다. 접수는 support.apple.com/ko-kr, Apple 지원 앱 또는 Apple 지원 전화로 할 수 있습니다.','You can mail in your device with Apple\'s prepaid shipping label, or bring it to a nearby Apple Store or Apple Authorized Service Provider. Start a request at support.apple.com/ko-kr, in the Apple Support app, or by phone.'))}
+  ${qa(T('AppleCare+ 취소도 가능한가요?','Can I cancel AppleCare+?'),T('네, 구입 방법과 관계없이 언제든 어떤 이유로든 취소할 수 있으며 즉시 효력이 생깁니다. 구입일로부터 30일 이내에 취소하면 이미 제공받은 혜택의 가치를 제외한 금액을 전액 환불받고, 30일이 지나면 남은 기간에 비례해 환불받습니다. Apple 공인 리셀러에서 구입한 경우 30일 이내에는 해당 리셀러를 통해, 이후에는 Apple 전화(080-333-4000)로 취소할 수 있습니다.','Yes. You can cancel at any time for any reason, effective immediately. If you cancel within 30 days of purchase, you get a full refund minus the value of any benefits already received; after 30 days the refund is prorated by the remaining term. If you bought from an Apple Authorized Reseller, cancel through the reseller within 30 days, and after that by calling Apple (080-333-4000).'))}
  </div>
  <div class="hm-f">${T('안내 내용은 Apple 한국 AppleCare+ 페이지(apple.com/kr/applecare)와 AppleCare+ 이용 약관(제9조 취소)을 참고했어요.','Based on the Apple Korea AppleCare+ page (apple.com/kr/applecare) and the AppleCare+ Terms and Conditions (Section 9, Cancellation).')} · ${t('버전')} ${APP_VERSION}</div>
  </div>`;
