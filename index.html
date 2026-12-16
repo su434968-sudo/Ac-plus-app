@@ -606,7 +606,7 @@ function nav(){
  const cs=names.map(k=>`<button class="nav ${!info&&k===cat?'on':''}" data-c="${k}">${k}<span>${CATS[k].items.length}</span></button>`).join('');
  const is=INFO.map(([id,ko])=>`<button class="nav ${info===id?'on':''}" data-n="${id}">${t(ko)}</button>`).join('');
  const mb=MBG.map(([id,ko,en])=>`<button class="nav ${info===id?'on':''}" data-n="${id}">${T(ko,en)}</button>`).join('');
- $('nav').innerHTML=`<div class="nl g">${T('MacBook 제안 가이드','MacBook Guide')}</div>${mb}<div class="nl g">AppleCare+</div>${cs}`;
+ $('nav').innerHTML=`<div class="nl g">MacBook</div>${mb}<div class="nl g">AppleCare+</div>${cs}`;
  document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{cat=lastCat=b.dataset.c;info=null;sel=0;$('q').value='';$('rc').textContent='';matches=[];render()});
  document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{info=b.dataset.n;render()});
 }
