@@ -348,6 +348,8 @@ html .tools .vbtn{border:1px solid #007aff;background:var(--pane);color:#007aff}
 .mbv-list{display:flex;flex-direction:column;gap:18px}
 .mbv-c{margin:0;background:var(--pane);border:1px solid var(--bd);border-radius:16px;padding:10px;box-shadow:0 1px 2px rgba(0,0,0,.05),0 10px 28px rgba(0,0,0,.06)}
 .mbv-c img{display:block;width:100%;height:auto;border-radius:10px;background:#fff;cursor:zoom-in;-webkit-tap-highlight-color:transparent}
+.mb-cut{border:0;border-top:1.5px dashed #c7c7cc;margin:2px 0 28px}
+html.m .mb-cut{display:none!important}
 html.m .mb-home-sec{display:none!important}
 .mbv-note{margin-top:14px;font-size:12px;color:var(--mu);text-align:center;line-height:1.6}
 .vlb{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.95);display:flex;flex-direction:column}
@@ -767,8 +769,6 @@ function renderHome(){
  return `<div class="hm">
  <section class="hm-hero"><h1>${T('내 Apple 기기를,<br><em>더 오래, 더 안심하고.</em>','Keep your Apple devices<br><em>protected for longer.</em>')}</h1>
   </section>
- <div class="hm-cats">${[['Mac','💻','Mac'],['iPad','<svg class="tab" viewBox="0 0 48 48" width="42" height="42" aria-hidden="true"><rect x="7" y="4" width="34" height="40" rx="5" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/><rect x="12" y="10" width="24" height="26" rx="1.5" fill="#fff" opacity=".8"/><circle cx="24" cy="7.2" r="1.1" fill="#1d4ed8"/><rect x="19" y="39.6" width="10" height="1.8" rx=".9" fill="#1d4ed8" opacity=".5"/></svg>','iPad'],['iPhone','📱','iPhone'],['Apple Watch','⌚','Apple Watch'],['AirPods','🎧','AirPods']].map(([c,e,n])=>`<button class="hm-cat" data-go="${c}"><span class="e">${e}</span>${n}</button>`).join('')}</div>
-
  <div class="mb-home-sec">
  <h2>${T('MacBook 제안 가이드','MacBook Guide')}</h2>
  <div class="hm-sub">${T('용도별 MacBook 추천 표를 PDF 원본 그대로 볼 수 있어요.','See the MacBook recommendations for each line of work, straight from the PDF.')}</div>
@@ -777,6 +777,9 @@ function renderHome(){
   <button class="hm-c hm-p" data-info="mbai" type="button"><div class="ic">🤖</div><h3>${T('AI • 설계 및 도면 • 3D모델링 • 애니메이션','AI • CAD • 3D Modeling • Animation')}</h3><div class="go">${T('가이드 보기 →','View guide →')}</div></button>
  </div>
  </div>
+
+ <hr class="mb-cut" aria-hidden="true">
+ <div class="hm-cats">${[['Mac','💻','Mac'],['iPad','<svg class="tab" viewBox="0 0 48 48" width="42" height="42" aria-hidden="true"><rect x="7" y="4" width="34" height="40" rx="5" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/><rect x="12" y="10" width="24" height="26" rx="1.5" fill="#fff" opacity=".8"/><circle cx="24" cy="7.2" r="1.1" fill="#1d4ed8"/><rect x="19" y="39.6" width="10" height="1.8" rx=".9" fill="#1d4ed8" opacity=".5"/></svg>','iPad'],['iPhone','📱','iPhone'],['Apple Watch','⌚','Apple Watch'],['AirPods','🎧','AirPods']].map(([c,e,n])=>`<button class="hm-cat" data-go="${c}"><span class="e">${e}</span>${n}</button>`).join('')}</div>
 
  <h2>${T('AppleCare+ 혜택','AppleCare+ benefits')}</h2>
  <div class="hm-sub">${T('모든 제품에서 이런 혜택을 받을 수 있어요.','What you get across products.')}</div>
